@@ -1,0 +1,1679 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IBM SF Intel Brief · Shari Zahed · Edition 17 · Dec 1, 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@600;700&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;0,900;1,400&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+:root{--ground:#F4F6FA;--panel:#FFFFFF;--panel-2:#F0F2F7;--panel-3:#E8EBF3;
+  --rule:#DDE1EC;--rule-hi:#C8CEDD;--ink:#161C2D;--ink-mid:#3A4460;--ink-low:#6B779A;
+  --ibm:#0043CE;--ibm-deep:#0F62FE;--ibm-dim:rgba(0,67,206,.07);--ibm-line:rgba(0,67,206,.22);
+  --t4:#B45309;--t5:#7C4B00;--ok:#006644;
+  --saas:#006644;--saas-dim:rgba(0,102,68,.07);--saas-line:rgba(0,102,68,.28);
+  --trans:#5A189A;--trans-dim:rgba(90,24,154,.07);--trans-line:rgba(90,24,154,.28);
+  --warn:#7C4B00;--warn-dim:rgba(124,75,0,.06);--strike:#da1e28;
+  --navy:#0f1c3a;--radius:5px;--mono:'IBM Plex Mono',monospace;
+  --engage-c:#B45309;--engage-bg:rgba(180,83,9,.07);--engage-bd:rgba(180,83,9,.2);
+  --strike-c:#92400E;--strike-bg:rgba(146,64,14,.07);--strike-bd:rgba(146,64,14,.2);
+  --standby-c:#4338CA;--standby-bg:rgba(67,56,202,.06);--standby-bd:rgba(67,56,202,.18);}
+html{scroll-behavior:smooth;}
+body{font-family:'IBM Plex Sans',-apple-system,sans-serif;font-size:13px;line-height:1.7;background:var(--ground);color:var(--ink);-webkit-font-smoothing:antialiased;}
+a{color:var(--ibm);text-decoration:none;}
+a:hover{text-decoration:underline;}
+.topnav{position:sticky;top:0;z-index:400;background:rgba(255,255,255,.98);backdrop-filter:blur(16px);border-top:3px solid var(--ibm-deep);border-bottom:1px solid var(--rule);height:48px;display:flex;align-items:center;justify-content:space-between;padding:0 32px;gap:16px;}
+.tn-left{display:flex;align-items:center;gap:10px;}
+.tn-ibm{font-size:18px;font-weight:700;color:var(--ibm-deep);letter-spacing:-.5px;}
+.tn-div{width:1px;height:16px;background:var(--rule-hi);}
+.tn-title{font-family:var(--mono);font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-low);}
+.tn-badge{font-family:var(--mono);font-size:9px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;background:var(--ibm-deep);color:#fff;padding:2px 9px;border-radius:20px;}
+.tn-links{display:flex;align-items:center;gap:0;overflow-x:auto;scrollbar-width:none;}
+.tn-links a{font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-low);padding:5px 12px;border-bottom:2px solid transparent;white-space:nowrap;}
+.tn-links a:hover{color:var(--ibm);text-decoration:none;}
+.tn-links a.active{color:var(--ibm-deep);border-bottom-color:var(--ibm-deep);}
+.tn-sep{color:var(--rule-hi);padding:0 3px;font-size:10px;}
+.tn-right{font-family:var(--mono);font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-low);white-space:nowrap;}
+.phasebar{position:sticky;top:48px;z-index:350;height:42px;background:rgba(244,246,250,.98);backdrop-filter:blur(12px);border-bottom:1px solid var(--rule);display:flex;align-items:stretch;padding:0 32px;gap:0;}
+.ptab{font-family:var(--mono);font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-low);padding:0 18px;cursor:pointer;border-bottom:2px solid transparent;display:flex;align-items:center;white-space:nowrap;transition:all .12s;}
+.ptab:hover{color:var(--ink);text-decoration:none;}
+.ptab.on{color:var(--ibm-deep);border-bottom-color:var(--ibm-deep);background:rgba(15,98,254,.06);}
+.ptab-sep{color:var(--rule-hi);padding:0 2px;font-size:10px;display:flex;align-items:center;user-select:none;}
+.hero{background:linear-gradient(135deg,#0a1628 0%,#0F1C3A 60%,#112040 100%);padding:28px 32px;display:grid;grid-template-columns:1fr auto;gap:24px;align-items:center;border-bottom:3px solid var(--ibm-deep);}
+.hero-back{display:inline-flex;align-items:center;gap:6px;font-family:var(--mono);font-size:8.5px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:#4a6080;margin-bottom:10px;}
+.hero-back:hover{color:#a8c8ff;text-decoration:none;}
+.hero-eyebrow{font-family:var(--mono);font-size:8.5px;font-weight:700;letter-spacing:.28em;text-transform:uppercase;color:rgba(255,255,255,.45);margin-bottom:4px;}
+.hero-name{font-size:28px;font-weight:900;color:#fff;letter-spacing:-.4px;line-height:1.1;}
+.hero-sub{font-size:12px;color:rgba(255,255,255,.6);margin-top:4px;}
+.hero-stats{display:flex;gap:8px;margin-top:14px;}
+.hstat{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:var(--radius);padding:8px 14px;text-align:center;min-width:68px;}
+.hstat-n{font-family:var(--mono);font-size:20px;font-weight:700;color:#fff;line-height:1;}
+.hstat-n.strike{color:#fca5a5;}
+.hstat-n.engage{color:#fdba74;}
+.hstat-n.standby{color:#93c5fd;}
+.hstat-l{font-family:var(--mono);font-size:8px;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.4);margin-top:3px;}
+.priority-stack{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:var(--radius);padding:12px 16px;min-width:320px;}
+.ps-lbl{font-family:var(--mono);font-size:8px;font-weight:700;letter-spacing:.25em;text-transform:uppercase;color:rgba(255,255,255,.4);margin-bottom:8px;}
+.ps-row{display:flex;align-items:flex-start;gap:8px;padding:6px 0;border-bottom:1px solid rgba(255,255,255,.06);}
+.ps-row:last-child{border-bottom:none;padding-bottom:0;}
+.ps-num{font-family:var(--mono);font-size:11px;font-weight:700;color:rgba(255,255,255,.3);min-width:14px;flex-shrink:0;padding-top:1px;}
+.ps-body{flex:1;}
+.ps-co{font-size:12px;font-weight:700;color:#fff;line-height:1.2;margin-bottom:2px;}
+.ps-action{font-size:11px;color:rgba(255,255,255,.6);line-height:1.4;}
+.ps-tier{font-family:var(--mono);font-size:7.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:2px 7px;border-radius:2px;white-space:nowrap;flex-shrink:0;margin-top:2px;}
+.ps-tier.engage{background:rgba(251,146,60,.15);color:#fdba74;border:1px solid rgba(251,146,60,.3);}
+.ps-tier.standby{background:rgba(147,197,253,.15);color:#93c5fd;border:1px solid rgba(147,197,253,.3);}
+.pulse-bar{background:var(--panel);border-bottom:1px solid var(--rule);padding:12px 32px;}
+.pulse-bar-lbl{font-family:var(--mono);font-size:8px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--ink-low);margin-bottom:8px;display:flex;align-items:center;gap:8px;}
+.pulse-bar-lbl::before{content:'';display:inline-block;width:3px;height:12px;background:var(--t4);border-radius:2px;}
+.pulse-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:10px;}
+.pulse-card{background:var(--panel-2);border:1px solid var(--rule);border-left:3px solid var(--ibm-deep);border-radius:4px;padding:10px 14px;}
+.pulse-card.pc-amber{border-left-color:var(--t4);}
+.pulse-card.pc-blue{border-left-color:var(--ibm-deep);}
+.pc-tag{font-family:var(--mono);font-size:8px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;background:var(--ibm-dim);color:var(--ibm);border:1px solid var(--ibm-line);padding:2px 7px;border-radius:2px;display:inline-block;margin-bottom:6px;}
+.pulse-card.pc-amber .pc-tag{background:var(--engage-bg);color:var(--engage-c);border-color:var(--engage-bd);}
+.pulse-card.pc-blue .pc-tag{background:var(--standby-bg);color:var(--standby-c);border-color:var(--standby-bd);}
+.pc-headline{font-size:12px;font-weight:700;color:var(--ink);line-height:1.4;margin-bottom:3px;}
+.pc-angle{font-size:11.5px;color:var(--ink-low);line-height:1.45;}
+.pc-angle strong{color:var(--ibm-deep);font-weight:600;}
+.acct-jump-bar{background:var(--panel);border-bottom:1px solid var(--rule);padding:10px 32px;display:flex;align-items:center;gap:6px;flex-wrap:wrap;position:sticky;top:90px;z-index:300;box-shadow:0 2px 6px rgba(0,0,0,.03);}
+.ajb-lbl{font-family:var(--mono);font-size:8px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;color:var(--ink-low);margin-right:4px;white-space:nowrap;}
+.ajb-pill{font-family:var(--mono);font-size:9px;font-weight:700;letter-spacing:.3px;padding:3px 10px;border-radius:20px;background:var(--panel-2);border:1px solid var(--rule);color:var(--ink-mid);transition:all .12s;display:inline-flex;align-items:center;gap:4px;white-space:nowrap;}
+.ajb-pill:hover{background:var(--ibm-deep);color:#fff;border-color:var(--ibm-deep);text-decoration:none;}
+.ajb-pill.engage{border-left:3px solid var(--t4);}
+.ajb-pill.standby{border-left:3px solid var(--ibm-deep);}
+.phase-panel{display:none;}
+.phase-panel.active{display:block;}
+.main{max-width:1200px;margin:0 auto;padding:28px 32px 64px;}
+.sec-hdr{display:flex;align-items:center;gap:14px;margin:28px 0 14px;}
+.sec-hdr:first-child{margin-top:0;}
+.sec-label{font-family:var(--mono);font-size:9px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-low);white-space:nowrap;}
+.sec-rule{flex:1;height:1px;background:linear-gradient(90deg,var(--ibm-line),transparent);}
+.card{background:var(--panel);border:1px solid var(--rule);border-radius:var(--radius);margin-bottom:24px;overflow:hidden;scroll-margin-top:140px;}
+.card.engage{border-left:4px solid var(--t4);}
+.card.standby{border-left:4px solid var(--ibm-deep);}
+.c-top{display:flex;justify-content:space-between;align-items:flex-start;padding:14px 20px 12px;border-bottom:1px solid var(--rule);background:var(--panel-2);gap:14px;}
+.c-top-meta{flex:1;}
+.c-acct-name{font-weight:700;font-size:17px;color:var(--ink);line-height:1.2;}
+.c-meta{font-family:var(--mono);font-size:9.5px;color:var(--ink-low);letter-spacing:.05em;margin-top:2px;}
+.c-top-right{display:flex;flex-direction:column;align-items:flex-end;gap:6px;flex-shrink:0;}
+.c-urg{font-family:var(--mono);font-size:9px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;display:flex;align-items:center;gap:5px;}
+.cu-dot{width:5px;height:5px;border-radius:50%;flex-shrink:0;}
+.cu-engage{color:var(--t4);}
+.cu-engage .cu-dot{background:var(--t4);}
+.cu-standby{color:var(--ibm-deep);}
+.cu-standby .cu-dot{background:var(--ibm-deep);}
+.c-brand-row{display:flex;align-items:center;gap:5px;flex-wrap:wrap;justify-content:flex-end;}
+.c-brand-badge{font-family:var(--mono);font-size:8px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:2px 7px;border-radius:2px;color:#fff;}
+.br-data{background:#0043CE;}
+.br-auto{background:#198038;}
+.br-stor{background:#6929C4;}
+.br-sec{background:#A2191F;}
+.br-pc{background:#005D5D;}
+.catalyst-bar{display:flex;align-items:center;gap:6px;padding:6px 20px;background:var(--panel);border-bottom:1px solid var(--rule);flex-wrap:wrap;}
+.cat-lbl{font-family:var(--mono);font-size:7.5px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-low);flex-shrink:0;padding-right:8px;border-right:1px solid var(--rule-hi);margin-right:2px;}
+.cat-next{font-family:var(--mono);font-size:9px;font-weight:600;color:var(--ink-mid);}
+.cat-next.soon{color:var(--t4);}
+.cat-sep{color:var(--rule-hi);padding:0 6px;font-size:11px;}
+.cat-comp{font-family:var(--mono);font-size:8.5px;color:var(--ink-low);}
+.cat-comp strong{color:var(--ink-mid);font-weight:600;}
+.c-body{display:grid;grid-template-columns:1fr 280px;border-bottom:1px solid var(--rule);}
+.c-left-col{padding:16px 20px 14px;border-right:1px solid var(--rule);}
+.c-right-col{padding:14px 16px;background:var(--panel-2);display:flex;flex-direction:column;gap:8px;}
+.c-sec-lbl{font-family:var(--mono);font-size:8px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-low);margin-bottom:8px;}
+.c-bullets{list-style:none;margin-bottom:12px;}
+.c-bullets li{position:relative;padding-left:14px;margin-bottom:7px;color:var(--ink-mid);font-size:12.5px;line-height:1.6;}
+.c-bullets li::before{content:'·';position:absolute;left:3px;top:-1px;font-size:16px;color:var(--ibm-deep);font-weight:700;}
+.c-bullets li strong{color:var(--ink);font-weight:600;}
+.c-angle{background:var(--ibm-dim);border:1px solid var(--ibm-line);border-radius:var(--radius);padding:10px 14px;margin-bottom:10px;}
+.c-angle-lbl{font-family:var(--mono);font-size:8px;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:var(--ibm);margin-bottom:5px;}
+.c-angle-lines{display:flex;flex-direction:column;gap:3px;}
+.c-angle-line{font-size:12px;color:var(--ink-mid);line-height:1.5;}
+.c-angle-line strong{color:var(--ink);font-weight:600;}
+.c-comp{background:var(--panel-2);border:1px solid var(--rule);border-radius:var(--radius);padding:7px 12px;margin-bottom:10px;font-size:11.5px;color:var(--ink-mid);line-height:1.45;}
+.c-comp-lbl{font-family:var(--mono);font-size:7.5px;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:var(--ink-low);margin-bottom:3px;}
+.c-comp strong{color:var(--ink);font-weight:600;}
+.c-opener{background:#fff;border:1px solid var(--rule);border-left:3px solid var(--ibm-deep);border-radius:var(--radius);padding:8px 12px;font-size:11.5px;color:var(--ink);line-height:1.5;font-style:italic;}
+.c-opener-lbl{font-family:var(--mono);font-size:7.5px;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:var(--ibm);margin-bottom:3px;font-style:normal;}
+.c-sell-hdr{font-family:var(--mono);font-size:8px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-low);margin-bottom:1px;}
+.c-sell-block{background:var(--panel);border:1px solid var(--rule);border-radius:var(--radius);padding:8px 11px;}
+.c-sell-block.saas{border-left:3px solid var(--saas);}
+.c-sell-block.trans{border-left:3px solid var(--trans);}
+.c-sell-block.motion{border-left:3px solid var(--ibm-deep);}
+.c-sell-type{font-family:var(--mono);font-size:8px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;margin-bottom:3px;}
+.c-sell-type.saas{color:var(--saas);}
+.c-sell-type.trans{color:var(--trans);}
+.c-sell-type.motion{color:var(--ibm);}
+.c-sell-txt{font-size:11.5px;color:var(--ink-mid);line-height:1.45;}
+.c-sell-txt strong{color:var(--ink);font-weight:600;}
+.c-sell-pill{display:inline-block;font-family:var(--mono);font-size:7.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:2px 6px;border-radius:2px;margin-top:5px;}
+.c-sell-pill.saas{background:var(--saas-dim);color:var(--saas);border:1px solid var(--saas-line);}
+.c-sell-pill.trans{background:var(--trans-dim);color:var(--trans);border:1px solid var(--trans-line);}
+.c-bottom{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid var(--rule);background:var(--panel);}
+.c-spend{padding:12px 20px;border-right:1px solid var(--rule);}
+.c-bets{padding:12px 20px;}
+.cb-hdr{font-family:var(--mono);font-size:8px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-low);margin-bottom:8px;}
+.sp-row{display:flex;align-items:center;gap:8px;margin-bottom:5px;font-size:11.5px;}
+.sp-cat{width:160px;color:var(--ink-mid);flex-shrink:0;}
+.sp-bar-wrap{flex:1;height:5px;background:var(--panel-3);border-radius:3px;overflow:hidden;}
+.sp-bar{height:100%;border-radius:3px;}
+.sp-bar.high{background:var(--ibm-deep);}
+.sp-bar.med{background:var(--t4);}
+.sp-bar.low{background:var(--ink-low);}
+.sp-scale{font-family:var(--mono);font-size:7.5px;color:var(--ink-low);margin-top:5px;letter-spacing:.03em;}
+.sp-insight{font-size:11.5px;color:var(--ink-mid);line-height:1.45;margin-top:8px;padding-top:8px;border-top:1px solid var(--rule);}
+.sp-insight strong{color:var(--ink);font-weight:600;}
+.bet-item{display:flex;align-items:flex-start;gap:7px;margin-bottom:7px;}
+.bet-item:last-child{margin-bottom:0;}
+.bet-tag{font-family:var(--mono);font-size:7.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:2px 6px;border-radius:2px;flex-shrink:0;margin-top:2px;}
+.bet-tag.big{background:rgba(0,67,206,.1);color:var(--ibm);border:1px solid var(--ibm-line);}
+.bet-tag.small{background:var(--panel-2);color:var(--ink-low);border:1px solid var(--rule);}
+.bet-txt{font-size:11.5px;color:var(--ink-mid);line-height:1.45;}
+.bet-txt strong{color:var(--ink);font-weight:600;}
+.c-actions{display:flex;align-items:center;justify-content:flex-end;gap:8px;padding:9px 20px;background:var(--panel-2);border-bottom:1px solid var(--rule);}
+.c-btn{font-family:var(--mono);font-size:9.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:5px 13px;border-radius:var(--radius);border:1px solid var(--rule);background:var(--panel);color:var(--ink-mid);cursor:pointer;transition:all .12s;}
+.c-btn:hover{background:var(--ibm-deep);color:#fff;border-color:var(--ibm-deep);text-decoration:none;}
+.c-btn-snav{border-color:var(--ibm-line);color:var(--ibm);background:var(--ibm-dim);}
+.c-btn-intel{border-color:var(--rule);color:var(--ink);}
+.play-caller{background:var(--navy);border-top:2px solid var(--ibm-deep);padding:14px 20px;}
+.pc-hdr{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;flex-wrap:wrap;gap:6px;}
+.pc-hdr-lbl{font-family:var(--mono);font-size:8px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:#4a6080;}
+.pc-hdr-account{font-family:var(--mono);font-size:9.5px;font-weight:700;color:#a8c8ff;letter-spacing:.05em;}
+.pc-body{display:grid;grid-template-columns:1fr 1.3fr 1fr;gap:14px;}
+.pc-col{display:flex;flex-direction:column;gap:5px;}
+.pc-col-lbl{font-family:var(--mono);font-size:7.5px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;}
+.pcl-who{color:#6a8aaa;}
+.pcl-say{color:#8ab4f8;}
+.pcl-wait{color:#fca5a5;}
+.pc-txt{font-size:12px;color:#c8d8f0;line-height:1.55;}
+.pc-txt strong{color:#fff;font-weight:600;}
+.pc-quote{font-size:12px;color:#e8f0fe;line-height:1.55;font-style:italic;background:rgba(255,255,255,.05);border-left:2px solid #8ab4f8;padding:8px 12px;border-radius:0 3px 3px 0;}
+.pc-second{margin-top:6px;padding-top:6px;border-top:1px solid rgba(255,255,255,.08);font-size:11px;color:#8a9ab8;}
+.pc-second-lbl{font-family:var(--mono);font-size:7px;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:#4a6080;display:block;margin-bottom:2px;}
+.footer{text-align:center;padding:32px 0 24px;border-top:1px solid var(--rule);font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-low);margin-top:40px;}
+.hstat-n.strike{color:#fca5a5;}
+.ps-tier.strike{background:rgba(220,30,38,.2);color:#fca5a5;border:1px solid rgba(220,30,38,.35);}
+.pulse-card.pc-red{border-left-color:var(--strike);}
+.pulse-card.pc-red .pc-tag{background:rgba(220,30,38,.1);color:var(--strike);border-color:rgba(220,30,38,.25);}
+.ajb-pill.strike{border-left:3px solid var(--strike);}
+.card.strike{border-left:4px solid var(--strike);}
+.cu-strike{color:var(--strike);}
+.cu-strike .cu-dot{background:var(--strike);}
+.cat-next.urgent{color:var(--strike);}
+.cb-hdr.spend{color:var(--ibm);}
+.cb-hdr.bets{color:var(--ink-low);}
+.p2-page{background:var(--panel);border:1px solid var(--rule);border-radius:var(--radius);box-shadow:0 1px 4px rgba(0,0,0,.04);margin-bottom:28px;overflow:hidden;scroll-margin-top:140px;}
+.p2-page.engage{border-left:4px solid var(--t4);}
+.p2-page.strike{border-left:4px solid var(--strike);}
+.p2-header-row{display:flex;align-items:center;padding:18px 24px;gap:18px;border-bottom:1px solid var(--rule);background:var(--panel-2);}
+.p2-logo-box{width:68px;height:44px;display:flex;align-items:center;justify-content:center;background:#fff;border:1px solid var(--rule);border-radius:4px;padding:4px;}
+.p2-logo{max-width:100%;max-height:100%;object-fit:contain;}
+.p2-header-text{flex:1;}
+.p2-se-horizon{font-family:var(--mono);font-size:8.5px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-low);margin-bottom:2px;}
+.p2-name-large{font-size:20px;font-weight:800;color:var(--ink);line-height:1.2;}
+.p2-date-line{font-size:11.5px;color:var(--ink-low);margin-top:2px;}
+.p2-header-right{display:flex;flex-direction:column;align-items:flex-end;gap:6px;}
+.p2-tier-badge{font-family:var(--mono);font-size:8.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:3px 9px;border-radius:2px;}
+.p2-tier-engage{background:#431407;color:#fdba74;}
+.p2-tier-strike{background:#7f1d1d;color:#fca5a5;}
+.p2-pulse-row{background:var(--ibm-dim);border-left:4px solid var(--ibm-deep);padding:12px 24px;display:flex;gap:14px;align-items:flex-start;}
+.p2-pulse-badge{font-family:var(--mono);font-size:8px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;background:var(--ibm);color:#fff;padding:3px 8px;border-radius:2px;flex-shrink:0;margin-top:2px;}
+.p2-pulse-text{font-size:12.5px;color:var(--ink-mid);line-height:1.65;}
+.p2-pulse-text strong{color:var(--ink);font-weight:700;}
+.p2-linkedin-row{display:flex;align-items:center;justify-content:space-between;padding:8px 24px;background:var(--panel-3);border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);}
+.p2-li-text{font-size:11.5px;color:var(--ink-mid);}
+.p2-li-text strong{font-weight:700;color:var(--ibm);}
+.p2-li-btn{font-family:var(--mono);font-size:9px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;background:var(--ibm);color:#fff;padding:3px 10px;border-radius:2px;}
+.p2-li-btn:hover{background:#003399;color:#fff;text-decoration:none;}
+.p2-intel-grid{display:grid;grid-template-columns:1fr 1fr 260px;border-top:1px solid var(--rule);}
+.p2-grid-col{padding:18px 20px;}
+.p2-grid-col-l{background:var(--panel);border-right:1px solid var(--rule);}
+.p2-grid-col-m{background:var(--panel-2);border-right:1px solid var(--rule);}
+.p2-grid-col-r{background:var(--panel-3);}
+.p2-grid-lbl{font-family:var(--mono);font-size:8px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-low);margin-bottom:10px;padding-bottom:4px;border-bottom:1px solid var(--rule);display:flex;align-items:center;gap:6px;}
+.p2-grid-chevron{background:var(--ibm-dim);color:var(--ibm);font-size:9px;font-weight:700;padding:1px 4px;border-radius:2px;}
+.p2-grid-col ul{list-style:none;display:flex;flex-direction:column;gap:7px;}
+.p2-grid-col li{font-size:12.5px;color:var(--ink-mid);line-height:1.6;padding-left:14px;position:relative;}
+.p2-grid-col li::before{content:'▸';position:absolute;left:0;color:var(--ibm);font-size:9px;top:2px;}
+.p2-grid-col li strong{color:var(--ink);font-weight:600;}
+.p2-contact-entry{padding:8px 0;border-bottom:1px solid var(--rule);}
+.p2-contact-entry:last-child{border-bottom:none;padding-bottom:0;}
+.p2-contact-name{font-size:12.5px;font-weight:700;color:var(--ink);}
+.p2-contact-role{font-family:var(--mono);font-size:8.5px;color:var(--ink-low);margin-top:1px;}
+.p2-contact-hook{font-size:11px;color:var(--ibm);margin-top:2px;line-height:1.4;}
+.p2-play-bar{background:var(--ibm);padding:18px 24px;color:#fff;}
+.p2-pb-hdr{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;}
+.p2-pb-main-title{font-size:14px;font-weight:800;color:#fff;}
+.p2-pb-sub-title{font-size:11.5px;color:rgba(255,255,255,.8);margin-top:2px;}
+.p2-pb-badge-pill{font-family:var(--mono);font-size:8px;font-weight:800;letter-spacing:1px;text-transform:uppercase;background:rgba(255,255,255,.18);color:#fff;padding:3px 10px;border-radius:20px;}
+.p2-play-detail-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;border-top:1px solid rgba(255,255,255,.2);padding-top:12px;}
+.p2-play-detail-col{border-right:1px solid rgba(255,255,255,.15);padding-right:14px;}
+.p2-play-detail-col:last-child{border-right:none;padding-right:0;}
+.p2-play-rank-badge{font-family:var(--mono);font-size:8px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:rgba(255,255,255,.6);margin-bottom:4px;display:flex;align-items:center;gap:6px;}
+.p2-play-rank-num{width:16px;height:16px;border-radius:50%;background:#fff;color:var(--ibm);display:inline-flex;align-items:center;justify-content:center;font-weight:800;font-size:9px;}
+.p2-play-detail-name{font-size:13px;font-weight:700;color:#fff;margin-bottom:4px;}
+.p2-play-detail-body{font-size:11.5px;color:rgba(255,255,255,.85);line-height:1.55;}
+.p2-lower-section{padding:16px 24px;background:var(--panel-2);border-top:1px solid var(--rule);display:grid;grid-template-columns:1fr 1fr;gap:20px;}
+.p2-ls-box{display:flex;flex-direction:column;gap:6px;}
+.p2-ls-lbl{font-family:var(--mono);font-size:8px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;color:var(--ink-low);}
+.p2-action-text{font-size:12px;color:var(--ink-mid);line-height:1.6;}
+.p2-talk-track-text{font-size:12px;color:var(--ink-mid);line-height:1.6;font-style:italic;background:var(--panel);border-left:3px solid var(--ibm);padding:8px 12px;border-radius:0 4px 4px 0;}
+.p3-shell{display:grid;grid-template-columns:260px 1fr;min-height:680px;border:1px solid var(--rule);border-radius:var(--radius);overflow:hidden;background:var(--panel);margin-bottom:28px;}
+.p3-rail{background:var(--navy);display:flex;flex-direction:column;border-right:1px solid rgba(255,255,255,.08);}
+.p3-rail-hdr{padding:14px 18px 10px;border-bottom:1px solid rgba(255,255,255,.08);background:var(--navy);}
+.p3-rail-title{font-family:var(--mono);font-size:8.5px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:#8a9ab8;}
+.p3-ra{padding:14px 18px;border-bottom:1px solid rgba(255,255,255,.05);cursor:pointer;border-left:3px solid transparent;transition:all .12s;}
+.p3-ra:hover{background:rgba(255,255,255,.04);}
+.p3-ra.on{background:rgba(15,98,254,.15);border-left-color:var(--ibm-deep);}
+.p3-ra-name{font-size:13px;font-weight:700;color:#c8d8ea;margin-bottom:3px;}
+.p3-ra.on .p3-ra-name{color:#fff;}
+.p3-ra-urg{font-family:var(--mono);font-size:7.5px;font-weight:800;letter-spacing:.5px;text-transform:uppercase;padding:2px 6px;border-radius:2px;display:inline-block;}
+.p3-ra-urg.strike{background:#7f1d1d;color:#fca5a5;}
+.p3-ra-urg.engage{background:#431407;color:#fdba74;}
+.p3-ra-hook{font-size:10.5px;color:#6a8ab8;margin-top:4px;line-height:1.4;}
+.p3-detail-pane{background:var(--ground);overflow-y:auto;padding:24px;}
+.p3-dp-card{background:var(--panel);border:1px solid var(--rule);border-radius:var(--radius);overflow:hidden;}
+.p3-dp-hdr{background:var(--panel-2);border-bottom:3px solid var(--ibm-deep);padding:18px 24px;}
+.p3-dp-hdr-top{display:flex;gap:14px;align-items:flex-start;margin-bottom:10px;}
+.p3-dp-logo{width:72px;height:44px;background:#fff;border:1px solid var(--rule);border-radius:4px;display:flex;align-items:center;justify-content:center;padding:4px;flex-shrink:0;}
+.p3-dp-logo img{max-width:100%;max-height:100%;object-fit:contain;}
+.p3-dp-acct-name{font-size:22px;font-weight:900;color:var(--ink);line-height:1.1;}
+.p3-dp-acct-meta{font-size:11.5px;color:var(--ink-low);margin-top:2px;}
+.p3-dp-thesis{font-size:12.5px;color:var(--ink-mid);line-height:1.65;padding-top:12px;border-top:1px solid var(--rule);}
+.p3-dp-vitals{display:flex;gap:0;margin-top:12px;border:1px solid var(--rule);border-radius:4px;overflow:hidden;}
+.p3-vital{flex:1;padding:8px 12px;border-right:1px solid var(--rule);background:#fff;}
+.p3-vital:last-child{border-right:none;}
+.p3-vital-lbl{font-family:var(--mono);font-size:7.5px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--ink-low);margin-bottom:2px;}
+.p3-vital-val{font-size:12px;font-weight:700;color:var(--ink);}
+.p3-dp-body{padding:20px 24px 28px;}
+.p3-sec{margin:20px 0 10px;display:flex;align-items:center;gap:10px;}
+.p3-sec:first-child{margin-top:0;}
+.p3-sec-lbl{font-family:var(--mono);font-size:8.5px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:var(--ink-low);white-space:nowrap;}
+.p3-sec-line{flex:1;height:1px;background:var(--rule);}
+.p3-heat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;}
+.p3-heat-card{background:var(--panel-2);border:1px solid var(--rule);border-top:3px solid var(--hc,var(--rule));border-radius:4px;padding:12px 14px;}
+.p3-heat-play{font-size:12px;font-weight:700;color:var(--ink);margin-bottom:4px;}
+.p3-heat-score{font-family:var(--mono);font-size:22px;font-weight:700;color:var(--hc,var(--ibm-deep));line-height:1;}
+.p3-heat-bar{height:4px;background:var(--rule);border-radius:2px;margin:6px 0;}
+.p3-heat-fill{height:100%;border-radius:2px;background:var(--hc,var(--ibm-deep));}
+.p3-heat-conviction{font-size:11px;color:var(--ink-mid);line-height:1.45;border-top:1px solid var(--rule);padding-top:6px;margin-top:4px;}
+.p3-threats{display:flex;flex-direction:column;gap:10px;}
+.p3-threat{background:var(--panel-2);border:1px solid var(--rule);border-left:4px solid #7f1d1d;border-radius:4px;padding:12px 16px;}
+.p3-threat-top{display:flex;align-items:center;gap:10px;margin-bottom:4px;}
+.p3-threat-name{font-size:13px;font-weight:800;color:var(--ink);}
+.p3-threat-level{font-family:var(--mono);font-size:7.5px;font-weight:800;letter-spacing:1px;text-transform:uppercase;padding:2px 8px;border-radius:2px;background:#7f1d1d;color:#fca5a5;}
+.p3-threat-doing{font-size:11.5px;color:var(--ink-low);line-height:1.5;margin-bottom:6px;}
+.p3-threat-counter{font-size:11.5px;color:#006644;background:rgba(0,102,68,.06);border-left:3px solid #006644;padding:6px 10px;border-radius:2px;line-height:1.5;}
+.p3-move{background:var(--navy);border-radius:4px;padding:16px 20px;}
+.p3-move-row{display:flex;gap:12px;align-items:flex-start;margin-bottom:10px;}
+.p3-move-row:last-child{margin-bottom:0;}
+.p3-move-lbl{font-family:var(--mono);font-size:8px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;color:#fff;background:var(--ibm-deep);padding:4px 0;min-width:90px;width:90px;border-radius:2px;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;}
+.p3-move-text{font-size:12px;color:#c8d8ea;line-height:1.6;}
+.p3-move-track{font-size:12px;color:#8a9ab8;font-style:italic;line-height:1.6;border-left:3px solid var(--ibm-deep);padding-left:10px;}
+.p4-section{margin-bottom:28px;}
+.p4-sec-hdr{background:var(--panel-2);border:1px solid var(--rule);border-top:3px solid var(--ibm-deep);border-radius:var(--radius);padding:14px 20px;display:flex;justify-content:space-between;align-items:center;}
+.p4-sec-co{font-size:16px;font-weight:800;color:var(--ink);}
+.p4-sec-sub{font-size:11.5px;color:var(--ink-low);margin-top:2px;}
+.p4-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px;padding:14px 0;}
+.p4-ct{border:1px solid var(--rule);border-left:4px solid var(--rule);border-radius:4px;padding:14px 16px;background:var(--panel);display:flex;flex-direction:column;gap:8px;}
+.p4-ct.executive{border-left-color:var(--navy);}
+.p4-ct.practitioner{border-left-color:var(--ibm-deep);}
+.p4-ct-top{display:flex;justify-content:space-between;gap:8px;}
+.p4-ct-name{font-size:14px;font-weight:800;color:var(--ink);}
+.p4-ct-score{font-family:var(--mono);font-size:14px;font-weight:700;color:var(--ink);background:var(--panel-2);border:1px solid var(--rule);border-radius:3px;height:30px;min-width:38px;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.p4-ct-title{font-size:12px;color:var(--ink-low);line-height:1.4;}
+.p4-ct-tags{display:flex;gap:5px;flex-wrap:wrap;}
+.p4-ct-tag{font-family:var(--mono);font-size:8px;font-weight:700;letter-spacing:.3px;text-transform:uppercase;padding:2px 7px;border-radius:2px;background:var(--panel-2);color:var(--ink-low);border:1px solid var(--rule);}
+.p4-ct-tag.b-exec{background:var(--navy);color:#fff;border-color:var(--navy);}
+.p4-ct-tag.b-prac{background:var(--ibm-deep);color:#fff;border-color:var(--ibm-deep);}
+.p4-ct-why{font-size:11.5px;line-height:1.55;color:var(--ink-mid);}
+.p4-ct-snav{font-family:var(--mono);font-size:9px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;color:#fff;background:var(--ibm);padding:5px 12px;border-radius:2px;display:inline-block;align-self:flex-start;margin-top:4px;}
+.p4-ct-snav:hover{background:#003399;color:#fff;text-decoration:none;}
+.card,.p2-page{scroll-margin-top:140px;}
+.card.standby,.p2-page.standby{border-left:4px solid var(--ibm-deep);}
+.p2-tier-standby{background:#1e3a8a;color:#93c5fd;}
+.p3-ra-urg.standby{background:#1e3a8a;color:#93c5fd;}
+.p4-ct-note{grid-column:1/-1;font-size:12px;line-height:1.6;color:var(--ink-mid);background:var(--panel-2);border:1px dashed var(--rule-hi);border-radius:var(--radius);padding:10px 14px;}
+.p4-ct-tag.b-warm{background:#dcfce7;color:#14532d;border-color:#86efac;}
+.p4-ct-tag.b-cold{background:var(--panel-2);color:var(--ink-low);}
+@media(max-width:900px){
+  .hero{grid-template-columns:1fr;}
+  .p3-shell,.p2-intel-grid,.p2-play-detail-grid,.p2-lower-section,.p3-heat-grid,.c-body,.c-bottom,.pc-body{grid-template-columns:1fr;}
+  .topnav{padding:0 16px;}.main,.hero,.phasebar,.acct-jump-bar,.pulse-bar{padding-left:16px;padding-right:16px;}
+}
+
+/* PHASE 3 ENRICH (seller pages) (Edition 17): What Changed / Key Dates / Watch-outs */
+.wc-list{display:flex;flex-direction:column;gap:8px;}
+.wc{display:flex;gap:12px;align-items:flex-start;background:var(--card);border:1px solid var(--border);border-left:3px solid var(--tc,#8d99ad);border-radius:5px;padding:10px 14px;}
+.wc-tag{font-family:'IBM Plex Mono',monospace;font-size:8px;font-weight:800;letter-spacing:1px;text-transform:uppercase;padding:3px 0;border-radius:3px;min-width:64px;text-align:center;flex-shrink:0;margin-top:1px;background:var(--tb,#eef0f4);color:var(--tf,#525252);}
+.wc-txt{font-size:12px;line-height:1.6;color:var(--text);min-width:0;overflow-wrap:anywhere;}
+.wc-new{--tc:#0f62fe;--tb:#0f62fe;--tf:#fff;}
+.wc-carried{--tc:#a8b0bd;--tb:#eef0f4;--tf:#525252;}
+.wc-quiet{--tc:#d2d7e0;--tb:#f4f6f9;--tf:#6f7785;}
+.wc-quiet .wc-txt{color:#525252;}
+.wc-context{--tc:#6b8cb8;--tb:#edf3ff;--tf:#1e3a6a;}
+.kd-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:10px;}
+.kd{display:flex;gap:12px;align-items:flex-start;background:var(--card);border:1px solid var(--border);border-top:3px solid var(--kc,#8d99ad);border-radius:5px;padding:10px 12px;}
+.kd-when{width:50px;flex-shrink:0;text-align:center;background:var(--navy);color:#fff;border-radius:4px;padding:5px 0 6px;display:flex;flex-direction:column;align-items:center;line-height:1.1;}
+.kd-mo{font-family:'IBM Plex Mono',monospace;font-size:8px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;color:#a8c8ff;}
+.kd-dy{font-size:17px;font-weight:900;margin-top:2px;}
+.kd-dy.sm{font-size:10px;margin-top:4px;letter-spacing:.3px;}
+.kd-body{min-width:0;flex:1;}
+.kd-top{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;margin-bottom:3px;}
+.kd-wd{font-size:12px;font-weight:700;color:var(--text);}
+.kd-days{font-family:'IBM Plex Mono',monospace;font-size:10px;font-weight:700;color:var(--accent-dk);}
+.kd-kind{font-family:'IBM Plex Mono',monospace;font-size:7.5px;font-weight:800;letter-spacing:1px;text-transform:uppercase;padding:2px 6px;border-radius:2px;margin-left:auto;background:var(--kb,#eef0f4);color:var(--kf,#525252);}
+.kd-txt{font-size:11.5px;line-height:1.55;color:#2d3f5a;overflow-wrap:anywhere;}
+.kd-conf{--kc:#006e2e;--kb:#e3f4ea;--kf:#006e2e;}
+.kd-est{--kc:#c2560c;--kb:#fdebdc;--kf:#9a3f06;}
+.kd-deadline{--kc:#b91c1c;--kb:#fde4e4;--kf:#8f1414;}
+.kd-past{--kc:#a8b0bd;--kb:#eef0f4;--kf:#525252;}
+.kd-cycle{--kc:#6b8cb8;--kb:#edf3ff;--kf:#1e3a6a;}
+.kd-none{--kc:#d2d7e0;--kb:#f4f6f9;--kf:#6f7785;}
+.wo-list{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+.wo{display:flex;gap:10px;align-items:flex-start;background:#fffaf0;border:1px solid #f0dfb8;border-left:3px solid var(--wc,#d4a017);border-radius:5px;padding:9px 12px;}
+.wo-tag{font-family:'IBM Plex Mono',monospace;font-size:7.5px;font-weight:800;letter-spacing:.8px;text-transform:uppercase;padding:3px 6px;border-radius:3px;white-space:nowrap;flex-shrink:0;margin-top:1px;background:var(--wb);color:var(--wf);}
+.wo-txt{font-size:11.5px;line-height:1.55;color:#3a3226;min-width:0;overflow-wrap:anywhere;}
+.wo-conflict{--wc:#c2560c;--wb:#fdebdc;--wf:#9a3f06;}
+.wo-dont{--wc:#b91c1c;--wb:#fde4e4;--wf:#8f1414;}
+.wo-nv{--wc:#d4a017;--wb:#fff1c9;--wf:#7a5a00;}
+.wo-ask{--wc:#0f62fe;--wb:#e5eeff;--wf:#0043ce;}
+@media(max-width:1100px){.wo-list{grid-template-columns:1fr;}}
+
+.p3-dp-body{--card:#fff;--border:var(--rule);--text:var(--ink);--accent-dk:var(--ibm);}
+.wc-txt,.kd-txt,.wo-txt{font-family:'IBM Plex Sans',-apple-system,sans-serif;}
+</style>
+<style id="nav-unify">
+.topnav{position:sticky;top:0;z-index:400;box-sizing:border-box;background:rgba(255,255,255,.97);backdrop-filter:blur(16px);border-top:3px solid #0F62FE;border-bottom:1px solid #DDE1EC;height:48px;padding:0 24px;gap:16px;display:flex;align-items:center;justify-content:space-between;}
+.topnav .tn-left{display:flex;align-items:center;gap:10px;flex-shrink:0;}
+.topnav .tn-ibm{font-family:'IBM Plex Sans',-apple-system,'Helvetica Neue',Arial,sans-serif;font-size:20px;font-weight:700;color:#0F62FE;letter-spacing:-.5px;}
+.topnav .tn-div{width:1px;height:18px;background:#C8CEDD;}
+.topnav .tn-title{font-family:'IBM Plex Sans',-apple-system,'Helvetica Neue',Arial,sans-serif;font-size:11px;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:#6B779A;}
+.topnav .tn-badge{font-family:'IBM Plex Sans',-apple-system,'Helvetica Neue',Arial,sans-serif;font-size:9px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;background:#0F62FE;color:#fff;padding:2px 10px;border-radius:20px;}
+.topnav .tn-links{display:flex;align-items:center;gap:0;overflow-x:auto;scrollbar-width:none;min-width:0;}
+.topnav .tn-links::-webkit-scrollbar{display:none;}
+.topnav .tn-links a{font-family:'IBM Plex Sans',-apple-system,'Helvetica Neue',Arial,sans-serif;font-size:9.5px;font-weight:400;letter-spacing:.08em;text-transform:uppercase;color:#6B779A;padding:6px 8px;border-bottom:2px solid transparent;white-space:nowrap;text-decoration:none;transition:color .12s;}
+.topnav .tn-links a:hover{color:#0043CE;text-decoration:none;}
+.topnav .tn-links a.active{color:#0F62FE;border-bottom-color:#0F62FE;background:rgba(15,98,254,.08);}
+.topnav .tn-links a.soon{opacity:.4;pointer-events:none;cursor:default;}
+.topnav .tn-sep{color:#C8CEDD;padding:0 1px;user-select:none;}
+.topnav .tn-sep.tn-grp{padding:0 8px;}
+.topnav .tn-right{display:none;}
+@media(max-width:1100px){.topnav{padding:0 14px;}.topnav .tn-title{display:none;}}
+</style>
+</head>
+<body>
+
+<!-- TOPBAR -->
+<nav class="topnav">
+  <div class="tn-left">
+    <span class="tn-ibm">IBM</span>
+    <span class="tn-div"></span>
+    <span class="tn-title">IBM SF Intel Brief</span>
+    <span class="tn-badge">Edition 17</span>
+  </div>
+  <div class="tn-links">
+    <a href="../../index.html">Hub</a>
+    <span class="tn-sep">·</span>
+    <a href="phase1.html">Phase 1 · Radar</a>
+    <span class="tn-sep">·</span>
+    <a href="phase2.html">Phase 2 · Intel</a>
+    <span class="tn-sep">·</span>
+    <a href="phase3.html">Phase 3 · Accounts</a>
+    <span class="tn-sep">·</span>
+    <a href="phase4.html" >Phase 4 · Contacts</a>
+    <span class="tn-sep tn-grp">|</span>
+    <a href="seller-spencer.html">Spencer</a>
+    <span class="tn-sep">·</span>
+    <a href="seller-shari.html" class="active">Shari</a>
+    <span class="tn-sep">·</span>
+    <a href="seller-michael.html">Michael</a>
+    <span class="tn-sep">·</span>
+    <a href="seller-hazem.html">Hazem &amp; Srajan</a>
+    <span class="tn-sep">·</span>
+    <a href="seller-mijee.html">Mijee</a>
+    <span class="tn-sep">·</span>
+    <a href="seller-mark.html">Mark</a>
+    <span class="tn-sep">·</span>
+    <a href="seller-bss.html">BSS Team</a>
+  </div>
+  <div class="tn-right">Dec 1, 2026 · IBM South Florida</div>
+</nav>
+
+<!-- PHASE TAB BAR -->
+<div class="phasebar">
+  <div class="ptab on" id="tab-p1" onclick="showPhase('p1')">Phase 1 · Radar</div>
+  <div class="ptab-sep">/</div>
+  <div class="ptab" id="tab-p2" onclick="showPhase('p2')">Phase 2 · Intel Brief</div>
+  <div class="ptab-sep">/</div>
+  <div class="ptab" id="tab-p3" onclick="showPhase('p3')">Phase 3 · My Accounts</div>
+  <div class="ptab-sep">/</div>
+  <div class="ptab" id="tab-p4" onclick="showPhase('p4')">Phase 4 · Contacts</div>
+</div>
+
+<!-- HERO -->
+<div class="hero">
+  <div>
+    <a class="hero-back" href="../../index.html">← Master Hub</a>
+    <div class="hero-eyebrow">South Florida SE Team · Edition 17 · Dec 1, 2026</div>
+    <div class="hero-name">Hello, Shari</div>
+    <div class="hero-sub">Shari Zahed · 3 Accounts Covered · Nov 24 – Dec 1, 2026 · Herc CEO change Jan 1 (31 days)</div>
+    <div class="hero-stats">
+      <div class="hstat"><div class="hstat-n">3</div><div class="hstat-l">Total Accts</div></div>
+      <div class="hstat"><div class="hstat-n strike">0</div><div class="hstat-l">Strike</div></div>
+      <div class="hstat"><div class="hstat-n engage">3</div><div class="hstat-l">Engage</div></div>
+      <div class="hstat"><div class="hstat-n standby">0</div><div class="hstat-l">Standby</div></div>
+    </div>
+  </div>
+  <div class="priority-stack">
+    <div class="ps-lbl">Active Priority Action Stack</div>
+    <div class="ps-row">
+      <div class="ps-num">1</div>
+      <div class="ps-body">
+        <div class="ps-co">Icahn Enterprises L.P.</div>
+        <div class="ps-action">units closed $2.57 on Nov 25, about 46% below the Nov 13 close; $1.4B of notes due May 2027; election deadline Dec 11 (10 days). Pitch Planning Analytics + Manta Data Lineage to the CFO.</div>
+      </div>
+      <span class="ps-tier engage">Engage</span>
+    </div>
+    <div class="ps-row">
+      <div class="ps-num">2</div>
+      <div class="ps-body">
+        <div class="ps-co">Herc Rentals Inc.</div>
+        <div class="ps-action">CEO change Jan 1 (31 days); no company news Nov 24 – Dec 1; shares closed $144.96 on Nov 27 (up 6.1% on the day). Position Maximo and Planning Analytics.</div>
+      </div>
+      <span class="ps-tier engage">Engage</span>
+    </div>
+    <div class="ps-row">
+      <div class="ps-num">3</div>
+      <div class="ps-body">
+        <div class="ps-co">MasTec Inc.</div>
+        <div class="ps-action">Priced $1.5B of senior notes today, Dec 1 (closing Dec 7, 6 days); UBS fireside chat today. Murphy closed Nov 20 (11 days ago). Lead Planning Analytics + Data Fabric.</div>
+      </div>
+      <span class="ps-tier engage">Engage</span>
+    </div>
+  </div>
+</div>
+
+<!-- MARKET PULSE -->
+<div class="pulse-bar">
+  <div class="pulse-bar-lbl">Market Pulse — Signals That Affect Your Accounts This Week</div>
+  <div class="pulse-grid">
+    <div class="pulse-card pc-amber">
+      <span class="pc-tag">Icahn Enterprises</span>
+      <div class="pc-headline">Results came out Nov 3; units closed $2.57 on Nov 25 (about 46% below the Nov 13 close); $1.4B of notes due May 2027; election deadline Dec 11 (10 days); payout Dec 23 (22 days).</div>
+      <div class="pc-angle">IBM angle: <strong>IBM Planning Analytics + IBM Manta Data Lineage</strong></div>
+    </div>
+    <div class="pulse-card pc-amber">
+      <span class="pc-tag">Herc Rentals</span>
+      <div class="pc-headline">Q3 reported Oct 27 (beat, raised outlook); CEO change Jan 1 (31 days); shares closed $144.96 on Nov 27 (down 12.9% over 10 sessions).</div>
+      <div class="pc-angle">IBM angle: <strong>IBM Maximo + IBM Planning Analytics</strong></div>
+    </div>
+    <div class="pulse-card pc-amber">
+      <span class="pc-tag">MasTec Inc.</span>
+      <div class="pc-headline">Q3 reported Oct 29; $1.5B notes priced today, Dec 1 (closing Dec 7, 6 days); UBS fireside chat today; Murphy closed Nov 20 (11 days ago).</div>
+      <div class="pc-angle">IBM angle: <strong>IBM Planning Analytics + IBM Data Fabric</strong></div>
+    </div>
+  </div>
+</div>
+
+<!-- JUMP BAR -->
+<div class="acct-jump-bar" id="p1-jump-bar">
+  <span class="ajb-lbl">Jump to Account:</span>
+  <a class="ajb-pill engage" href="#acct-icahn">Icahn Enterprises</a>
+  <a class="ajb-pill engage" href="#acct-herc">Herc Rentals</a>
+  <a class="ajb-pill engage" href="#acct-mastec">MasTec Inc.</a>
+</div>
+
+<!-- PHASE 1 — RADAR & PLAY CALLER -->
+<div class="phase-panel active" id="panel-p1">
+<div class="main">
+
+  <div class="sec-hdr" id="acct-icahn"><span class="sec-label">Account 1 of 3 · Icahn Enterprises L.P.</span><div class="sec-rule"></div></div>
+
+<div class="card engage">
+
+    <div class="c-top">
+      <div class="c-top-meta">
+        <div class="c-acct-name">Icahn Enterprises L.P.</div>
+        <div class="c-meta">NASDAQ: IEP · Holding company (owns many businesses) · Sunny Isles Beach HQ · Q3 reported Tue Nov 3 (loss) · units closed $2.57 on Nov 25, a new 52-week low</div>
+      </div>
+      <div class="c-top-right">
+        <div class="c-urg cu-engage"><span class="cu-dot"></span>Engage</div>
+        <div class="c-brand-row">
+          <span class="c-brand-badge br-data">Data &amp; AI</span>
+          <span class="c-brand-badge br-auto">Automation</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="catalyst-bar">
+      <span class="cat-lbl">This Week</span>
+      <span class="cat-next soon">units closed $2.57 on Nov 25, about 46% below the Nov 13 close; $1.4B of notes due May 2027; unit-or-cash election deadline Dec 11 (10 days), payout Dec 23 (22 days); no company announcement found</span>
+      <span class="cat-sep">|</span>
+      <span class="cat-comp"><strong>Competing:</strong> Longview / Aptitude (consolidation) · no data lineage vendor (carried from Edition 14, not re-verified)</span>
+    </div>
+
+    <div class="c-body">
+      <div class="c-left-col">
+        <div class="c-sec-lbl">Where Things Stand — Dec 1, 2026</div>
+        <ul class="c-bullets"><li><strong>New this week: the units fell to a new low.</strong> They closed at <strong>$2.57 on Wed Nov 25, down 5.86%</strong>, after an intraday low of $2.425; markets were closed Nov 26 (Yahoo Finance). Last week's low was near $2.77 around Nov 19. From the $4.74 close on Nov 13, $2.57 is a drop of about 46% (derived); against the $7.55 close at the end of 2025 it is about 66%. At $2.57 the $2.00 yearly payout is a yield of about 78% (derived), which makes investors ask whether it is safe. Closes for Nov 27 and Nov 30 were not found. No company announcement, filing or analyst note states a cause for the drop; several of these pages are automated market summaries, so treat the percentages as indicative.</li><li><strong>New coverage on the May notes:</strong> Bloomberg-based coverage on Nov 25 says IEP has about $4.4B of bonds outstanding and told investors in its Q3 report (Nov 3) it cannot guarantee refinancing the $1.4B due in May 2027 on acceptable terms. A research note puts the May 2027 notes at $1,382M, holding-company cash at $921M on Sep 30, and notes no redemption notice had been filed by Nov 23. The notes became callable at par on Nov 15 (16 days ago); none has been announced in anything seen. <strong>Source conflict:</strong> one summary says $1B of 2027 notes; the others say $1.4B. Check the 10-Q.</li><li><strong>Dated items:</strong> unitholders must elect cash or more units by <strong>Dec 11</strong> (10 days); anyone who does not elect gets additional units. The $0.50 payout is due Dec 23 (22 days) to holders of record Nov 16. An automated blog says units outstanding rose more than 22% over the past year as the payout was partly funded with new units; treat that as not verified. Bloomberg-based posts say the chairman's net worth hit a record low of about $1.2B and that all of his units are pledged against about $1.3B of personal loans, so a lower unit price raises margin-call risk (a lender demanding more collateral). That is outside the company's own filings.</li><li>Icahn reported Q3 on Tue Nov 3 (28 days ago): a loss of $225M, or $0.31 per unit, against a $287M profit ($0.49) a year ago. Why: a $522M hedging loss (bets used to protect against price swings) and a $165M impairment charge outweighed record refining profit. One summary says the investment funds lost 43.8% in the first nine months of 2026. Indicative net asset value (what the holdings are worth after debts) was about $3.5B, up $865M since June 30, against a market value near $1.9B to $2.3B in the last two weeks. Next report is expected late February 2027; the date is not confirmed.</li><li>CVR Energy (Icahn's holding company owns about 70.8%) is buying two Marathon refineries (St. Paul Park, MN and Mandan, ND) for $4.2B. Funding includes $2.5B of secured debt, an $800M Trafigura preferred investment and a <strong>$500M Icahn backstop</strong>. CVR shares closed at $32.85 on Nov 20, down about 46% from Oct 20 (BeInCrypto); Bloomberg says about 40% since the deal. CVR's own Q3 was a record: adjusted refining margin $34.97 a barrel and revenue up 68.8% to $3.28B (Tickeron summary). The $1.25B of 9.250% notes due 2032 were expected to close Nov 25 (6 days ago); a closing was <strong>not confirmed</strong> in this scan. Closing of the refinery purchase is expected late 2026 or early 2027.</li><li><strong>Hiring signals:</strong> Hiring was not re-scanned for the Nov 24 – Dec 1 window. Carried from earlier editions: the Nov 10 Form 4 (CEO unit awards vesting Oct 31, 2028) is a retention signal, not a hire; an earlier note on the CFO role was not re-verified.</li></ul>
+
+        <div class="c-angle">
+          <div class="c-angle-lbl">IBM Angle — Why Now</div>
+          <div class="c-angle-lines"><div class="c-angle-line"><strong>Year-end close and the CVR deal:</strong> Icahn has to add up results from several businesses, plus two companies that also report on their own (CVR Energy and CVR Partners), a $4.2B refinery purchase with a possible $500M backstop, and $1.4B of notes due in May. Doing that by hand in spreadsheets is slow and easy to get wrong.</div><div class="c-angle-line"><strong>Planning Analytics:</strong> With the units down about 46% in two weeks, a payout yield near 78% and a Dec 11 election deadline (10 days), investors will check every number and every payout test. IBM Planning Analytics puts it all in one model, so the CFO can test "what if" cases for the payout, the hedges, the backstop and the May notes.</div><div class="c-angle-line"><strong>Manta Lineage:</strong> IBM Manta Data Lineage shows where every number came from, like a receipt for each figure. Results came out Nov 3, so the angle now is the payout, the refinancing and year-end close rather than the quarter itself.</div>
+          </div>
+        </div>
+
+        <div class="c-comp">
+          <div class="c-comp-lbl">Competitive · carried from Edition 14</div>
+          <div class="c-comp-txt"><strong>Longview/Aptitude</strong> is reported to do consolidation (not re-verified). IBM's counter: IBM adds scenario modeling AND Manta Lineage for auditability on top — Longview is half the answer. If Longview is already in place, IBM Manta is a non-competitive entry that adds traceability to whatever tool is running.</div>
+        </div>
+
+        <div class="c-opener">
+          <div class="c-opener-lbl">Door Opener</div>
+          <div class="c-opener-txt">"The units have fallen by nearly half in two weeks, and investors are asking about the May notes and whether the distribution is safe. Adding up several businesses by hand, with a $4.2B refinery deal and a possible backstop on the way, is where mistakes sneak in. IBM Planning Analytics puts it in one model, and Manta Lineage shows where each number came from. Can we show your finance team a 30-minute demo before year-end close?"</div>
+        </div>
+      </div>
+
+      <div class="c-right-col">
+        <div class="c-sell-hdr">How to Sell</div>
+        <div class="c-sell-block saas">
+          <div class="c-sell-type saas">SaaS Entry</div>
+          <div class="c-sell-txt"><strong>Planning Analytics</strong> — annual subscription. One model that adds up all the businesses and tests "what if" cases for the payout. CFO pitch: "replace the spreadsheet rollup."</div>
+          <span class="c-sell-pill saas">Planning Analytics SaaS</span>
+        </div>
+        <div class="c-sell-block trans">
+          <div class="c-sell-type trans">Transaction</div>
+          <div class="c-sell-txt"><strong>IBM Manta Data Lineage</strong> — a clear trail showing where each financial number came from, across Icahn and its subsidiaries. Auditors like this. Time it with year-end close and the CVR deal.</div>
+          <span class="c-sell-pill trans">Manta Lineage Tx</span>
+        </div>
+        <div class="c-sell-block motion">
+          <div class="c-sell-type motion">Do This Now</div>
+          <div class="c-sell-txt">1. Send a short note to the CFO and the VP of Finance &amp; Accounting that refers to the CVR refinery deal and the payout question.<br>2. Offer a Planning Analytics demo built on "many businesses, one view."<br>3. Ask who handles the CVR reconciliation, then position Manta Lineage.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="c-bottom">
+      <div class="c-spend">
+        <div class="cb-hdr spend">Tech Spend Lens · carried from Edition 14</div>
+        <div class="sp-row"><span class="sp-cat">FP&amp;A / Consolidation</span><div class="sp-bar-wrap"><div class="sp-bar high" style="width:78%"></div></div></div>
+        <div class="sp-row"><span class="sp-cat">External Audit</span><div class="sp-bar-wrap"><div class="sp-bar med" style="width:60%"></div></div></div>
+        <div class="sp-row"><span class="sp-cat">Investor Relations Tech</span><div class="sp-bar-wrap"><div class="sp-bar med" style="width:40%"></div></div></div>
+        <div class="sp-row"><span class="sp-cat">Data Lineage</span><div class="sp-bar-wrap"><div class="sp-bar low" style="width:10%"></div></div></div>
+        <div class="sp-scale">Relative to est. total tech spend — illustrative · Low / Mid / High</div>
+        <div class="sp-insight">The cost of a wrong number in an investor report dwarfs the cost of IBM software. <strong>Frame IBM as cost reduction: less audit time, less analyst labor, less CFO exposure.</strong></div>
+      </div>
+      <div class="c-bets">
+        <div class="cb-hdr bets">Bets · carried from Edition 14</div>
+        <div class="bet-item">
+          <span class="bet-tag big">Big</span>
+          <span class="bet-txt"><strong>Planning Analytics as the Icahn consolidation standard</strong> — every portfolio change (Pep Boys sold, next acquisition in) is an IBM expansion event, not a rebuild.</span>
+        </div>
+        <div class="bet-item">
+          <span class="bet-tag small">Small</span>
+          <span class="bet-txt"><strong>Manta Q4 investor report pilot</strong> — cover three key figures in the Q4 report. CFO sees the provenance map. Converts to full deployment Q1.</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="c-actions">
+      <a class="c-btn c-btn-intel" href="#" onclick="showPhase('p2');setTimeout(()=>document.getElementById('p2-icahn').scrollIntoView({behavior:'smooth'}),100);return false;">Full Intel →</a>
+      <a class="c-btn c-btn-snav" href="https://www.linkedin.com/sales/search/people?query=(filters%3AList((type%3ACURRENT_COMPANY%2Cvalues%3AList((id%3A1763494%2CselectionType%3AINCLUDED)))))" target="_blank" rel="noopener">SNav ↗</a>
+    </div>
+
+    <!-- PLAY CALLER -->
+    <div class="play-caller">
+      <div class="pc-hdr">
+        <span class="pc-hdr-lbl">Play Caller</span>
+        <span class="pc-hdr-account">Icahn Enterprises · Engage · Year-End Close and the CVR Deal</span>
+      </div>
+      <div class="pc-body">
+        <div class="pc-col">
+          <span class="pc-col-lbl pcl-who">Who to Call</span>
+          <div class="pc-txt">
+            <strong>CFO</strong> at Icahn Enterprises. Results came out Nov 3, so the quarter itself is no longer the hook. The hooks now are year-end close, the $4.2B CVR refinery deal with a possible $500M backstop, and a unit price that closed at $2.57 on Nov 25, about 46% below the Nov 13 close, after the $0.50 payout went ex-dividend on Nov 16.<br><br>
+            <strong>VP of Finance &amp; Accounting</strong> — secondary. Open the CFO conversation first, then loop this person in to confirm where the manual consolidation pain is greatest.<br><br><strong>Account owner:</strong> Shari Zahed (Book 5) · <strong>Specialists:</strong> owner only
+            <div class="pc-second">
+              <span class="pc-second-lbl">Second Move</span>
+              Ask who is running the CVR refinery deal reconciliation and the 2027 notes decision. Results are already public, so IBM's pitch on traceability now rides on year-end close, not on investor reaction to the quarter.
+            </div>
+          </div>
+        </div>
+        <div class="pc-col">
+          <span class="pc-col-lbl pcl-say">What to Say</span>
+          <div class="pc-quote">"The units have fallen by nearly half in two weeks, and investors are asking about the May notes and whether the distribution is safe. Adding up several businesses by hand, with a $4.2B refinery deal and a possible backstop on the way, is where mistakes sneak in. IBM Planning Analytics puts it in one model, and Manta Lineage shows where each number came from. Can we show your finance team a 30-minute demo before year-end close?"</div>
+          <div class="pc-txt" style="margin-top:10px;font-size:11.5px;color:#6a8aaa;">
+            If they push back on timing: "Year-end close is busy, so I will keep it to one slide that shows how IBM covers both the efficiency problem (one model) and the accountability problem (a trail for every number)."
+          </div>
+        </div>
+        <div class="pc-col">
+          <span class="pc-col-lbl pcl-wait">If You Wait</span>
+          <div class="pc-txt">
+            The Q3 follow-up window has already passed (results Nov 3). What is left is year-end close and the CVR refinery deal, and the 2027 notes became callable on Nov 15. <strong>No company announcement was found in Nov 24 – Dec 1, but the unit-or-cash election deadline is Dec 11 (10 days) and the payout is Dec 23 (22 days), which gives a reason to call. The next earnings catalyst is the Q4 report in early 2027; waiting past year-end close costs IBM the sharpest entry point left in the account.</strong>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="sec-hdr" id="acct-herc"><span class="sec-label">Account 2 of 3 · Herc Rentals / Herc Holdings</span><div class="sec-rule"></div></div>
+
+<div class="card engage">
+
+    <div class="c-top">
+      <div class="c-top-meta">
+        <div class="c-acct-name">Herc Rentals / Herc Holdings</div>
+        <div class="c-meta">NYSE: HRI · Equipment Rental · $1.364B Q3 sales · New CEO starts Jan 1, 2027 (31 days) · closed $144.96 on Fri Nov 27</div>
+      </div>
+      <div class="c-top-right">
+        <div class="c-urg cu-engage"><span class="cu-dot"></span>Engage</div>
+        <div class="c-brand-row">
+          <span class="c-brand-badge br-data">Data &amp; AI</span>
+          <span class="c-brand-badge br-auto">Automation</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="catalyst-bar">
+      <span class="cat-lbl">This Week</span>
+      <span class="cat-next soon">no company news found Nov 24 – Dec 1; shares closed $144.96 on Nov 27 (up 6.1% on the day, down 12.9% over 10 sessions); CEO change Jan 1 (31 days); ProControl safety-training launch Nov 18 (13 days ago); no dated company event in the next 10 days</span>
+      <span class="cat-sep">|</span>
+      <span class="cat-comp"><strong>Competing:</strong> Salesforce (CRM) · legacy fleet management tools (carried from Edition 14, not re-verified)</span>
+    </div>
+
+    <div class="c-body">
+      <div class="c-left-col">
+        <div class="c-sec-lbl">What Just Happened — Nov 24 – Dec 1, 2026</div>
+        <ul class="c-bullets"><li><strong>Nothing new from Herc itself surfaced in the Nov 24 – Dec 1 scan</strong> (no release, filing or conference remarks found). The stock bounced: it closed at <strong>$144.96 on Fri Nov 27, up 6.09%</strong> from $136.64 on Wed Nov 25 (markets were closed Nov 26), and is down 12.94% over the last 10 sessions (StockInvest). The Nov 20 intraday low of $132.84 is carried from last week. Over Nov 25 to 27 the S&amp;P 500 rose 1.60% and the NYSE Composite 1.26%, so this is partly a market rebound; StockInvest says Herc beat the Composite by 4.83 points. No Herc announcement explains either the Nov 20 fall or the bounce. The 52-week range of $88.45 to $188.35 is carried from Nov 23, not re-checked.</li><li><strong>Analysts and holders:</strong> MarketBeat (Nov 30) counts six Buy and three Hold ratings. The targets it lists are all from Oct 28: BNP Paribas Exane $176 (neutral), Baird $240 (outperform), Wells Fargo $200 (overweight) and Barclays $200 (overweight). State Street cut its stake 22.1% in Q3 (selling 359,104 shares; it still holds 3.78%); institutions own 93.11%. Argus's Hold at $165 (Nov 18) and last week's $201.57 consensus are carried, not re-checked. A Zacks note says the stock is down 17.8% since the Oct 27 report (the article date was not shown) and that its 2026 and 2027 earnings estimates are rising ($7.87 and $11.38 per share).</li><li>From the same Zacks pages: net leverage (debt compared with yearly earnings) was <strong>3.9x</strong>, which last week's card carried as unchecked; long-term debt was about $8.0B and liquidity about $2.1B. Zacks names "elevated operating expenses, integration challenges and substantial debt" as limits on margin growth. The Q3 raise also lifted planned net rental spending to $1.0–1.1B and gross capex to $1.45–1.6B, which is a bigger fleet to track.</li><li>Carried: on Wed Nov 18 (13 days ago) Herc added <strong>online safety training to ProControl</strong>, its customer platform for renting and managing equipment (Business Wire, Stock Titan), so operator certifications now sit next to fleet data. Herc runs 615 North American locations and reported about $4.4B of 2025 revenue.</li><li>Results are unchanged: Herc reported Q3 on Tue Oct 27 (35 days ago) and beat. Sales were $1.364B (up 4.6%); equipment rental revenue was $1.254B (up 12%). Adjusted EPS was $3.91 vs about $2.92 expected. Adjusted EBITDA (a common measure of cash profit) was $603M, a 44.2% margin. Full-year targets were raised to adjusted EBITDA of $2.10–2.15B and rental revenue of about $4.48–4.55B. A higher target means the team now has to prove it, quarter after quarter.</li><li>Leadership: on Jan 1, 2027 (31 days) the current President becomes CEO and the CEO becomes executive chairman. Stock Titan reports the IT integration of the H&amp;E branches (ERP, fleet management, pricing, CRM, logistics, BI, HR and the customer platform) is complete, so the next question is how to use one set of data. Herc was listed for the Baird 2026 Global Industrial Conference; no remarks from it were found. Margin pressure from fuel and freight (carried from Edition 13, not re-checked) still applies.</li><li><strong>Hiring signals:</strong> Hiring was not re-scanned for the Nov 24 – Dec 1 window. Carried: a <strong>Senior Business Operations Analyst</strong> posting at Herc Rentals (Bonita Springs, FL) dated Nov 9 (22 days ago), a business-operations role and not a data or AI role. A <strong>Manager, Digital Logistics Platforms</strong> and a <strong>Cloud and Platform Engineering Manager</strong> were listed in an earlier scan; their posting dates are not shown, so treat them as signals to check.</li></ul>
+
+        <div class="c-angle">
+          <div class="c-angle-lbl">IBM Angle</div>
+          <div class="c-angle-lines"><div class="c-angle-line"><strong>From connecting systems to using the data:</strong> Herc promised more profit while fuel and freight costs squeeze margins and debt stays high (3.9x), and the H&amp;E systems work is now done. The shares fell hard on Nov 20 and have only partly bounced, which puts more weight on every quarterly number. The problem moves from "connect the systems" to "use the data": where is each machine, how busy is it, and what does it earn?</div><div class="c-angle-line"><strong>watsonx.data and Planning Analytics:</strong> IBM watsonx.data puts the fleet data from Herc and H&amp;E in one place. IBM Planning Analytics lets finance test "what if" cases on spending and prices, now that planned fleet spending is higher.</div><div class="c-angle-line"><strong>Data team is being built now:</strong> The open platform and cloud engineering roles, and the new ProControl training records, suggest the data team is being built now. IBM Data Fabric covers any systems still left to join.</div>
+          </div>
+        </div>
+
+        <div class="c-comp">
+          <div class="c-comp-lbl">Competitive · carried from Edition 14</div>
+          <div class="c-comp-txt"><strong>Legacy fleet management tools</strong> (Wynne, Point of Rental; not re-verified) handle transactions, not analytics. IBM Planning Analytics is the layer above those tools — not a replacement, an addition that turns operational data into forward-looking decisions. IBM wins without displacing anything.</div>
+        </div>
+
+        <div class="c-opener">
+          <div class="c-opener-lbl">Door Opener</div>
+          <div class="c-opener-txt">"With the H&amp;E systems work behind you, new leadership starting in January and a bigger fleet plan for next year, finance will want one clear view of how busy every machine is and what it earns. IBM helps rental companies build that view. Can we find 20 minutes before year-end?"</div>
+        </div>
+      </div>
+
+      <div class="c-right-col">
+        <div class="c-sell-hdr">How to Sell</div>
+        <div class="c-sell-block saas">
+          <div class="c-sell-type saas">SaaS Entry</div>
+          <div class="c-sell-txt"><strong>watsonx.data + Planning Analytics</strong> — one view of fleet use and "what if" planning for the combined Herc and H&amp;E. Pitch: "deliver on the higher target you just set."</div>
+          <span class="c-sell-pill saas">watsonx.data SaaS</span>
+        </div>
+        <div class="c-sell-block trans">
+          <div class="c-sell-type trans">Transaction</div>
+          <div class="c-sell-txt"><strong>Data Fabric</strong> — a one-time project to join H&amp;E's systems with Herc's. Reporting on environmental goals (ESG) can be added to the same project.</div>
+          <span class="c-sell-pill trans">Data Fabric Tx</span>
+        </div>
+        <div class="c-sell-block motion">
+          <div class="c-sell-type motion">Do This Now</div>
+          <div class="c-sell-txt">1. Lead with the proof-of-guidance angle: "the analytics to back up the raised numbers", not the stock move.<br>2. Reach the digital and cloud platform leads (the open roles) with the fleet-use view for Herc + H&amp;E, and mention ProControl as the customer-facing data layer.<br>3. Use the Jan 1 leadership change (31 days) as a reason to meet before year-end.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="c-bottom">
+      <div class="c-spend">
+        <div class="cb-hdr spend">Tech Spend Lens · carried from Edition 14</div>
+        <div class="sp-row"><span class="sp-cat">Fleet Management Ops</span><div class="sp-bar-wrap"><div class="sp-bar high" style="width:80%"></div></div></div>
+        <div class="sp-row"><span class="sp-cat">Demand Forecasting</span><div class="sp-bar-wrap"><div class="sp-bar med" style="width:45%"></div></div></div>
+        <div class="sp-row"><span class="sp-cat">AI / Predictive Analytics</span><div class="sp-bar-wrap"><div class="sp-bar low" style="width:18%"></div></div></div>
+        <div class="sp-scale">Relative to est. total tech spend — illustrative · Low / Mid / High</div>
+        <div class="sp-insight">Herc's margin improvement is tied to utilization rates. <strong>Every 1 point of utilization improvement at $4.5B revenue scale is meaningful.</strong> IBM's ROI argument is utilization-based, not software-price-based.</div>
+      </div>
+      <div class="c-bets">
+        <div class="cb-hdr bets">Bets · carried from Edition 14</div>
+        <div class="bet-item">
+          <span class="bet-tag big">Big</span>
+          <span class="bet-txt"><strong>Planning Analytics as Herc's fleet intelligence platform</strong> — if IBM owns the demand forecasting layer, every fleet expansion and new market entry is an IBM expansion event.</span>
+        </div>
+        <div class="bet-item">
+          <span class="bet-tag small">Small</span>
+          <span class="bet-txt"><strong>2027 budget planning pilot</strong> — one region's fleet utilization model built for the Q4 planning cycle. New CEO sees IBM's value before the first budget is locked.</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="c-actions">
+      <a class="c-btn c-btn-intel" href="#" onclick="showPhase('p2');setTimeout(()=>document.getElementById('p2-herc').scrollIntoView({behavior:'smooth'}),100);return false;">Full Intel →</a>
+      <a class="c-btn c-btn-snav" href="https://www.linkedin.com/sales/search/people?query=(filters%3AList((type%3ACURRENT_COMPANY%2Cvalues%3AList((id%3A4324%2CselectionType%3AINCLUDED)))))" target="_blank" rel="noopener">SNav ↗</a>
+    </div>
+
+    <!-- PLAY CALLER -->
+    <div class="play-caller">
+      <div class="pc-hdr">
+        <span class="pc-hdr-lbl">Play Caller</span>
+        <span class="pc-hdr-account">Herc Rentals · Engage · CEO Change Jan 1 — 39 Days</span>
+      </div>
+      <div class="pc-body">
+        <div class="pc-col">
+          <span class="pc-col-lbl pcl-who">Who to Call</span>
+          <div class="pc-txt">
+            <strong>CIO or the digital and cloud platform leads</strong> at Herc (the open roles). The H&amp;E systems work is reported complete, so the question is how to use one set of fleet data. The CEO change on Jan 1 (31 days) is the reason to meet before year-end.<br><br>
+            <strong>COO / VP Fleet Operations</strong> — secondary. The Maximo conversation (one fleet record, fix machines before they break) is an operations-level pain.<br><br><strong>Account owner:</strong> Shari Zahed (Book 5) · <strong>Specialists:</strong> owner only
+            <div class="pc-second">
+              <span class="pc-second-lbl">Second Move</span>
+              Use the Jan 1 leadership change (31 days) as the reason to ask who is shaping the 2027 plan. Ask the executive team for a meeting before year-end while the plan is still being shaped, not after the budget is locked.
+            </div>
+          </div>
+        </div>
+        <div class="pc-col">
+          <span class="pc-col-lbl pcl-say">What to Say</span>
+          <div class="pc-quote">"With the H&amp;E systems work behind you, new leadership starting in January and a bigger fleet plan for next year, finance will want one clear view of how busy every machine is and what it earns. IBM helps rental companies build that view. Can we find 20 minutes before year-end?"</div>
+          <div class="pc-txt" style="margin-top:10px;font-size:11.5px;color:#6a8aaa;">
+            Reference the Q3 guidance raise — Herc is growing fast. IBM's pitch is: "You're scaling to $4.5B in rental revenue. The decisions that move utilization 1–2 points at that scale are IBM Planning Analytics decisions."
+          </div>
+        </div>
+        <div class="pc-col">
+          <span class="pc-col-lbl pcl-wait">If You Wait</span>
+          <div class="pc-txt">
+            The leadership change is Jan 1, 2027 (31 days). Once the new CEO is settled into the role in Q1, the 2027 budget will be set and a vendor list will be forming. IBM is most valuable to a team still shaping its agenda. <strong>The window is the rest of November and December. After that, IBM is competing on a locked budget, not creating a new line item.</strong>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="sec-hdr" id="acct-mastec"><span class="sec-label">Account 3 of 3 · MasTec Inc.</span><div class="sec-rule"></div></div>
+
+<div class="card engage">
+
+    <div class="c-top">
+      <div class="c-top-meta">
+        <div class="c-acct-name">MasTec Inc.</div>
+        <div class="c-meta">NYSE: MTZ · Infrastructure Contractor · $24.5B record backlog · Coral Gables HQ · Murphy deal ($1.25B) closed Nov 20 · $1.5B notes priced Dec 1</div>
+      </div>
+      <div class="c-top-right">
+        <div class="c-urg cu-engage"><span class="cu-dot"></span>Engage</div>
+        <div class="c-brand-row"><span class="c-brand-badge br-data">Data &amp; AI</span><span class="c-brand-badge br-auto">Automation</span><span class="c-brand-badge br-pc">Power</span></div>
+      </div>
+    </div>
+
+    <div class="catalyst-bar">
+      <span class="cat-lbl">This Week</span>
+      <span class="cat-next soon">priced $1.5B of senior notes today, Dec 1 (closing Dec 7, 6 days); fireside chat at the UBS conference today, about 2:40 p.m. ET; Murphy deal closed Nov 20 (11 days ago)</span>
+      <span class="cat-sep">|</span>
+      <span class="cat-comp"><strong>Competing:</strong> Oracle (ERP) · Palantir (operational analytics) (carried from Edition 14, not re-verified)</span>
+    </div>
+
+    <div class="c-body">
+      <div class="c-left-col">
+        <div class="c-sec-lbl">What Just Happened — Nov 24 – Dec 1, 2026</div>
+        <ul class="c-bullets"><li><strong>New this week:</strong> MasTec announced the pricing of a <strong>$1.5B public offering of senior notes</strong> (listed Dec 1 on the FT page; Stock Titan carries the release). The notes are senior unsecured, and closing is expected <strong>Dec 7</strong> (6 days). A Yahoo Finance summary of the preliminary prospectus says there are two tranches, 3-year and 7-year fixed-rate, and that the money is to repay the term loans taken for the Murphy deal. The release text I could read was cut off after "repay all of its", and I did not find the interest rates, so <strong>the exact use of proceeds and the coupons are not confirmed</strong>. The notes are larger than the $1.25B purchase price, so check what else they refinance. The Murphy leverage plan (about 2.7x pro forma at Sep 30, below 2.0x during calendar 2027) is carried; the effect of the notes on it was not found.</li><li><strong>Dated event today:</strong> senior management gives a <strong>fireside chat at the UBS Global Industrials and Transportation Conference on Tue Dec 1 at about 2:40 p.m. ET</strong> (announced Nov 24; webcast on mastec.com, replay about 30 days). Nothing from the chat was available at the time of this scan, so do not quote it; check the replay.</li><li><strong>Murphy (carried, closed Nov 20, 11 days ago):</strong> MasTec bought Murphy Corporation, a mechanical contractor founded in 1907 with about 1,600 employees (about 1,200 union craft workers), for about <strong>$1.25B in cash</strong> plus a possible earnout over three years. Murphy expects about $775M of 2026 revenue and about $140M of adjusted EBITDA, so the price is about 8.9 times EBITDA (derived). The completion release is dated Nov 20; Murphy becomes a new operating group in the Clean Energy and Infrastructure segment and its management stays. MasTec expects it to add to revenue, EPS, adjusted EBITDA and operating cash flow right away.</li><li><strong>The stock:</strong> it fell 12.2% on Fri Nov 20, then rose about 10% on Mon Nov 23 (10.2% per Quantisnow, 10.8% per a LinkedIn post; the sources differ) with no company-specific news named. A quote page showed a previous close of $157.65 and a market value of about $12.7B; the date was not shown. Morgan Stanley started coverage at Equal Weight with a $220 target on Nov 17 (14 days ago), carried. A Tickeron note keeps 2026 guidance at GAAP diluted EPS of $5.69 to $6.01 and revenue of about $18.3B.</li><li>Results are unchanged: MasTec reported Q3 on Thu Oct 29 (33 days ago). Sales were $5.152B (up 30%). Adjusted EBITDA was $486M (up 30%). Backlog (signed work not yet finished) hit a record $24.5B, with Power Delivery backlog at $8.9B. About 34% of backlog is master service agreements with no minimum purchase (Zacks). Price targets were cut after Oct 29 (Roth to $380, Piper to $269, Baird to $232, TD Cowen to $310), carried. The margin and guidance conflict (5.3% vs 5.1%) is still open; check the Q3 release.</li><li>Carried, not re-checked: on Nov 5 MasTec said it paused another large deal to favor buybacks; no source says whether Murphy is that deal, so do not link them. The Superior Group deal (July) added $1.8B of backlog and about 3,500 people, and MasTec announced an AI deployment from Gritt across Renewables projects with Q3. With Superior and now Murphy, two acquired companies' systems have to roll into one set of numbers, and AI oversight is already a live topic.</li><li><strong>Hiring signals:</strong> Hiring was not re-scanned for the Nov 24 – Dec 1 window. The earlier Financial Reporting Analyst and Chief Data Center Officer notes were not re-verified; confirm before citing.</li></ul>
+
+        <div class="c-angle">
+          <div class="c-angle-lbl">IBM Angle</div>
+          <div class="c-angle-lines"><div class="c-angle-line"><strong>A planning and integration problem:</strong> MasTec has more work than ever, more people than ever, a record backlog, and now a $1.25B acquisition on top of Superior, with a $1.5B bond deal pricing to replace the loan that paid for it. That is a planning and integration problem.</div><div class="c-angle-line"><strong>Planning Analytics:</strong> IBM Planning Analytics puts every business segment, plus Superior and Murphy, into one view and lets the CFO test "what if" cases for cash, debt and the path from 2.7x to below 2.0x.</div><div class="c-angle-line"><strong>Data Fabric, then Power and Storage:</strong> IBM Data Fabric connects Superior's and Murphy's systems to MasTec's without waiting on a big ERP move. IBM Power and Storage fit the data-center work Murphy's service business targets. Start with Investor Relations for a warm introduction to the CFO and CIO.</div>
+          </div>
+        </div>
+
+        <div class="c-comp">
+          <div class="c-comp-lbl">Competitive · carried from Edition 14</div>
+          <div class="c-comp-txt"><strong>Palantir</strong> is reported to be pitching operational analytics to large infrastructure contractors (not re-verified). IBM's counter: Palantir models data. IBM moves it, stores it, and governs it — Palantir needs IBM's infrastructure layer to work at MasTec's scale. Frame IBM as the foundation, not the competitor.</div>
+        </div>
+
+        <div class="c-opener">
+          <div class="c-opener-lbl">Door Opener</div>
+          <div class="c-opener-txt">"Congratulations on closing Murphy and pricing the new notes. With a record backlog, Superior still being folded in, and now a second large acquisition, finance needs one clear view across every segment. IBM Planning Analytics gives your CFO that view and lets the team test 'what if' cases on cash and leverage. Can we find 20 minutes with finance or IT leadership before year-end?"</div>
+        </div>
+      </div>
+
+      <div class="c-right-col">
+        <div class="c-sell-hdr">How to Sell</div>
+        <div class="c-sell-block saas">
+          <div class="c-sell-type saas">SaaS Entry</div>
+          <div class="c-sell-txt"><strong>Planning Analytics</strong> — annual subscription. One planning tool for all segments plus Superior, with cash and debt "what if" cases. Pitch: "your backlog is too big for spreadsheets."</div>
+          <span class="c-sell-pill saas">Planning Analytics SaaS</span>
+        </div>
+        <div class="c-sell-block trans">
+          <div class="c-sell-type trans">Transaction</div>
+          <div class="c-sell-txt"><strong>Data Fabric + Power10</strong> — join Superior's data to MasTec's. Folding in Superior is the first project; data-center and clean-energy analytics is the next step.</div>
+          <span class="c-sell-pill trans">Data Fabric + Power10</span>
+        </div>
+        <div class="c-sell-block motion">
+          <div class="c-sell-type motion">Do This Now</div>
+          <div class="c-sell-txt">1. Reach Investor Relations: "saw the Murphy close and the $1.5B notes; wanted to connect on planning and leverage across segments." Do not quote today's UBS chat until the replay is out.<br>2. Ask for a CFO / CIO introduction around leverage (2.7x to below 2.0x), cash and integration of two acquired companies.<br>3. Scope Data Fabric for the Superior and Murphy integration; mention watsonx.governance for the Gritt AI rollout.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="c-bottom">
+      <div class="c-spend">
+        <div class="cb-hdr spend">Tech Spend Lens · carried from Edition 14</div>
+        <div class="sp-row"><span class="sp-cat">Project Ops / Field IT</span><div class="sp-bar-wrap"><div class="sp-bar high" style="width:82%"></div></div></div>
+        <div class="sp-row"><span class="sp-cat">ERP / Integration</span><div class="sp-bar-wrap"><div class="sp-bar high" style="width:70%"></div></div></div>
+        <div class="sp-row"><span class="sp-cat">Data / Storage</span><div class="sp-bar-wrap"><div class="sp-bar med" style="width:48%"></div></div></div>
+        <div class="sp-row"><span class="sp-cat">AI / Analytics</span><div class="sp-bar-wrap"><div class="sp-bar low" style="width:22%"></div></div></div>
+        <div class="sp-scale">Relative to est. total tech spend — illustrative · Low / Mid / High</div>
+        <div class="sp-insight">MasTec's Superior Group deal brought more data systems to connect, and the acquisition it paused on Nov 5 could resume. <strong>IBM wins on every M&amp;A event — Data Fabric is the integration layer that makes each acquisition additive, not disruptive.</strong></div>
+      </div>
+      <div class="c-bets">
+        <div class="cb-hdr bets">Bets · carried from Edition 14</div>
+        <div class="bet-item">
+          <span class="bet-tag big">Big</span>
+          <span class="bet-txt"><strong>IBM as MasTec's data infrastructure standard</strong> — Storage + Data Fabric as the layer across all four segments. Every acquisition is an IBM expansion event at $18B revenue scale.</span>
+        </div>
+        <div class="bet-item">
+          <span class="bet-tag small">Small</span>
+          <span class="bet-txt"><strong>Acquisition integration pilot</strong> — the Superior Group integration (or the next deal if talks resume). IBM Data Fabric connects the acquired company's data systems in 60 days. Fast proof, high visibility.</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="c-actions">
+      <a class="c-btn c-btn-intel" href="#" onclick="showPhase('p2');setTimeout(()=>document.getElementById('p2-mastec').scrollIntoView({behavior:'smooth'}),100);return false;">Full Intel →</a>
+      <a class="c-btn c-btn-snav" href="https://www.linkedin.com/sales/search/people?query=(filters%3AList((type%3ACURRENT_COMPANY%2Cvalues%3AList((id%3A15551%2CselectionType%3AINCLUDED)))))" target="_blank" rel="noopener">SNav ↗</a>
+    </div>
+
+    <!-- PLAY CALLER -->
+    <div class="play-caller">
+      <div class="pc-hdr">
+        <span class="pc-hdr-lbl">Play Caller</span>
+        <span class="pc-hdr-account">MasTec · Engage · Baird Remarks: Deals vs Buybacks</span>
+      </div>
+      <div class="pc-body">
+        <div class="pc-col">
+          <span class="pc-col-lbl pcl-who">Who to Call</span>
+          <div class="pc-txt">
+            <strong>Investor Relations</strong> at MasTec Coral Gables HQ — the warm way in (tenure not re-verified). Ask for a CFO / CIO introduction around margins, cash and the Murphy integration (closed Nov 20, 11 days ago) and the new $1.5B notes.<br><br>
+            <strong>CFO</strong> — secondary. The Planning Analytics conversation (one view across every segment plus Superior) is a finance-level pain.<br><br><strong>Account owner:</strong> Shari Zahed (Book 5) · <strong>Specialists:</strong> owner only
+            <div class="pc-second">
+              <span class="pc-second-lbl">Second Move</span>
+              Ask for an in-person meeting in Coral Gables. MasTec is a Miami-area company — IBM South Florida has a geographic relationship advantage here that a national vendor doesn't.
+            </div>
+          </div>
+        </div>
+        <div class="pc-col">
+          <span class="pc-col-lbl pcl-say">What to Say</span>
+          <div class="pc-quote">"Congratulations on closing Murphy and pricing the new notes. With a record backlog, Superior still being folded in, and now a second large acquisition, finance needs one clear view across every segment. IBM Planning Analytics gives your CFO that view and lets the team test 'what if' cases on cash and leverage. Can we find 20 minutes with finance or IT leadership before year-end?"</div>
+          <div class="pc-txt" style="margin-top:10px;font-size:11.5px;color:#6a8aaa;">
+            If they mention Palantir (carried from Edition 14, not re-verified): "Palantir models your data. IBM moves it, stores it, and connects it across every new acquisition. Both are better when IBM's infrastructure layer is underneath."
+          </div>
+        </div>
+        <div class="pc-col">
+          <span class="pc-col-lbl pcl-wait">If You Wait</span>
+          <div class="pc-txt">
+            MasTec closed the $1.25B Murphy deal on Nov 20 (11 days ago), priced $1.5B of new notes today, and is still weighing buybacks. If IBM is not established as the planning and data layer before the next deal, each acquired company's IT team selects its own tools and the technical debt is harder to unwind later. <strong>No dated event falls in the next 10 days, so the window is open, not forced.</strong>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+</div><!-- /main p1 -->
+</div><!-- /panel-p1 -->
+
+<!-- PHASE 2 — DEEP INTEL BRIEF -->
+<div class="phase-panel" id="panel-p2">
+<div class="main">
+
+
+
+  <!-- ══ ACCOUNT 1: ICAHN ENTERPRISES ══ -->
+  <div class="p2-page engage" id="p2-icahn">
+
+    <div class="p2-header-row">
+      <div class="p2-logo-box">
+        <img class="p2-logo" src="LOGOS/icahn.png" alt="Icahn Enterprises Logo" onerror="this.parentElement.innerHTML='<b>IEP</b>'">
+      </div>
+      <div class="p2-header-text">
+        <div class="p2-se-horizon">IBM SF Intel Brief · Phase 2 Deep Intel · Shari Zahed</div>
+        <div class="p2-name-large">Icahn Enterprises L.P.</div>
+        <div class="p2-date-line">NASDAQ: IEP · Holding company (owns many businesses) · Sunny Isles Beach FL · Q3 reported Tue Nov 3 (loss) · ex-dividend Nov 16 · Nov 24 – Dec 1, 2026</div>
+      </div>
+      <div class="p2-header-right">
+        <span class="p2-tier-badge p2-tier-engage">Engage — Year-End Close &amp; CVR Deal</span>
+        <div class="c-brand-row">
+          <span class="c-brand-badge br-data">Data &amp; AI</span>
+          <span class="c-brand-badge br-auto">Automation</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="p2-pulse-row">
+      <span class="p2-pulse-badge">Live Pulse</span>
+      <div class="p2-pulse-text">
+        <strong>Results came out Nov 3 (loss of $0.31 a unit), so the follow-up window has passed; no company announcement in Nov 24 – Dec 1, but the unit-or-cash election deadline is Dec 11 (10 days).</strong> The units closed at $2.57 on Nov 25, about 46% below the Nov 13 close; the $0.50 payout is due Dec 23 (22 days); the 2027 notes became callable at par on Nov 15; and CVR Energy's $4.2B refinery purchase (with a possible $500M Icahn backstop) is on the way. <strong>Pitch Planning Analytics and Manta Data Lineage around year-end close and the CVR deal.</strong>
+      </div>
+    </div>
+
+    <div class="p2-linkedin-row">
+      <div class="p2-li-text">LinkedIn Company Profile · <strong>Sales Navigator Company ID 1763494</strong> · Browse verified current employees</div>
+      <a class="p2-li-btn" href="https://www.linkedin.com/sales/search/people?query=(filters%3AList((type%3ACURRENT_COMPANY%2Cvalues%3AList((id%3A1763494%2CselectionType%3AINCLUDED)))))" target="_blank" rel="noopener">Open Sales Nav ↗</a>
+    </div>
+
+    <div class="p2-intel-grid">
+      <div class="p2-grid-col p2-grid-col-l">
+        <div class="p2-grid-lbl"><span class="p2-grid-chevron">▸</span> Business &amp; Financial Signals</div>
+        <ul><li><strong>New this week: the units fell to a new low.</strong> They closed at <strong>$2.57 on Wed Nov 25, down 5.86%</strong>, after an intraday low of $2.425; markets were closed Nov 26 (Yahoo Finance). Last week's low was near $2.77 around Nov 19. From the $4.74 close on Nov 13, $2.57 is a drop of about 46% (derived); against the $7.55 close at the end of 2025 it is about 66%. At $2.57 the $2.00 yearly payout is a yield of about 78% (derived), which makes investors ask whether it is safe. Closes for Nov 27 and Nov 30 were not found. No company announcement, filing or analyst note states a cause for the drop; several of these pages are automated market summaries, so treat the percentages as indicative.</li><li><strong>New coverage on the May notes:</strong> Bloomberg-based coverage on Nov 25 says IEP has about $4.4B of bonds outstanding and told investors in its Q3 report (Nov 3) it cannot guarantee refinancing the $1.4B due in May 2027 on acceptable terms. A research note puts the May 2027 notes at $1,382M, holding-company cash at $921M on Sep 30, and notes no redemption notice had been filed by Nov 23. The notes became callable at par on Nov 15 (16 days ago); none has been announced in anything seen. <strong>Source conflict:</strong> one summary says $1B of 2027 notes; the others say $1.4B. Check the 10-Q.</li><li><strong>Dated items:</strong> unitholders must elect cash or more units by <strong>Dec 11</strong> (10 days); anyone who does not elect gets additional units. The $0.50 payout is due Dec 23 (22 days) to holders of record Nov 16. An automated blog says units outstanding rose more than 22% over the past year as the payout was partly funded with new units; treat that as not verified. Bloomberg-based posts say the chairman's net worth hit a record low of about $1.2B and that all of his units are pledged against about $1.3B of personal loans, so a lower unit price raises margin-call risk (a lender demanding more collateral). That is outside the company's own filings.</li><li>Icahn reported Q3 on Tue Nov 3 (28 days ago): a loss of $225M, or $0.31 per unit, against a $287M profit ($0.49) a year ago. Why: a $522M hedging loss (bets used to protect against price swings) and a $165M impairment charge outweighed record refining profit. One summary says the investment funds lost 43.8% in the first nine months of 2026. Indicative net asset value (what the holdings are worth after debts) was about $3.5B, up $865M since June 30, against a market value near $1.9B to $2.3B in the last two weeks. Next report is expected late February 2027; the date is not confirmed.</li><li>CVR Energy (Icahn's holding company owns about 70.8%) is buying two Marathon refineries (St. Paul Park, MN and Mandan, ND) for $4.2B. Funding includes $2.5B of secured debt, an $800M Trafigura preferred investment and a <strong>$500M Icahn backstop</strong>. CVR shares closed at $32.85 on Nov 20, down about 46% from Oct 20 (BeInCrypto); Bloomberg says about 40% since the deal. CVR's own Q3 was a record: adjusted refining margin $34.97 a barrel and revenue up 68.8% to $3.28B (Tickeron summary). The $1.25B of 9.250% notes due 2032 were expected to close Nov 25 (6 days ago); a closing was <strong>not confirmed</strong> in this scan. Closing of the refinery purchase is expected late 2026 or early 2027.</li></ul>
+      </div>
+
+      <div class="p2-grid-col p2-grid-col-m">
+        <div class="p2-grid-lbl"><span class="p2-grid-chevron">▸</span> Technology Infrastructure &amp; Gaps</div>
+        <ul><li>Icahn adds up results from five businesses, and each uses its own accounting style. Doing this by hand in spreadsheets is slow and easy to get wrong.</li><li>CVR Energy and CVR Partners also publish their own public reports. Icahn has to match them to its own numbers, which creates audit risk.</li><li>Pep Boys was sold, so that business is now shown separately ("discontinued operations"). This adds work on top of the five-business total.</li><li>At the $2.57 close on Nov 25, the $2.00 yearly payout is about 78% of the unit price (derived), so investors read every report closely. Every figure must be traceable to its source.</li><li><strong>Hiring:</strong> "The units have fallen sharply since the payout went ex-dividend, and investors are asking whether the distribution is safe. Adding up several businesses by hand, with a $4.2B refinery deal and a possible backstop on the way, is where mistakes sneak in. IBM Planning Analytics puts it in one model, and Manta Lineage shows where each number came from. Can we show your finance team a 30-minute demo before year-end close?"</li><li><strong>Longview / Aptitude (carried from Edition 14, not re-verified):</strong> Consolidation software is said to be in use, without forward-looking scenario modeling or automated lineage.</li></ul>
+      </div>
+
+      <div class="p2-grid-col p2-grid-col-r">
+        <div class="p2-grid-lbl"><span class="p2-grid-chevron">▸</span> Key Target Personas</div>
+        <div class="p2-contact-entry"><div class="p2-contact-name">CFO / Chief Accounting Officer</div><div class="p2-contact-role">Owns the five-business total and SEC filings</div><div class="p2-contact-hook">Planning Analytics: one consolidated view</div></div><div class="p2-contact-entry"><div class="p2-contact-name">CIO / VP Technology</div><div class="p2-contact-role">Runs finance systems across the businesses</div><div class="p2-contact-hook">Manta Data Lineage + Data Fabric</div></div><div class="p2-contact-entry"><div class="p2-contact-name">CVR Energy CFO</div><div class="p2-contact-role">Files the refiner's own reports that feed Icahn</div><div class="p2-contact-hook">Matching numbers between parent and subsidiary</div></div>
+      </div>
+    </div>
+
+    <div class="p2-play-bar">
+      <div class="p2-pb-hdr">
+        <div>
+          <div class="p2-pb-main-title">IBM Strategic Sales Plays · Icahn Enterprises L.P.</div>
+          <div class="p2-pb-sub-title">IBM Planning Analytics + IBM Manta Data Lineage · <strong>Supporting:</strong> IBM watsonx.data (one data base across the five businesses and CVR)</div>
+        </div>
+        <span class="p2-pb-badge-pill">Entry: CFO → CIO → CVR Energy CFO</span>
+      </div>
+      <div class="p2-play-detail-grid">
+<div class="p2-play-detail-col"><div class="p2-play-rank-badge"><span class="p2-play-rank-num">1</span> Best Play</div><div class="p2-play-detail-name">IBM Planning Analytics (Five-Business Total)</div><div class="p2-play-detail-body"><strong>One view of Energy, Investment, Real Estate, Home Fashion and Pharma.</strong> With Pep Boys now sold, the model also handles the "discontinued operations" change, and the CFO can test "what if" cases for the payout.</div></div>
+<div class="p2-play-detail-col"><div class="p2-play-rank-badge"><span class="p2-play-rank-num">2</span> Play 2</div><div class="p2-play-detail-name">IBM Manta Data Lineage (A Receipt for Every Number)</div><div class="p2-play-detail-body">Manta maps every source, step and calculation automatically. When auditors ask "where did this number come from?", the answer is ready.</div></div>
+<div class="p2-play-detail-col"><div class="p2-play-rank-badge"><span class="p2-play-rank-num">3</span> Play 3</div><div class="p2-play-detail-name">IBM watsonx.data (Match the CVR Reports)</div><div class="p2-play-detail-body">Puts Icahn and CVR data in one place so the public reports line up. A longer-term step after the first conversation.</div></div>
+      </div>
+    </div>
+
+    <div class="p2-lower-section">
+      <div class="p2-ls-box">
+        <div class="p2-ls-lbl">Do This Now — Action Plan</div>
+        <div class="p2-action-text">1. Send a short note to the CFO and the VP of Finance &amp; Accounting that refers to the CVR refinery deal and the payout question. 2. Offer a Planning Analytics demo built on "many businesses, one view." 3. Ask who handles the CVR reconciliation, then position Manta Lineage.</div>
+      </div>
+      <div class="p2-ls-box">
+        <div class="p2-ls-lbl">Verbatim Door Opener</div>
+        <div class="p2-talk-track-text">"The units have fallen by nearly half in two weeks, and investors are asking about the May notes and whether the distribution is safe. Adding up several businesses by hand, with a $4.2B refinery deal and a possible backstop on the way, is where mistakes sneak in. IBM Planning Analytics puts it in one model, and Manta Lineage shows where each number came from. Can we show your finance team a 30-minute demo before year-end close?"</div>
+      </div>
+    </div>
+
+  </div><!-- /p2-icahn -->
+
+  <!-- ══ ACCOUNT 2: HERC RENTALS ══ -->
+  <div class="p2-page engage" id="p2-herc">
+
+    <div class="p2-header-row">
+      <div class="p2-logo-box">
+        <img class="p2-logo" src="LOGOS/herc.png" alt="Herc Rentals Logo" onerror="this.parentElement.innerHTML='<b>HRI</b>'">
+      </div>
+      <div class="p2-header-text">
+        <div class="p2-se-horizon">IBM SF Intel Brief · Phase 2 Deep Intel · Shari Zahed</div>
+        <div class="p2-name-large">Herc Rentals / Herc Holdings Inc.</div>
+        <div class="p2-date-line">NYSE: HRI · Equipment Rental · Bonita Springs FL · $1.364B Q3 sales · New CEO starts Jan 1, 2027 (31 days) · Nov 24 – Dec 1, 2026</div>
+      </div>
+      <div class="p2-header-right">
+        <span class="p2-tier-badge p2-tier-engage">Engage — CEO Change Jan 1 (31 Days)</span>
+        <div class="c-brand-row">
+          <span class="c-brand-badge br-data">Data &amp; AI</span>
+          <span class="c-brand-badge br-auto">Automation</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="p2-pulse-row">
+      <span class="p2-pulse-badge">Live Pulse</span>
+      <div class="p2-pulse-text">
+        <strong>Q3 reported Oct 27 (beat, raised outlook); no company news in Nov 24 – Dec 1; shares closed $144.96 on Nov 27; ProControl safety-training launch Nov 18 (13 days ago).</strong> The shares bounced 6.1% on Nov 27 after the Nov 20 fall, partly a market rebound with no company news. The CEO change is Jan 1, 2027 (31 days). <strong>The H&amp;E systems work is reported complete (Stock Titan), so lead with Maximo for one fleet record and Planning Analytics for the savings and fleet-use view.</strong>
+      </div>
+    </div>
+
+    <div class="p2-linkedin-row">
+      <div class="p2-li-text">LinkedIn Company Profile · <strong>Sales Navigator Company ID 4324</strong> · Browse verified current employees</div>
+      <a class="p2-li-btn" href="https://www.linkedin.com/sales/search/people?query=(filters%3AList((type%3ACURRENT_COMPANY%2Cvalues%3AList((id%3A4324%2CselectionType%3AINCLUDED)))))" target="_blank" rel="noopener">Open Sales Nav ↗</a>
+    </div>
+
+    <div class="p2-intel-grid">
+      <div class="p2-grid-col p2-grid-col-l">
+        <div class="p2-grid-lbl"><span class="p2-grid-chevron">▸</span> Business &amp; Financial Signals</div>
+        <ul><li><strong>Nothing new from Herc itself surfaced in the Nov 24 – Dec 1 scan</strong> (no release, filing or conference remarks found). The stock bounced: it closed at <strong>$144.96 on Fri Nov 27, up 6.09%</strong> from $136.64 on Wed Nov 25 (markets were closed Nov 26), and is down 12.94% over the last 10 sessions (StockInvest). The Nov 20 intraday low of $132.84 is carried from last week. Over Nov 25 to 27 the S&amp;P 500 rose 1.60% and the NYSE Composite 1.26%, so this is partly a market rebound; StockInvest says Herc beat the Composite by 4.83 points. No Herc announcement explains either the Nov 20 fall or the bounce. The 52-week range of $88.45 to $188.35 is carried from Nov 23, not re-checked.</li><li><strong>Analysts and holders:</strong> MarketBeat (Nov 30) counts six Buy and three Hold ratings. The targets it lists are all from Oct 28: BNP Paribas Exane $176 (neutral), Baird $240 (outperform), Wells Fargo $200 (overweight) and Barclays $200 (overweight). State Street cut its stake 22.1% in Q3 (selling 359,104 shares; it still holds 3.78%); institutions own 93.11%. Argus's Hold at $165 (Nov 18) and last week's $201.57 consensus are carried, not re-checked. A Zacks note says the stock is down 17.8% since the Oct 27 report (the article date was not shown) and that its 2026 and 2027 earnings estimates are rising ($7.87 and $11.38 per share).</li><li>From the same Zacks pages: net leverage (debt compared with yearly earnings) was <strong>3.9x</strong>, which last week's card carried as unchecked; long-term debt was about $8.0B and liquidity about $2.1B. Zacks names "elevated operating expenses, integration challenges and substantial debt" as limits on margin growth. The Q3 raise also lifted planned net rental spending to $1.0–1.1B and gross capex to $1.45–1.6B, which is a bigger fleet to track.</li><li>Carried: on Wed Nov 18 (13 days ago) Herc added <strong>online safety training to ProControl</strong>, its customer platform for renting and managing equipment (Business Wire, Stock Titan), so operator certifications now sit next to fleet data. Herc runs 615 North American locations and reported about $4.4B of 2025 revenue.</li><li>Results are unchanged: Herc reported Q3 on Tue Oct 27 (35 days ago) and beat. Sales were $1.364B (up 4.6%); equipment rental revenue was $1.254B (up 12%). Adjusted EPS was $3.91 vs about $2.92 expected. Adjusted EBITDA (a common measure of cash profit) was $603M, a 44.2% margin. Full-year targets were raised to adjusted EBITDA of $2.10–2.15B and rental revenue of about $4.48–4.55B. A higher target means the team now has to prove it, quarter after quarter.</li><li>Leadership: on Jan 1, 2027 (31 days) the current President becomes CEO and the CEO becomes executive chairman. Stock Titan reports the IT integration of the H&amp;E branches (ERP, fleet management, pricing, CRM, logistics, BI, HR and the customer platform) is complete, so the next question is how to use one set of data. Herc was listed for the Baird 2026 Global Industrial Conference; no remarks from it were found. Margin pressure from fuel and freight (carried from Edition 13, not re-checked) still applies.</li></ul>
+      </div>
+
+      <div class="p2-grid-col p2-grid-col-m">
+        <div class="p2-grid-lbl"><span class="p2-grid-chevron">▸</span> Technology Infrastructure &amp; Gaps</div>
+        <ul><li>Stock Titan reports the Herc and H&E systems are now integrated. The open question is using the combined data: "which machines are free right now, and what does each one earn?" Confirm in discovery whether any systems are still separate.</li><li>Equipment use and repair costs by branch are rolled up in spreadsheets, so reports arrive late.</li><li>Repair schedules may still differ between Herc and H&E machines, which would lower uptime (time a machine is ready to rent). Not verified; ask.</li><li>Tracking savings from the merger uses fixed models that cannot adjust when demand shifts by region.</li><li><strong>Hiring:</strong> Hiring was not re-scanned for the Nov 24 – Dec 1 window. Carried: a <strong>Senior Business Operations Analyst</strong> posting at Herc Rentals (Bonita Springs, FL) dated Nov 9 (22 days ago), a business-operations role and not a data or AI role. A <strong>Manager, Digital Logistics Platforms</strong> and a <strong>Cloud and Platform Engineering Manager</strong> were listed in an earlier scan; their posting dates are not shown, so treat them as signals to check.</li><li><strong>Wynne Systems / legacy fleet ERP (carried from Edition 14, not re-verified):</strong> Rental systems are said to track transactions after the fact rather than simulate regional demand.</li></ul>
+      </div>
+
+      <div class="p2-grid-col p2-grid-col-r">
+        <div class="p2-grid-lbl"><span class="p2-grid-chevron">▸</span> Key Target Personas</div>
+        <div class="p2-contact-entry"><div class="p2-contact-name">Chief Operating Officer</div><div class="p2-contact-role">Runs branches and equipment</div><div class="p2-contact-hook">IBM Maximo: one fleet record</div></div><div class="p2-contact-entry"><div class="p2-contact-name">Chief Information Officer</div><div class="p2-contact-role">Runs systems after the merger</div><div class="p2-contact-hook">watsonx.data: one place for the combined fleet data</div></div><div class="p2-contact-entry"><div class="p2-contact-name">VP Fleet Operations</div><div class="p2-contact-role">Keeps machines earning</div><div class="p2-contact-hook">Maximo: fix machines before they break</div></div>
+      </div>
+    </div>
+
+    <div class="p2-play-bar">
+      <div class="p2-pb-hdr">
+        <div>
+          <div class="p2-pb-main-title">IBM Strategic Sales Plays · Herc Rentals / Herc Holdings</div>
+          <div class="p2-pb-sub-title">IBM Maximo + IBM Planning Analytics · <strong>Supporting:</strong> IBM Data Fabric (for any Herc and H&E systems still left to join)</div>
+        </div>
+        <span class="p2-pb-badge-pill">Entry: CIO → COO → VP Fleet Operations</span>
+      </div>
+      <div class="p2-play-detail-grid">
+<div class="p2-play-detail-col"><div class="p2-play-rank-badge"><span class="p2-play-rank-num">1</span> Best Play</div><div class="p2-play-detail-name">IBM Maximo (One Fleet Record)</div><div class="p2-play-detail-body"><strong>Put the Herc and H&E fleets in one list.</strong> Maximo sets common repair schedules, uses machine sensor data to see which ones need care, and gets rental machines back out faster.</div></div>
+<div class="p2-play-detail-col"><div class="p2-play-rank-badge"><span class="p2-play-rank-num">2</span> Play 2</div><div class="p2-play-detail-name">IBM Planning Analytics (Merger Savings and Use)</div><div class="p2-play-detail-body">Replaces fixed spreadsheets with live roll-ups by region, so the CFO can test rate and savings "what if" cases before investor calls.</div></div>
+<div class="p2-play-detail-col"><div class="p2-play-rank-badge"><span class="p2-play-rank-num">3</span> Play 3</div><div class="p2-play-detail-name">IBM Data Fabric (Join the Two Companies)</div><div class="p2-play-detail-body">Brings rental contracts, customers and delivery data from both old systems into one trusted layer.</div></div>
+      </div>
+    </div>
+
+    <div class="p2-lower-section">
+      <div class="p2-ls-box">
+        <div class="p2-ls-lbl">Do This Now — Action Plan</div>
+        <div class="p2-action-text">1. Lead with the proof-of-guidance angle: "the analytics to back up the raised numbers", not the stock move. 2. Reach the digital and cloud platform leads (the open roles) with the fleet-use view for Herc + H&amp;E, and mention ProControl as the customer-facing data layer. 3. Use the Jan 1 leadership change (31 days) as a reason to meet before year-end.</div>
+      </div>
+      <div class="p2-ls-box">
+        <div class="p2-ls-lbl">Verbatim Door Opener</div>
+        <div class="p2-talk-track-text">"With the H&amp;E systems work behind you, new leadership starting in January and a bigger fleet plan for next year, finance will want one clear view of how busy every machine is and what it earns. IBM helps rental companies build that view. Can we find 20 minutes before year-end?"</div>
+      </div>
+    </div>
+
+  </div><!-- /p2-herc -->
+
+  <!-- ══ ACCOUNT 3: MASTEC ══ -->
+  <div class="p2-page engage" id="p2-mastec">
+
+    <div class="p2-header-row">
+      <div class="p2-logo-box">
+        <img class="p2-logo" src="LOGOS/mastec.png" alt="MasTec Logo" onerror="this.parentElement.innerHTML='<b>MTZ</b>'">
+      </div>
+      <div class="p2-header-text">
+        <div class="p2-se-horizon">IBM SF Intel Brief · Phase 2 Deep Intel · Shari Zahed</div>
+        <div class="p2-name-large">MasTec Inc.</div>
+        <div class="p2-date-line">NYSE: MTZ · Infrastructure Engineering &amp; Construction · Coral Gables FL (HQ) · $24.5B Record Backlog · Nov 24 – Dec 1, 2026</div>
+      </div>
+      <div class="p2-header-right">
+        <span class="p2-tier-badge p2-tier-engage">Engage — Record $24.5B Backlog</span>
+        <div class="c-brand-row"><span class="c-brand-badge br-data">Data &amp; AI</span><span class="c-brand-badge br-auto">Automation</span><span class="c-brand-badge br-pc">Power</span></div>
+      </div>
+    </div>
+
+    <div class="p2-pulse-row">
+      <span class="p2-pulse-badge">Live Pulse</span>
+      <div class="p2-pulse-text">
+        <strong>Q3 reported Oct 29 (record $24.5B backlog); MasTec closed its $1.25B cash purchase of Murphy Corporation on Nov 20, and shares fell 10% to 12% that day.</strong> The full $250M buyback is available. Margin and guidance figures conflict between sources, so check the Q3 release before quoting them. <strong>Choosing between deals and buybacks needs a fast cash and debt view: Planning Analytics plus Data Fabric.</strong>
+      </div>
+    </div>
+
+    <div class="p2-linkedin-row">
+      <div class="p2-li-text">LinkedIn Company Profile · <strong>Sales Navigator Company ID 15551</strong> · Browse verified current employees</div>
+      <a class="p2-li-btn" href="https://www.linkedin.com/sales/search/people?query=(filters%3AList((type%3ACURRENT_COMPANY%2Cvalues%3AList((id%3A15551%2CselectionType%3AINCLUDED)))))" target="_blank" rel="noopener">Open Sales Nav ↗</a>
+    </div>
+
+    <div class="p2-intel-grid">
+      <div class="p2-grid-col p2-grid-col-l">
+        <div class="p2-grid-lbl"><span class="p2-grid-chevron">▸</span> Business &amp; Financial Signals</div>
+        <ul><li><strong>New this week:</strong> MasTec announced the pricing of a <strong>$1.5B public offering of senior notes</strong> (listed Dec 1 on the FT page; Stock Titan carries the release). The notes are senior unsecured, and closing is expected <strong>Dec 7</strong> (6 days). A Yahoo Finance summary of the preliminary prospectus says there are two tranches, 3-year and 7-year fixed-rate, and that the money is to repay the term loans taken for the Murphy deal. The release text I could read was cut off after "repay all of its", and I did not find the interest rates, so <strong>the exact use of proceeds and the coupons are not confirmed</strong>. The notes are larger than the $1.25B purchase price, so check what else they refinance. The Murphy leverage plan (about 2.7x pro forma at Sep 30, below 2.0x during calendar 2027) is carried; the effect of the notes on it was not found.</li><li><strong>Dated event today:</strong> senior management gives a <strong>fireside chat at the UBS Global Industrials and Transportation Conference on Tue Dec 1 at about 2:40 p.m. ET</strong> (announced Nov 24; webcast on mastec.com, replay about 30 days). Nothing from the chat was available at the time of this scan, so do not quote it; check the replay.</li><li><strong>Murphy (carried, closed Nov 20, 11 days ago):</strong> MasTec bought Murphy Corporation, a mechanical contractor founded in 1907 with about 1,600 employees (about 1,200 union craft workers), for about <strong>$1.25B in cash</strong> plus a possible earnout over three years. Murphy expects about $775M of 2026 revenue and about $140M of adjusted EBITDA, so the price is about 8.9 times EBITDA (derived). The completion release is dated Nov 20; Murphy becomes a new operating group in the Clean Energy and Infrastructure segment and its management stays. MasTec expects it to add to revenue, EPS, adjusted EBITDA and operating cash flow right away.</li><li><strong>The stock:</strong> it fell 12.2% on Fri Nov 20, then rose about 10% on Mon Nov 23 (10.2% per Quantisnow, 10.8% per a LinkedIn post; the sources differ) with no company-specific news named. A quote page showed a previous close of $157.65 and a market value of about $12.7B; the date was not shown. Morgan Stanley started coverage at Equal Weight with a $220 target on Nov 17 (14 days ago), carried. A Tickeron note keeps 2026 guidance at GAAP diluted EPS of $5.69 to $6.01 and revenue of about $18.3B.</li><li>Results are unchanged: MasTec reported Q3 on Thu Oct 29 (33 days ago). Sales were $5.152B (up 30%). Adjusted EBITDA was $486M (up 30%). Backlog (signed work not yet finished) hit a record $24.5B, with Power Delivery backlog at $8.9B. About 34% of backlog is master service agreements with no minimum purchase (Zacks). Price targets were cut after Oct 29 (Roth to $380, Piper to $269, Baird to $232, TD Cowen to $310), carried. The margin and guidance conflict (5.3% vs 5.1%) is still open; check the Q3 release.</li><li>Carried, not re-checked: on Nov 5 MasTec said it paused another large deal to favor buybacks; no source says whether Murphy is that deal, so do not link them. The Superior Group deal (July) added $1.8B of backlog and about 3,500 people, and MasTec announced an AI deployment from Gritt across Renewables projects with Q3. With Superior and now Murphy, two acquired companies' systems have to roll into one set of numbers, and AI oversight is already a live topic.</li></ul>
+      </div>
+
+      <div class="p2-grid-col p2-grid-col-m">
+        <div class="p2-grid-lbl"><span class="p2-grid-chevron">▸</span> Technology Infrastructure &amp; Gaps</div>
+        <ul><li>MasTec has five business groups (Communications, Power Delivery, Pipeline, Clean Energy and more) that each track work in their own system. The CFO has no single picture of the whole company.</li><li>The Superior Group deal (carried from Edition 13, not re-checked) added a sixth set of systems and about 3,500 people. Their numbers must now roll into MasTec's numbers.</li><li>Profit is getting squeezed (operating margin fell to 5.3% from 6.4%; Edition 13 figure, not re-checked), so the CFO needs to see cost and margin by group, fast.</li><li>Data-center building for big tech customers needs strong computers and storage, which is an infrastructure question for later.</li><li><strong>Hiring:</strong> Hiring was not re-scanned for the Nov 24 – Dec 1 window. The earlier Financial Reporting Analyst and Chief Data Center Officer notes were not re-verified; confirm before citing.</li><li><strong>Palantir (carried from Edition 14, not re-verified):</strong> Said to be pitching operational analytics, without enterprise storage or data federation underneath.</li></ul>
+      </div>
+
+      <div class="p2-grid-col p2-grid-col-r">
+        <div class="p2-grid-lbl"><span class="p2-grid-chevron">▸</span> Key Target Personas</div>
+        <div class="p2-contact-entry"><div class="p2-contact-name">Investor Relations</div><div class="p2-contact-role">Warm way in (tenure not re-verified)</div><div class="p2-contact-hook">Ask for a CFO / CIO introduction</div></div><div class="p2-contact-entry"><div class="p2-contact-name">Chief Financial Officer</div><div class="p2-contact-role">Adds up five groups plus Superior</div><div class="p2-contact-hook">Planning Analytics: one view of margin and cash</div></div><div class="p2-contact-entry"><div class="p2-contact-name">CIO / VP Technology</div><div class="p2-contact-role">Joining Superior systems and data-center work</div><div class="p2-contact-hook">Data Fabric + IBM Power10</div></div>
+      </div>
+    </div>
+
+    <div class="p2-play-bar">
+      <div class="p2-pb-hdr">
+        <div>
+          <div class="p2-pb-main-title">IBM Strategic Sales Plays · MasTec Inc.</div>
+          <div class="p2-pb-sub-title">IBM Planning Analytics + IBM Data Fabric · <strong>Supporting:</strong> IBM Power10 (computers for data-center building work)</div>
+        </div>
+        <span class="p2-pb-badge-pill">Entry: Investor Relations → CFO → CIO</span>
+      </div>
+      <div class="p2-play-detail-grid">
+<div class="p2-play-detail-col"><div class="p2-play-rank-badge"><span class="p2-play-rank-num">1</span> Best Play</div><div class="p2-play-detail-name">IBM Planning Analytics (One View for the CFO)</div><div class="p2-play-detail-body"><strong>Your backlog is too big for spreadsheets.</strong> Planning Analytics rolls Communications, Power Delivery, Pipeline, Clean Energy and Superior into one view of margin, backlog use and cost gaps. The CFO can test "what if" cases for cash and debt.</div></div>
+<div class="p2-play-detail-col"><div class="p2-play-rank-badge"><span class="p2-play-rank-num">2</span> Play 2</div><div class="p2-play-detail-name">IBM Data Fabric (Join Superior)</div><div class="p2-play-detail-body">Superior brought its own systems. Data Fabric links them to MasTec's planning tools so data flows between them, with no long ERP project first.</div></div>
+<div class="p2-play-detail-col"><div class="p2-play-rank-badge"><span class="p2-play-rank-num">3</span> Play 3</div><div class="p2-play-detail-name">IBM Power10 (Data-Center Work)</div><div class="p2-play-detail-body">Data-center jobs for large tech customers need fast, safe computers. Power10 is a later talk, after the planning conversation.</div></div>
+      </div>
+    </div>
+
+    <div class="p2-lower-section">
+      <div class="p2-ls-box">
+        <div class="p2-ls-lbl">Do This Now — Action Plan</div>
+        <div class="p2-action-text">1. Reach Investor Relations: "saw the Murphy close and the $1.5B notes; wanted to connect on planning and leverage across segments." Do not quote today's UBS chat until the replay is out. 2. Ask for a CFO / CIO introduction around leverage (2.7x to below 2.0x), cash and integration of two acquired companies. 3. Scope Data Fabric for the Superior and Murphy integration; mention watsonx.governance for the Gritt AI rollout.</div>
+      </div>
+      <div class="p2-ls-box">
+        <div class="p2-ls-lbl">Verbatim Door Opener</div>
+        <div class="p2-talk-track-text">"Congratulations on closing Murphy and pricing the new notes. With a record backlog, Superior still being folded in, and now a second large acquisition, finance needs one clear view across every segment. IBM Planning Analytics gives your CFO that view and lets the team test 'what if' cases on cash and leverage. Can we find 20 minutes with finance or IT leadership before year-end?"</div>
+      </div>
+    </div>
+
+  </div><!-- /p2-mastec -->
+
+
+</div><!-- /main p2 -->
+</div><!-- /panel-p2 -->
+
+<!-- PHASE 3 — MY ACCOUNTS -->
+<div class="phase-panel" id="panel-p3">
+<div class="main">
+
+
+
+  <div class="p3-shell">
+    <!-- Left Account Rail -->
+    <div class="p3-rail">
+      <div class="p3-rail-hdr">
+        <div class="p3-rail-title">Shari's Accounts</div>
+      </div>
+      <div class="p3-ra on" id="p3-ra-icahn" onclick="loadP3('icahn')">
+        <div class="p3-ra-name">Icahn Enterprises L.P.</div>
+        <span class="p3-ra-urg engage">Engage</span>
+        <div class="p3-ra-hook">units $2.57 on Nov 25 (-46% from Nov 13) · election deadline Dec 11 (10 days) · $1.4B notes due May 2027</div>
+      </div>
+      <div class="p3-ra" id="p3-ra-herc" onclick="loadP3('herc')">
+        <div class="p3-ra-name">Herc Rentals Inc.</div>
+        <span class="p3-ra-urg engage">Engage</span>
+        <div class="p3-ra-hook">CEO change Jan 1 (31 days) · closed $144.96 on Nov 27 · no company news Nov 24 – Dec 1 · Maximo</div>
+      </div>
+      <div class="p3-ra" id="p3-ra-mastec" onclick="loadP3('mastec')">
+        <div class="p3-ra-name">MasTec Inc.</div>
+        <span class="p3-ra-urg engage">Engage</span>
+        <div class="p3-ra-hook">$1.5B notes priced Dec 1 (closing Dec 7, 6 days) · UBS chat today · $24.5B backlog</div>
+      </div>
+    </div>
+
+    <!-- Right Detail Pane -->
+    <div class="p3-detail-pane">
+
+      <!-- Icahn Detail -->
+      <div class="p3-dp-card" id="p3-detail-icahn">
+        <div class="p3-dp-hdr">
+          <div class="p3-dp-hdr-top">
+            <div class="p3-dp-logo">
+              <img src="LOGOS/icahn.png" alt="Icahn Enterprises" onerror="this.parentElement.innerHTML='<b>IEP</b>'">
+            </div>
+            <div>
+              <div style="font-family:var(--mono);font-size:8.5px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-low);margin-bottom:2px;">Shari Zahed · Edition 17 · Dec 1, 2026</div>
+              <div class="p3-dp-acct-name">Icahn Enterprises L.P.</div>
+              <div class="p3-dp-acct-meta">NASDAQ: IEP · Holding company (owns many businesses) · Sunny Isles Beach HQ · Q3 reported Tue Nov 3 (loss) · units closed $2.57 on Nov 25, a new 52-week low</div>
+            </div>
+          </div>
+          <div class="p3-dp-thesis">
+            <strong>Account Thesis:</strong> Icahn has to add up results from several businesses, plus two companies that also report on their own (CVR Energy and CVR Partners), a $4.2B refinery purchase with a possible $500M backstop, and $1.4B of notes due in May. Doing that by hand in spreadsheets is slow and easy to get wrong, and with the units down about 46% in two weeks, a payout yield near 78% and a Dec 11 election deadline, investors will check every number and every payout test. IBM Planning Analytics puts it all in one model, so the CFO can test "what if" cases for the payout, the hedges, the backstop and the May notes. IBM Manta Data Lineage shows where every number came from, like a receipt for each figure. Results came out Nov 3, so the angle now is the payout, the refinancing and year-end close rather than the quarter itself.
+          </div>
+          <div class="p3-dp-vitals">
+            <div class="p3-vital"><div class="p3-vital-lbl">Tier</div><div class="p3-vital-val" style="color:var(--t4);">Engage</div></div>
+            <div class="p3-vital"><div class="p3-vital-lbl">IBM Lead</div><div class="p3-vital-val">Planning Analytics</div></div>
+            <div class="p3-vital"><div class="p3-vital-lbl">Expansion</div><div class="p3-vital-val">Manta Data Lineage</div></div>
+            <div class="p3-vital"><div class="p3-vital-lbl">Primary Entry</div><div class="p3-vital-val">CFO</div></div>
+          </div>
+        </div>
+
+        <div class="p3-dp-body">
+          <div class="p3-sec"><span class="p3-sec-lbl">What Changed This Week</span><div class="p3-sec-line"></div></div>
+  <div class="wc-list">
+    <div class="wc wc-new"><span class="wc-tag">NEW</span><div class="wc-txt">Units closed at $2.57 on Wed Nov 25, down 5.86% and a new low (intraday $2.425). That is about 46% below the Nov 13 close of $4.74 (derived). Markets were closed Nov 26, and closes for Nov 27 and Nov 30 were not found.</div></div>
+    <div class="wc wc-new"><span class="wc-tag">NEW</span><div class="wc-txt">Bloomberg-based coverage on Nov 25 says IEP has about $4.4B of bonds outstanding and told investors in its Q3 report it cannot guarantee refinancing the $1.4B due May 2027 on acceptable terms. A research note puts holding-company cash at $921M on Sep 30.</div></div>
+    <div class="wc wc-new"><span class="wc-tag">NEW</span><div class="wc-txt">Bloomberg-based posts say the chairman’s net worth hit a record low of about $1.2B and that all of his units are pledged against about $1.3B of personal loans. That is outside the company’s own filings.</div></div>
+    <div class="wc wc-context"><span class="wc-tag">CONTEXT</span><div class="wc-txt">Q3 was reported Tue Nov 3 (28 days ago): a loss of $225M, or $0.31 per unit, driven by a $522M hedging loss and a $165M write-down.</div></div>
+    <div class="wc wc-quiet"><span class="wc-tag">QUIET</span><div class="wc-txt">The May 2027 notes became callable at par on Nov 15 (16 days ago). No redemption announcement or notice was found.</div></div>
+  </div>
+  <div class="p3-sec"><span class="p3-sec-lbl">Key Dates</span><div class="p3-sec-line"></div></div>
+  <div class="kd-grid">
+    <div class="kd kd-past"><div class="kd-when"><span class="kd-mo">Nov</span><span class="kd-dy">15</span></div><div class="kd-body"><div class="kd-top"><span class="kd-wd">Sun Nov 15</span><span class="kd-days">(16 days ago)</span><span class="kd-kind">Past</span></div><div class="kd-txt">Senior notes due May 2027 became callable at par.</div></div></div>
+    <div class="kd kd-past"><div class="kd-when"><span class="kd-mo">Nov</span><span class="kd-dy">25</span></div><div class="kd-body"><div class="kd-top"><span class="kd-wd">Wed Nov 25</span><span class="kd-days">(6 days ago)</span><span class="kd-kind">Past</span></div><div class="kd-txt">CVR’s $1.25B of 9.250% notes due 2032 were expected to close. Closing was not confirmed in this scan.</div></div></div>
+    <div class="kd kd-deadline"><div class="kd-when"><span class="kd-mo">Dec</span><span class="kd-dy">11</span></div><div class="kd-body"><div class="kd-top"><span class="kd-wd">Fri Dec 11</span><span class="kd-days">(10 days)</span><span class="kd-kind">Deadline</span></div><div class="kd-txt">Unitholder deadline to elect cash or more units. No election means additional units.</div></div></div>
+    <div class="kd kd-conf"><div class="kd-when"><span class="kd-mo">Dec</span><span class="kd-dy">23</span></div><div class="kd-body"><div class="kd-top"><span class="kd-wd">Wed Dec 23</span><span class="kd-days">(22 days)</span><span class="kd-kind">Confirmed</span></div><div class="kd-txt">The $0.50 payout is due to holders of record on Nov 16.</div></div></div>
+    <div class="kd kd-est"><div class="kd-when"><span class="kd-mo">Feb</span><span class="kd-dy sm">2027</span></div><div class="kd-body"><div class="kd-top"><span class="kd-kind">Estimate</span></div><div class="kd-txt">Next report expected late February 2027. Date not confirmed.</div></div></div>
+  </div>
+          <div class="p3-sec"><span class="p3-sec-lbl">IBM Play Heat Scores</span><div class="p3-sec-line"></div></div>
+          <div class="p3-heat-grid">
+<div class="p3-heat-card" style="--hc:#b91c1c;"><div class="p3-heat-play">IBM Planning Analytics · Add Up the Businesses</div><div class="p3-heat-score">93</div><div class="p3-heat-bar"><div class="p3-heat-fill" style="width:93%;"></div></div><div class="p3-heat-conviction"><strong>Critical · SaaS: $240K–$480K/yr · Brand: D&amp;AI</strong><br>A small head-office team adds up several businesses plus two companies that report on their own (CVR Energy and CVR Partners), and a $4.2B refinery purchase is now on the way. That is a tooling problem, not a hiring problem. Q3 results came out Tue Nov 3 (loss of $0.31 a unit), so investors are checking every number.</div></div>
+<div class="p3-heat-card" style="--hc:#c2560c;"><div class="p3-heat-play">IBM Manta Data Lineage · Trail for Auditors</div><div class="p3-heat-score">88</div><div class="p3-heat-bar"><div class="p3-heat-fill" style="width:88%;"></div></div><div class="p3-heat-conviction"><strong>Hot · SaaS/Tx: $200K–$450K · Brand: D&amp;AI</strong><br>Shows every number back to its source journal entry. After a loss quarter, a clear trail for auditors and investors is easy to justify. The CFO change was carried from earlier research and is not re-verified.</div></div>
+<div class="p3-heat-card" style="--hc:#1d4ed8;"><div class="p3-heat-play">IBM watsonx.data · Data Across Subsidiaries</div><div class="p3-heat-score">68</div><div class="p3-heat-bar"><div class="p3-heat-fill" style="width:68%;"></div></div><div class="p3-heat-conviction"><strong>Warm · Transaction: $500K–$1.2M · Brand: D&amp;AI</strong><br>A longer-term data base across the energy and factory businesses. Raise it after the core financial close is handled.</div></div>
+          </div>
+
+          <div class="p3-sec"><span class="p3-sec-lbl">Competitive Threats · carried from Edition 14, not re-verified</span><div class="p3-sec-line"></div></div>
+          <div class="p3-threats">
+            <div class="p3-threat">
+              <div class="p3-threat-top">
+                <div class="p3-threat-name">Longview / Aptitude Software</div>
+                <span class="p3-threat-level">Active</span>
+              </div>
+              <div class="p3-threat-doing">Used for base financial consolidation; lacks dynamic scenario modeling and automated mathematical lineage.</div>
+              <div class="p3-threat-counter"><strong>IBM Counter:</strong> Position Manta Lineage as an audit protection layer directly above Longview, and Planning Analytics for fast scenario planning.</div>
+            </div>
+            <div class="p3-threat" style="border-left-color:var(--t4);">
+              <div class="p3-threat-top">
+                <div class="p3-threat-name">Manual Spreadsheets / External Audit Overhaul</div>
+                <span class="p3-threat-level" style="background:#431407;color:#fdba74;">Opportunity</span>
+              </div>
+              <div class="p3-threat-doing">Accounting team spends hundreds of hours manually verifying cross-entity journal adjustments.</div>
+              <div class="p3-threat-counter"><strong>IBM Counter:</strong> Frame IBM as pure CFO liability defense and labor cost takeout for quarterly audit preparation.</div>
+            </div>
+          </div>
+
+          <div class="p3-sec"><span class="p3-sec-lbl">Watch-outs</span><div class="p3-sec-line"></div></div>
+  <div class="wo-list">
+    <div class="wo wo-dont"><span class="wo-tag">DON'T SAY</span><div class="wo-txt">No company announcement, filing or analyst note states a cause for the drop.</div></div>
+    <div class="wo wo-conflict"><span class="wo-tag">CONFLICT</span><div class="wo-txt">One summary says $1B of 2027 notes; others say $1.4B. Check the 10-Q.</div></div>
+    <div class="wo wo-nv"><span class="wo-tag">NOT VERIFIED</span><div class="wo-txt">Several price pages are automated market summaries. Treat the percentages, and the 22% rise in units outstanding, as indicative.</div></div>
+    <div class="wo wo-nv"><span class="wo-tag">NOT VERIFIED</span><div class="wo-txt">The chairman’s pledged units and personal loans come from Bloomberg-based posts, not a filing.</div></div>
+  </div>
+          <div class="p3-sec"><span class="p3-sec-lbl">This Week's Move</span><div class="p3-sec-line"></div></div>
+          <div class="p3-move">
+            <div class="p3-move-row">
+              <span class="p3-move-lbl">Do Today</span>
+              <div class="p3-move-text">Send a short note to the CFO and the VP of Finance &amp; Accounting that refers to the CVR refinery deal and the payout question (the Dec 11 election deadline and the unit-price drop).</div>
+            </div>
+            <div class="p3-move-row">
+              <span class="p3-move-lbl">This Week</span>
+              <div class="p3-move-text">Offer a Planning Analytics demo built on "many businesses, one view," then ask who handles the CVR reconciliation and position Manta Lineage.</div>
+            </div>
+            <div class="p3-move-row">
+              <span class="p3-move-lbl">Talk Track</span>
+              <div class="p3-move-track">"The units have fallen by nearly half in two weeks, and investors are asking about the May notes and whether the distribution is safe. Adding up several businesses by hand, with a $4.2B refinery deal and a possible backstop on the way, is where mistakes sneak in. IBM Planning Analytics puts it in one model, and Manta Lineage shows where each number came from. Can we show your finance team a 30-minute demo before year-end close?"</div>
+            </div>
+          </div>
+        </div>
+      </div><!-- /icahn detail -->
+
+      <!-- Herc Detail -->
+      <div class="p3-dp-card" id="p3-detail-herc" style="display:none;">
+        <div class="p3-dp-hdr">
+          <div class="p3-dp-hdr-top">
+            <div class="p3-dp-logo">
+              <img src="LOGOS/herc.png" alt="Herc Rentals" onerror="this.parentElement.innerHTML='<b>HRI</b>'">
+            </div>
+            <div>
+              <div style="font-family:var(--mono);font-size:8.5px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-low);margin-bottom:2px;">Shari Zahed · Edition 17 · Dec 1, 2026</div>
+              <div class="p3-dp-acct-name">Herc Rentals / Herc Holdings Inc.</div>
+              <div class="p3-dp-acct-meta">NYSE: HRI · Equipment Rental · $1.364B Q3 sales · New CEO starts Jan 1, 2027 (31 days) · closed $144.96 on Fri Nov 27</div>
+            </div>
+          </div>
+          <div class="p3-dp-thesis">
+            <strong>Account Thesis:</strong> Herc promised more profit while fuel and freight costs squeeze margins and debt stays high (3.9x), and the H&amp;E systems work is now done. The shares fell hard on Nov 20 and have only partly bounced, which puts more weight on every quarterly number. That moves the problem from "connect the systems" to "use the data": where is each machine, how busy is it, and what does it earn? IBM watsonx.data puts the fleet data from Herc and H&amp;E in one place. IBM Planning Analytics lets finance test "what if" cases on spending and prices, now that planned fleet spending is higher. The open platform and cloud engineering roles, and the new ProControl training records, suggest the data team is being built now. IBM Data Fabric covers any systems still left to join.
+          </div>
+          <div class="p3-dp-vitals">
+            <div class="p3-vital"><div class="p3-vital-lbl">Tier</div><div class="p3-vital-val" style="color:var(--t4);">Engage</div></div>
+            <div class="p3-vital"><div class="p3-vital-lbl">IBM Lead</div><div class="p3-vital-val">Maximo</div></div>
+            <div class="p3-vital"><div class="p3-vital-lbl">Expansion</div><div class="p3-vital-val">Planning Analytics</div></div>
+            <div class="p3-vital"><div class="p3-vital-lbl">Primary Entry</div><div class="p3-vital-val">CIO</div></div>
+          </div>
+        </div>
+
+        <div class="p3-dp-body">
+          <div class="p3-sec"><span class="p3-sec-lbl">What Changed This Week</span><div class="p3-sec-line"></div></div>
+  <div class="wc-list">
+    <div class="wc wc-quiet"><span class="wc-tag">QUIET</span><div class="wc-txt">Nothing new from Herc itself surfaced in the Nov 24 – Dec 1 scan (no release, filing or conference remarks found).</div></div>
+    <div class="wc wc-new"><span class="wc-tag">NEW</span><div class="wc-txt">Shares closed at $144.96 on Fri Nov 27, up 6.09% from $136.64 on Wed Nov 25 (markets were closed Nov 26). They are down 12.94% over the last 10 sessions (StockInvest). The S&amp;P 500 rose 1.60% over Nov 25–27, so part of the bounce is the market.</div></div>
+    <div class="wc wc-new"><span class="wc-tag">NEW</span><div class="wc-txt">MarketBeat (Nov 30) counts six Buy and three Hold ratings. The targets it lists are all from Oct 28. State Street cut its stake 22.1% in Q3 (it still holds 3.78%).</div></div>
+    <div class="wc wc-carried"><span class="wc-tag">CARRIED</span><div class="wc-txt">On Wed Nov 18 (13 days ago) Herc added online safety training to ProControl, its customer platform for renting and managing equipment.</div></div>
+  </div>
+  <div class="p3-sec"><span class="p3-sec-lbl">Key Dates</span><div class="p3-sec-line"></div></div>
+  <div class="kd-grid">
+    <div class="kd kd-conf"><div class="kd-when"><span class="kd-mo">Jan</span><span class="kd-dy">1</span></div><div class="kd-body"><div class="kd-top"><span class="kd-wd">Fri Jan 1, 2027</span><span class="kd-days">(31 days)</span><span class="kd-kind">Confirmed</span></div><div class="kd-txt">The current President becomes CEO and the CEO becomes executive chairman.</div></div></div>
+    <div class="kd kd-none"><div class="kd-when"><span class="kd-mo">None</span><span class="kd-dy sm">set</span></div><div class="kd-body"><div class="kd-top"><span class="kd-kind">None set</span></div><div class="kd-txt">No dated company event in the next 10 days (per the Phase 1 card).</div></div></div>
+  </div>
+          <div class="p3-sec"><span class="p3-sec-lbl">IBM Play Heat Scores</span><div class="p3-sec-line"></div></div>
+          <div class="p3-heat-grid">
+<div class="p3-heat-card" style="--hc:#b91c1c;"><div class="p3-heat-play">IBM Maximo Application Suite · One Herc + H&amp;E Fleet</div><div class="p3-heat-score">91</div><div class="p3-heat-bar"><div class="p3-heat-fill" style="width:91%;"></div></div><div class="p3-heat-conviction"><strong>Critical · SaaS: $280K–$550K/yr · Brand: Automation</strong><br>Stock Titan reports the H&amp;E systems work is complete (not confirmed with Herc), so the question is now how to use one set of fleet data: repairs, asset life and value at the machine level. Maximo does that. The open platform and cloud engineering roles are undated.</div></div>
+<div class="p3-heat-card" style="--hc:#c2560c;"><div class="p3-heat-play">IBM Planning Analytics · H&amp;E Savings Tracking</div><div class="p3-heat-score">86</div><div class="p3-heat-bar"><div class="p3-heat-fill" style="width:86%;"></div></div><div class="p3-heat-conviction"><strong>Hot · SaaS: $180K–$360K/yr · Brand: D&amp;AI</strong><br>Herc raised its full-year targets on Oct 27, so the team now has to prove the numbers quarter after quarter. The stock fell about 11.5% on Nov 20 in a market-wide selloff with no company news, and the average analyst target slipped to $201.57 from $204.36 on Nov 3 (carried, not re-checked). The CFO needs a tracking model for the H&amp;E savings and a fast, clean forecast, not a hand-built spreadsheet.</div></div>
+<div class="p3-heat-card" style="--hc:#1d4ed8;"><div class="p3-heat-play">IBM Data Fabric · Cover Any Systems Still Left to Join</div><div class="p3-heat-score">74</div><div class="p3-heat-bar"><div class="p3-heat-fill" style="width:74%;"></div></div><div class="p3-heat-conviction"><strong>Warm · Transaction: $700K–$1.8M · Brand: D&amp;AI</strong><br>The H&amp;E systems work is reported complete (Stock Titan), so confirm in discovery what is still separate. Data Fabric links any remaining fleet, repair and customer data without copying it, and keeps Maximo and Planning Analytics accurate.</div></div>
+          </div>
+
+          <div class="p3-sec"><span class="p3-sec-lbl">Competitive Threats · carried from Edition 14, not re-verified</span><div class="p3-sec-line"></div></div>
+          <div class="p3-threats">
+            <div class="p3-threat">
+              <div class="p3-threat-top">
+                <div class="p3-threat-name">Wynne Systems / Legacy Fleet ERP</div>
+                <span class="p3-threat-level">Active</span>
+              </div>
+              <div class="p3-threat-doing">Records historical rental transactions but cannot simulate predictive fleet rebalancing across regions.</div>
+              <div class="p3-threat-counter"><strong>IBM Counter:</strong> Position Planning Analytics (and Maximo for the fleet record) as the forward-looking layer above Wynne Systems.</div>
+            </div>
+            <div class="p3-threat" style="border-left-color:var(--t4);">
+              <div class="p3-threat-top">
+                <div class="p3-threat-name">Salesforce CRM / Custom Reporting</div>
+                <span class="p3-threat-level" style="background:#431407;color:#fdba74;">Opportunity</span>
+              </div>
+              <div class="p3-threat-doing">Sales reps manually report account demand without mathematical fleet capacity constraints.</div>
+              <div class="p3-threat-counter"><strong>IBM Counter:</strong> Deliver multidimensional supply-and-demand modeling directly to executive leadership.</div>
+            </div>
+          </div>
+
+          <div class="p3-sec"><span class="p3-sec-lbl">Watch-outs</span><div class="p3-sec-line"></div></div>
+  <div class="wo-list">
+    <div class="wo wo-dont"><span class="wo-tag">DON'T SAY</span><div class="wo-txt">No Herc announcement, earnings report or filing explains the Nov 20 fall or the bounce. Do not lead with the stock move.</div></div>
+    <div class="wo wo-nv"><span class="wo-tag">NOT VERIFIED</span><div class="wo-txt">The 52-week range ($88.45 to $188.35), Argus’s Hold at $165 and last week’s $201.57 consensus are carried from Nov 23, not re-checked.</div></div>
+    <div class="wo wo-nv"><span class="wo-tag">NOT VERIFIED</span><div class="wo-txt">A Zacks note says the stock is down 17.8% since the Oct 27 report. The article date was not shown.</div></div>
+    <div class="wo wo-nv"><span class="wo-tag">NOT VERIFIED</span><div class="wo-txt">Margin pressure from fuel and freight is carried from Edition 13, not re-checked.</div></div>
+  </div>
+          <div class="p3-sec"><span class="p3-sec-lbl">This Week's Move</span><div class="p3-sec-line"></div></div>
+          <div class="p3-move">
+            <div class="p3-move-row">
+              <span class="p3-move-lbl">Do Today</span>
+              <div class="p3-move-text">Lead with the raised outlook ("the analytics to back up the new numbers") and reach the digital and cloud platform leads with the one-fleet-record view.</div>
+            </div>
+            <div class="p3-move-row">
+              <span class="p3-move-lbl">This Week</span>
+              <div class="p3-move-text">Use the Jan 1 leadership change (31 days) as the reason to meet before year-end; bring Planning Analytics for the H&amp;E savings view.</div>
+            </div>
+            <div class="p3-move-row">
+              <span class="p3-move-lbl">Talk Track</span>
+              <div class="p3-move-track">"With the H&amp;E systems work behind you, new leadership starting in January and a bigger fleet plan for next year, finance will want one clear view of how busy every machine is and what it earns. IBM helps rental companies build that view. Can we find 20 minutes before year-end?"</div>
+            </div>
+          </div>
+        </div>
+      </div><!-- /herc detail -->
+
+      <!-- MasTec Detail -->
+      <div class="p3-dp-card" id="p3-detail-mastec" style="display:none;">
+        <div class="p3-dp-hdr">
+          <div class="p3-dp-hdr-top">
+            <div class="p3-dp-logo">
+              <img src="LOGOS/mastec.png" alt="MasTec" onerror="this.parentElement.innerHTML='<b>MTZ</b>'">
+            </div>
+            <div>
+              <div style="font-family:var(--mono);font-size:8.5px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-low);margin-bottom:2px;">Shari Zahed · Edition 17 · Dec 1, 2026</div>
+              <div class="p3-dp-acct-name">MasTec Inc.</div>
+              <div class="p3-dp-acct-meta">NYSE: MTZ · Infrastructure Contractor · $24.5B record backlog · Coral Gables HQ · Murphy deal ($1.25B) closed Nov 20 · $1.5B notes priced Dec 1</div>
+            </div>
+          </div>
+          <div class="p3-dp-thesis">
+            <strong>Account Thesis:</strong> MasTec has more work than ever, more people than ever, a record backlog, and now a $1.25B acquisition on top of Superior, with a $1.5B bond deal pricing to replace the loan that paid for it. That is a planning and integration problem. IBM Planning Analytics puts every business segment, plus Superior and Murphy, into one view and lets the CFO test "what if" cases for cash, debt and the path from 2.7x to below 2.0x. IBM Data Fabric connects Superior's and Murphy's systems to MasTec's without waiting on a big ERP move. IBM Power and Storage fit the data-center work Murphy's service business targets. Start with Investor Relations for a warm introduction to the CFO and CIO.
+          </div>
+          <div class="p3-dp-vitals">
+            <div class="p3-vital"><div class="p3-vital-lbl">Tier</div><div class="p3-vital-val" style="color:var(--t4);">Engage</div></div>
+            <div class="p3-vital"><div class="p3-vital-lbl">IBM Lead</div><div class="p3-vital-val">Planning Analytics</div></div>
+            <div class="p3-vital"><div class="p3-vital-lbl">Expansion</div><div class="p3-vital-val">Data Fabric</div></div>
+            <div class="p3-vital"><div class="p3-vital-lbl">Primary Entry</div><div class="p3-vital-val">Investor Relations → CFO</div></div>
+          </div>
+        </div>
+
+        <div class="p3-dp-body">
+          <div class="p3-sec"><span class="p3-sec-lbl">What Changed This Week</span><div class="p3-sec-line"></div></div>
+  <div class="wc-list">
+    <div class="wc wc-new"><span class="wc-tag">NEW</span><div class="wc-txt">On Dec 1 MasTec announced the pricing of a $1.5B public offering of senior notes. They are senior unsecured, and closing is expected Dec 7. A Yahoo Finance summary says there are two tranches (3-year and 7-year, fixed rate) and that the money repays the term loans taken for the Murphy deal.</div></div>
+    <div class="wc wc-new"><span class="wc-tag">NEW</span><div class="wc-txt">Senior management gives a fireside chat at the UBS Global Industrials and Transportation Conference today, Dec 1, at about 2:40 p.m. ET (announced Nov 24). Nothing from it was available at the time of this scan.</div></div>
+    <div class="wc wc-new"><span class="wc-tag">NEW</span><div class="wc-txt">The stock fell 12.2% on Nov 20, then rose about 10% on Mon Nov 23 (10.2% per Quantisnow, 10.8% per a LinkedIn post; the sources differ) with no company-specific news named.</div></div>
+    <div class="wc wc-carried"><span class="wc-tag">CARRIED</span><div class="wc-txt">MasTec bought Murphy Corporation for about $1.25B in cash plus a possible earnout; the deal closed Nov 20 (11 days ago).</div></div>
+    <div class="wc wc-context"><span class="wc-tag">CONTEXT</span><div class="wc-txt">Latest results are still Q3 on Oct 29 (33 days ago): sales $5.152B (up 30%) and record backlog of $24.5B.</div></div>
+  </div>
+  <div class="p3-sec"><span class="p3-sec-lbl">Key Dates</span><div class="p3-sec-line"></div></div>
+  <div class="kd-grid">
+    <div class="kd kd-conf"><div class="kd-when"><span class="kd-mo">Dec</span><span class="kd-dy">1</span></div><div class="kd-body"><div class="kd-top"><span class="kd-wd">Tue Dec 1</span><span class="kd-days">(today)</span><span class="kd-kind">Confirmed</span></div><div class="kd-txt">Fireside chat at the UBS Global Industrials and Transportation Conference, about 2:40 p.m. ET (webcast on mastec.com, replay about 30 days).</div></div></div>
+    <div class="kd kd-est"><div class="kd-when"><span class="kd-mo">Dec</span><span class="kd-dy">7</span></div><div class="kd-body"><div class="kd-top"><span class="kd-wd">Mon Dec 7</span><span class="kd-days">(6 days)</span><span class="kd-kind">Estimate</span></div><div class="kd-txt">The $1.5B senior notes are expected to close.</div></div></div>
+    <div class="kd kd-est"><div class="kd-when"><span class="kd-mo">During</span><span class="kd-dy sm">2027</span></div><div class="kd-body"><div class="kd-top"><span class="kd-kind">Estimate</span></div><div class="kd-txt">MasTec expects to cut net leverage from about 2.7x pro forma at Sep 30 to below 2.0x during calendar 2027. Carried; the effect of the new notes on it was not found.</div></div></div>
+  </div>
+          <div class="p3-sec"><span class="p3-sec-lbl">IBM Play Heat Scores</span><div class="p3-sec-line"></div></div>
+          <div class="p3-heat-grid">
+<div class="p3-heat-card" style="--hc:#b91c1c;"><div class="p3-heat-play">IBM Planning Analytics · Segment Bridge &amp; Superior Rollup</div><div class="p3-heat-score">94</div><div class="p3-heat-bar"><div class="p3-heat-fill" style="width:94%;"></div></div><div class="p3-heat-conviction"><strong>Critical · SaaS: $280K–$520K/yr · Brand: D&amp;AI</strong><br>MasTec reported Q3 on Oct 29 (record $24.5B backlog) and on Nov 20 closed its $1.25B cash purchase of Murphy Corporation. Absorbing a large deal while weighing buybacks needs a fast cash and debt view, and a group-by-group bridge is hard to build by hand in spreadsheets.</div></div>
+<div class="p3-heat-card" style="--hc:#c2560c;"><div class="p3-heat-play">IBM Data Fabric (watsonx.data) · Join the Superior Systems</div><div class="p3-heat-score">85</div><div class="p3-heat-bar"><div class="p3-heat-fill" style="width:85%;"></div></div><div class="p3-heat-conviction"><strong>Hot · Transaction: $1.2M–$2.5M · Brand: D&amp;AI</strong><br>Superior's systems must feed MasTec's reports. Data Fabric connects both sides so savings can be tracked without a multi-year ERP move.</div></div>
+<div class="p3-heat-card" style="--hc:#1d4ed8;"><div class="p3-heat-play">IBM Power10 / Storage · Data-Center Infrastructure</div><div class="p3-heat-score">76</div><div class="p3-heat-bar"><div class="p3-heat-fill" style="width:76%;"></div></div><div class="p3-heat-conviction"><strong>Hot · Transaction: $800K–$1.8M · Brand: P&amp;C</strong><br>Clean-energy and telecom jobs create a lot of data. Power10 and storage are a later talk; try the Chief Data Center Officer as a second way in (role not re-verified).</div></div>
+          </div>
+
+          <div class="p3-sec"><span class="p3-sec-lbl">Competitive Threats · carried from Edition 14, not re-verified</span><div class="p3-sec-line"></div></div>
+          <div class="p3-threats">
+            <div class="p3-threat">
+              <div class="p3-threat-top">
+                <div class="p3-threat-name">Palantir Technologies</div>
+                <span class="p3-threat-level">Active</span>
+              </div>
+              <div class="p3-threat-doing">Pitching operational analytics on project sites; lacks scalable backend storage and automated data federation.</div>
+              <div class="p3-threat-counter"><strong>IBM Counter:</strong> Frame IBM Storage &amp; Data Fabric as the foundational infrastructure layer that makes all analytics models work reliably.</div>
+            </div>
+            <div class="p3-threat" style="border-left-color:var(--t4);">
+              <div class="p3-threat-top">
+                <div class="p3-threat-name">Oracle ERP / Point-to-Point Custom Scripts</div>
+                <span class="p3-threat-level" style="background:#431407;color:#fdba74;">Opportunity</span>
+              </div>
+              <div class="p3-threat-doing">IT team may rely on manual point-to-point scripts to merge acquired company databases (not re-verified).</div>
+              <div class="p3-threat-counter"><strong>IBM Counter:</strong> Position IBM Data Fabric for zero-migration federation across disparate acquired systems.</div>
+            </div>
+          </div>
+
+          <div class="p3-sec"><span class="p3-sec-lbl">Watch-outs</span><div class="p3-sec-line"></div></div>
+  <div class="wo-list">
+    <div class="wo wo-nv"><span class="wo-tag">NOT VERIFIED</span><div class="wo-txt">The release text was cut off after “repay all of its”, and no coupons were found. The exact use of proceeds is not confirmed. The notes are larger than the $1.25B Murphy price, so check what else they refinance.</div></div>
+    <div class="wo wo-dont"><span class="wo-tag">DON'T SAY</span><div class="wo-txt">Nothing from today’s chat was available. Do not quote it; check the replay.</div></div>
+    <div class="wo wo-dont"><span class="wo-tag">DON'T SAY</span><div class="wo-txt">No source says Murphy is the same deal MasTec paused on Nov 5 to favor buybacks. Do not link them.</div></div>
+    <div class="wo wo-conflict"><span class="wo-tag">CONFLICT</span><div class="wo-txt">The margin and guidance conflict (5.3% vs 5.1%) is still open. Check the Q3 release.</div></div>
+    <div class="wo wo-nv"><span class="wo-tag">NOT VERIFIED</span><div class="wo-txt">The $157.65 previous close and $12.7B market value come from an undated quote page. Price targets after Oct 29 are carried.</div></div>
+  </div>
+          <div class="p3-sec"><span class="p3-sec-lbl">This Week's Move</span><div class="p3-sec-line"></div></div>
+          <div class="p3-move">
+            <div class="p3-move-row">
+              <span class="p3-move-lbl">Do Today</span>
+              <div class="p3-move-text">Reach Investor Relations: "saw the Baird remarks on acquisitions and buybacks; wanted to connect on planning across segments."</div>
+            </div>
+            <div class="p3-move-row">
+              <span class="p3-move-lbl">This Week</span>
+              <div class="p3-move-text">Ask for a CFO / CIO introduction around margins, cash and the buyback-versus-deal choice, and scope Data Fabric for the Superior integration.</div>
+            </div>
+            <div class="p3-move-row">
+              <span class="p3-move-lbl">Talk Track</span>
+              <div class="p3-move-track">"Congratulations on closing Murphy and pricing the new notes. With a record backlog, Superior still being folded in, and now a second large acquisition, finance needs one clear view across every segment. IBM Planning Analytics gives your CFO that view and lets the team test 'what if' cases on cash and leverage. Can we find 20 minutes with finance or IT leadership before year-end?"</div>
+            </div>
+          </div>
+        </div>
+      </div><!-- /mastec detail -->
+
+    </div>
+  </div>
+
+
+</div><!-- /main p3 -->
+</div><!-- /panel-p3 -->
+
+<!-- PHASE 4 — TARGET BUYER CONTACTS -->
+<div class="phase-panel" id="panel-p4">
+<div class="main">
+
+
+
+  <!-- Icahn Contacts -->
+    <div class="p4-section">
+    <div class="p4-sec-hdr">
+      <div>
+        <div class="p4-sec-co">Icahn Enterprises L.P. — Target Buyer Roster</div>
+        <div class="p4-sec-sub">Re-checked in Sales Navigator Dec 1, 2026 (all 6 listed contacts re-found on page 1) · Director / VP / CXO · first page of results · Company SNav ID 1763494</div>
+      </div>
+      <span class="p2-tier-badge p2-tier-engage">Engage</span>
+    </div>
+    <div class="p4-grid">
+      <div class="p4-ct practitioner">
+        <div class="p4-ct-top"><div class="p4-ct-name">Ilsen Vivas</div><div class="p4-ct-score">96</div></div>
+        <div class="p4-ct-title">Real Estate Controller, Icahn Enterprises</div>
+        <div class="p4-ct-tags"><span class="p4-ct-tag b-prac">Practitioner</span><span class="p4-ct-tag b-cold">Not in CRM</span><span class="p4-ct-tag">3rd connection</span><span class="p4-ct-tag">Best Entry</span></div>
+        <div class="p4-ct-why">Controls real-estate financials across Icahn holdings. Relevant to property data consolidation and reporting. <em>Miami, Florida, United States.</em></div>
+        <a class="p4-ct-snav" href="https://www.linkedin.com/sales/lead/ACwAAAjHolUBWSOSbKRAYJR6XG6NckfdAEDEmlo,NAME_SEARCH,Vdod" target="_blank" rel="noopener">Sales Nav Lead ↗</a>
+      </div>
+      <div class="p4-ct practitioner">
+        <div class="p4-ct-top"><div class="p4-ct-name">Mazin Aldibs</div><div class="p4-ct-score">92</div></div>
+        <div class="p4-ct-title">Director of Financial Projects, Icahn Enterprises</div>
+        <div class="p4-ct-tags"><span class="p4-ct-tag b-prac">Practitioner</span><span class="p4-ct-tag b-cold">Not in CRM</span><span class="p4-ct-tag">3rd connection</span></div>
+        <div class="p4-ct-why">Runs financial projects with a Miami base. Natural owner for planning and forecasting analytics. <em>Miami, Florida, United States.</em></div>
+        <a class="p4-ct-snav" href="https://www.linkedin.com/sales/lead/ACwAAAv0WBQBm2SqyJg7MFHAB77uTTeBmSKG0HY,NAME_SEARCH,AFtm" target="_blank" rel="noopener">Sales Nav Lead ↗</a>
+      </div>
+      <div class="p4-ct practitioner">
+        <div class="p4-ct-top"><div class="p4-ct-name">Daniel DelloRusso</div><div class="p4-ct-score">88</div></div>
+        <div class="p4-ct-title">Director of IT, Icahn Enterprises</div>
+        <div class="p4-ct-tags"><span class="p4-ct-tag b-prac">Practitioner</span><span class="p4-ct-tag">In CRM</span><span class="p4-ct-tag">3rd connection</span></div>
+        <div class="p4-ct-why">Leads IT for Icahn Enterprises in Miami. Primary technical owner for a data-platform conversation. <em>Miami, Florida, United States.</em></div>
+        <a class="p4-ct-snav" href="https://www.linkedin.com/sales/lead/ACwAABXRDccBTEnr_biAWMF7JNwvqIQ0cwa7e98,NAME_SEARCH,IbtG" target="_blank" rel="noopener">Sales Nav Lead ↗</a>
+      </div>
+      <div class="p4-ct executive">
+        <div class="p4-ct-top"><div class="p4-ct-name">Paula Settanni</div><div class="p4-ct-score">84</div></div>
+        <div class="p4-ct-title">Vice President, Real Estate Property and Asset Management, Icahn Enterprises</div>
+        <div class="p4-ct-tags"><span class="p4-ct-tag b-exec">Executive</span><span class="p4-ct-tag b-cold">Not in CRM</span><span class="p4-ct-tag">3rd connection</span></div>
+        <div class="p4-ct-why">Executive owner of property and asset management. Budget-level sponsor for real-estate analytics. <em>United States.</em></div>
+        <a class="p4-ct-snav" href="https://www.linkedin.com/sales/lead/ACwAAABpRSgBUy49O-nJgZiVccxS38AQQhqmDV0,NAME_SEARCH,Nr0_" target="_blank" rel="noopener">Sales Nav Lead ↗</a>
+      </div>
+      <div class="p4-ct executive">
+        <div class="p4-ct-top"><div class="p4-ct-name">Spencer Grossman</div><div class="p4-ct-score">80</div></div>
+        <div class="p4-ct-title">Vice President of Commercial Real Estate, Icahn Enterprises</div>
+        <div class="p4-ct-tags"><span class="p4-ct-tag b-exec">Executive</span><span class="p4-ct-tag b-cold">Not in CRM</span><span class="p4-ct-tag">3rd connection</span></div>
+        <div class="p4-ct-why">Executive for commercial real estate in South Florida. Strong fit for an asset-level data conversation. <em>Hollywood, Florida, United States.</em></div>
+        <a class="p4-ct-snav" href="https://www.linkedin.com/sales/lead/ACwAAALfGV8BSDGs4pKdxocWvC_Ym-YBY1Sp4tY,NAME_SEARCH,bTEI" target="_blank" rel="noopener">Sales Nav Lead ↗</a>
+      </div>
+      <div class="p4-ct practitioner">
+        <div class="p4-ct-top"><div class="p4-ct-name">Lesley Groff, CFM, IFMA Fellow</div><div class="p4-ct-score">76</div></div>
+        <div class="p4-ct-title">Director of Facilities, Icahn Enterprises</div>
+        <div class="p4-ct-tags"><span class="p4-ct-tag b-prac">Practitioner</span><span class="p4-ct-tag">In CRM</span><span class="p4-ct-tag">3rd connection</span></div>
+        <div class="p4-ct-why">Facilities owner with operational data across properties. Useful for facilities analytics and maintenance use cases. <em>Ephrata, Pennsylvania, United States.</em></div>
+        <a class="p4-ct-snav" href="https://www.linkedin.com/sales/lead/ACwAAAMSvjgBATdD539Rnymd0H5PJzbkKAu_yqQ,NAME_SEARCH,tOlq" target="_blank" rel="noopener">Sales Nav Lead ↗</a>
+      </div>
+    </div>
+  </div>
+
+
+  <div class="p4-section">
+    <div class="p4-sec-hdr">
+      <div>
+        <div class="p4-sec-co">Herc Rentals Inc. — Target Buyer Roster</div>
+        <div class="p4-sec-sub">Re-checked in Sales Navigator Dec 1, 2026 (all 6 listed contacts re-found on page 1) · Director / VP / CXO · first page of results · Company SNav ID 4324</div>
+      </div>
+      <span class="p2-tier-badge p2-tier-engage">Engage</span>
+    </div>
+    <div class="p4-grid">
+      <div class="p4-ct executive">
+        <div class="p4-ct-top"><div class="p4-ct-name">Robyn Brown</div><div class="p4-ct-score">96</div></div>
+        <div class="p4-ct-title">Vice President, Operations - PMO, Herc Rentals</div>
+        <div class="p4-ct-tags"><span class="p4-ct-tag b-exec">Executive</span><span class="p4-ct-tag b-warm">Update CRM</span><span class="p4-ct-tag">3rd connection</span><span class="p4-ct-tag">Best Entry</span></div>
+        <div class="p4-ct-why">Runs the operations PMO. CRM record is stale, so update it before outreach. <em>Bonita Springs, Florida, United States.</em></div>
+        <a class="p4-ct-snav" href="https://www.linkedin.com/sales/lead/ACwAAADx3xEBddrVA9J66Ygty2d-t3TOdnOFFJA,NAME_SEARCH,Ftpr" target="_blank" rel="noopener">Sales Nav Lead ↗</a>
+      </div>
+      <div class="p4-ct executive">
+        <div class="p4-ct-top"><div class="p4-ct-name">MANOJ JOSHI</div><div class="p4-ct-score">92</div></div>
+        <div class="p4-ct-title">Vice President IT Enterprise Applications, Herc Rentals</div>
+        <div class="p4-ct-tags"><span class="p4-ct-tag b-exec">Executive</span><span class="p4-ct-tag b-cold">Not in CRM</span><span class="p4-ct-tag">3rd connection</span><span class="p4-ct-tag">2 TeamLink</span></div>
+        <div class="p4-ct-why">Owns enterprise applications at Herc. Strongest IT decision-maker for platform and data modernization. 2 TeamLink. <em>Bonita Springs, Florida, United States.</em></div>
+        <a class="p4-ct-snav" href="https://www.linkedin.com/sales/lead/ACwAAAKqmZQBjM3uIaLOaPO-2t62q_ncAINIRgE,NAME_SEARCH,UgM2" target="_blank" rel="noopener">Sales Nav Lead ↗</a>
+      </div>
+      <div class="p4-ct executive">
+        <div class="p4-ct-top"><div class="p4-ct-name">Rony Gotesdyner</div><div class="p4-ct-score">88</div></div>
+        <div class="p4-ct-title">Vice President, AI &amp; Digital Platforms Engineering, Herc Rentals</div>
+        <div class="p4-ct-tags"><span class="p4-ct-tag b-exec">Executive</span><span class="p4-ct-tag">In CRM</span><span class="p4-ct-tag">3rd connection</span><span class="p4-ct-tag">2 TeamLink</span></div>
+        <div class="p4-ct-why">Leads AI and digital platform engineering. Direct fit for watsonx and AI governance conversations. 2 TeamLink. <em>Bonita Springs, Florida, United States.</em></div>
+        <a class="p4-ct-snav" href="https://www.linkedin.com/sales/lead/ACwAAABzjQ0BZniSHc2luWY5DdJKv03zUbefAg8,NAME_SEARCH,naC9" target="_blank" rel="noopener">Sales Nav Lead ↗</a>
+      </div>
+      <div class="p4-ct practitioner">
+        <div class="p4-ct-top"><div class="p4-ct-name">Suraj Pandya, PMP</div><div class="p4-ct-score">84</div></div>
+        <div class="p4-ct-title">Senior Director Digital Strategy and Transformation, Herc Rentals</div>
+        <div class="p4-ct-tags"><span class="p4-ct-tag b-prac">Practitioner</span><span class="p4-ct-tag">In CRM</span><span class="p4-ct-tag">3rd connection</span><span class="p4-ct-tag">3 TeamLink</span></div>
+        <div class="p4-ct-why">Owns digital transformation programs. Practitioner entry for platform and data initiatives. 3 TeamLink. <em>Narberth, Pennsylvania, United States.</em></div>
+        <a class="p4-ct-snav" href="https://www.linkedin.com/sales/lead/ACwAAAFdqdYB6IW4EqpZFI23nRzQ0OEo5bdd-rQ,NAME_SEARCH,FdRB" target="_blank" rel="noopener">Sales Nav Lead ↗</a>
+      </div>
+      <div class="p4-ct practitioner">
+        <div class="p4-ct-top"><div class="p4-ct-name">David Schaffel</div><div class="p4-ct-score">80</div></div>
+        <div class="p4-ct-title">Director of Infrastructure, Herc Rentals</div>
+        <div class="p4-ct-tags"><span class="p4-ct-tag b-prac">Practitioner</span><span class="p4-ct-tag">In CRM</span><span class="p4-ct-tag">3rd connection</span><span class="p4-ct-tag">3 TeamLink</span></div>
+        <div class="p4-ct-why">Infrastructure lead in Southwest Florida. Relevant to hybrid cloud and platform modernization. 3 TeamLink. <em>Estero, Florida, United States.</em></div>
+        <a class="p4-ct-snav" href="https://www.linkedin.com/sales/lead/ACwAAAWkuBkBTsueWaPo2PwzDDb8nmxRj9b4M0s,NAME_SEARCH,X6yC" target="_blank" rel="noopener">Sales Nav Lead ↗</a>
+      </div>
+      <div class="p4-ct practitioner">
+        <div class="p4-ct-top"><div class="p4-ct-name">Jim R</div><div class="p4-ct-score">76</div></div>
+        <div class="p4-ct-title">Director Rentalman architecture, Herc Rentals</div>
+        <div class="p4-ct-tags"><span class="p4-ct-tag b-prac">Practitioner</span><span class="p4-ct-tag b-cold">Not in CRM</span><span class="p4-ct-tag">3rd connection</span></div>
+        <div class="p4-ct-why">Architecture owner for the Rentalman platform. Strong technical entry for integration and data-architecture talk. <em>Greater Houston.</em></div>
+        <a class="p4-ct-snav" href="https://www.linkedin.com/sales/lead/ACwAAAECKlIBqugzBUDIEO1DO4qyZmeV9g-ayAo,NAME_SEARCH,hlbx" target="_blank" rel="noopener">Sales Nav Lead ↗</a>
+      </div>
+    </div>
+  </div>
+
+
+  <div class="p4-section">
+    <div class="p4-sec-hdr">
+      <div>
+        <div class="p4-sec-co">MasTec Inc. — Target Buyer Roster</div>
+        <div class="p4-sec-sub">Re-checked in Sales Navigator Dec 1, 2026 (5 of 6 listed contacts re-found on page 1; the rest carried from Nov 23, not re-verified) · Director / VP / CXO · first page of results · Company SNav ID 15551</div>
+      </div>
+      <span class="p2-tier-badge p2-tier-engage">Engage</span>
+    </div>
+    <div class="p4-grid">
+      <div class="p4-ct practitioner">
+        <div class="p4-ct-top"><div class="p4-ct-name">Randall Davis</div><div class="p4-ct-score">96</div></div>
+        <div class="p4-ct-title">Director of Information Technology, MasTec</div>
+        <div class="p4-ct-tags"><span class="p4-ct-tag b-prac">Practitioner</span><span class="p4-ct-tag b-warm">Update CRM</span><span class="p4-ct-tag">3rd connection</span><span class="p4-ct-tag">1 TeamLink</span><span class="p4-ct-tag">Best Entry</span></div>
+        <div class="p4-ct-why">IT director with a stale CRM record. Update before outreach. Technical owner for data and systems. 1 TeamLink. <em>Birmingham, Alabama, United States.</em></div>
+        <a class="p4-ct-snav" href="https://www.linkedin.com/sales/lead/ACwAAACg7rMBOSJVicAibHroWtvGMZSRk2pyGI4,NAME_SEARCH,wwkG" target="_blank" rel="noopener">Sales Nav Lead ↗</a>
+      </div>
+      <div class="p4-ct practitioner">
+        <div class="p4-ct-top"><div class="p4-ct-name">Avinash Devagan</div><div class="p4-ct-score">92</div></div>
+        <div class="p4-ct-title">Director of Information Technology, MasTec</div>
+        <div class="p4-ct-tags"><span class="p4-ct-tag b-prac">Practitioner</span><span class="p4-ct-tag">In CRM</span><span class="p4-ct-tag">2nd connection</span><span class="p4-ct-tag">3 TeamLink</span></div>
+        <div class="p4-ct-why">Warm (2nd degree) IT director. Practitioner entry for applications and data platform work. 3 TeamLink. <em>Greater Philadelphia.</em></div>
+        <a class="p4-ct-snav" href="https://www.linkedin.com/sales/lead/ACwAAAy-jnEB9kv4JLxJyle5CvbOtqiaI4b0l5A,NAME_SEARCH,mH-H" target="_blank" rel="noopener">Sales Nav Lead ↗</a>
+      </div>
+      <div class="p4-ct executive">
+        <div class="p4-ct-top"><div class="p4-ct-name">Ramon Mas</div><div class="p4-ct-score">88</div></div>
+        <div class="p4-ct-title">Senior Vice President, MasTec, Inc.</div>
+        <div class="p4-ct-tags"><span class="p4-ct-tag b-exec">Executive</span><span class="p4-ct-tag">In CRM</span><span class="p4-ct-tag">3rd connection</span><span class="p4-ct-tag">1 TeamLink</span></div>
+        <div class="p4-ct-why">Senior executive in Miami with long tenure. Relevant sponsor for enterprise data initiatives. 1 TeamLink. <em>Miami, Florida, United States.</em></div>
+        <a class="p4-ct-snav" href="https://www.linkedin.com/sales/lead/ACwAAASbrkgB77ZRgtNSxFOqso2jYDjKuvYqu58,NAME_SEARCH,-hth" target="_blank" rel="noopener">Sales Nav Lead ↗</a>
+      </div>
+      <div class="p4-ct executive">
+        <div class="p4-ct-top"><div class="p4-ct-name">Manuel Arismendy</div><div class="p4-ct-score">84</div></div>
+        <div class="p4-ct-title">Executive Vice President, MasTec</div>
+        <div class="p4-ct-tags"><span class="p4-ct-tag b-exec">Executive</span><span class="p4-ct-tag">In CRM</span><span class="p4-ct-tag">3rd connection</span></div>
+        <div class="p4-ct-why">Executive Vice President with a South Florida base. Budget-level sponsor for enterprise programs. <em>Miami-Fort Lauderdale Area.</em></div>
+        <a class="p4-ct-snav" href="https://www.linkedin.com/sales/lead/ACwAAAKpcGoBvnWZ8s4ZwHDhlZWHI0WC-lCyYjc,NAME_SEARCH,cRHk" target="_blank" rel="noopener">Sales Nav Lead ↗</a>
+      </div>
+      <div class="p4-ct executive">
+        <div class="p4-ct-top"><div class="p4-ct-name">Brian Santarcangelo</div><div class="p4-ct-score">80</div></div>
+        <div class="p4-ct-title">VP, Technology Solutions, MasTec</div>
+        <div class="p4-ct-tags"><span class="p4-ct-tag b-exec">Executive</span><span class="p4-ct-tag">In CRM</span><span class="p4-ct-tag">3rd connection</span></div>
+        <div class="p4-ct-why">Technology solutions VP based in Miami. Direct owner for solution architecture and platform choice. <em>Miami, Florida, United States.</em></div>
+        <a class="p4-ct-snav" href="https://www.linkedin.com/sales/lead/ACwAAAAP3tUBJUNiuk2exlvUvLmDUueQkPEb7Fk,NAME_SEARCH,DiF8" target="_blank" rel="noopener">Sales Nav Lead ↗</a>
+      </div>
+      <div class="p4-ct practitioner">
+        <div class="p4-ct-top"><div class="p4-ct-name">Carlos Miguel Hondal Jr, CPA, CISA</div><div class="p4-ct-score">76</div></div>
+        <div class="p4-ct-title">Director, Enterprise IT Governance &amp; IT Risk Compliance, MasTec</div>
+        <div class="p4-ct-tags"><span class="p4-ct-tag b-prac">Practitioner</span><span class="p4-ct-tag b-cold">Not in CRM</span><span class="p4-ct-tag">3rd connection</span></div>
+        <div class="p4-ct-why">Owns IT governance and risk compliance. Direct fit for AI governance and audit-defense plays. <em>Miami-Fort Lauderdale Area.</em></div>
+        <a class="p4-ct-snav" href="https://www.linkedin.com/sales/lead/ACwAAAYILhMBsnuNx1R7CslS5Us1_lCLG9JbBOQ,NAME_SEARCH,2wOW" target="_blank" rel="noopener">Sales Nav Lead ↗</a>
+      </div>
+    </div>
+  </div>
+
+
+</div><!-- /main p4 -->
+</div><!-- /panel-p4 -->
+
+<div class="footer">
+  IBM SF Intel Brief · Edition 17 · Shari Zahed · IBM South Florida · Dec 1, 2026<br>
+  Made with IBM Bob
+</div>
+
+<script>
+function showPhase(id) {
+  document.querySelectorAll('.phase-panel').forEach(function(p){ p.classList.remove('active'); });
+  document.querySelectorAll('.ptab').forEach(function(t){ t.classList.remove('on'); });
+  var panel = document.getElementById('panel-' + id);
+  var tab = document.getElementById('tab-' + id);
+  if (panel) panel.classList.add('active');
+  if (tab) tab.classList.add('on');
+  var jb = document.getElementById('p1-jump-bar');
+  if (jb) jb.style.display = (id === 'p1') ? 'flex' : 'none';
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+function loadP3(acctId) {
+  document.querySelectorAll('.p3-ra').forEach(function(r){ r.classList.remove('on'); });
+  var ra = document.getElementById('p3-ra-' + acctId);
+  if (ra) ra.classList.add('on');
+  document.querySelectorAll('.p3-dp-card').forEach(function(c){ c.style.display = 'none'; });
+  var d = document.getElementById('p3-detail-' + acctId);
+  if (d) d.style.display = 'block';
+}
+</script>
+
+</body>
+</html>

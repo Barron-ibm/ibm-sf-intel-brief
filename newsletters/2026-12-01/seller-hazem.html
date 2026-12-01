@@ -1,0 +1,1796 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IBM SF Intel Brief · Hazem Marzouk & Srajan Dube · Edition 17 · Dec 1, 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@600;700&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;0,900;1,400&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+:root{--ground:#F4F6FA;--panel:#FFFFFF;--panel-2:#F0F2F7;--panel-3:#E8EBF3;
+  --rule:#DDE1EC;--rule-hi:#C8CEDD;--ink:#161C2D;--ink-mid:#3A4460;--ink-low:#6B779A;
+  --ibm:#0043CE;--ibm-deep:#0F62FE;--ibm-dim:rgba(0,67,206,.07);--ibm-line:rgba(0,67,206,.22);
+  --t4:#B45309;--t5:#7C4B00;--ok:#006644;
+  --saas:#006644;--saas-dim:rgba(0,102,68,.07);--saas-line:rgba(0,102,68,.28);
+  --trans:#5A189A;--trans-dim:rgba(90,24,154,.07);--trans-line:rgba(90,24,154,.28);
+  --warn:#7C4B00;--warn-dim:rgba(124,75,0,.06);--strike:#da1e28;
+  --navy:#0f1c3a;--radius:5px;--mono:'IBM Plex Mono',monospace;
+  --engage-c:#B45309;--engage-bg:rgba(180,83,9,.07);--engage-bd:rgba(180,83,9,.2);
+  --strike-c:#92400E;--strike-bg:rgba(146,64,14,.07);--strike-bd:rgba(146,64,14,.2);
+  --standby-c:#4338CA;--standby-bg:rgba(67,56,202,.06);--standby-bd:rgba(67,56,202,.18);}
+html{scroll-behavior:smooth;}
+body{font-family:'IBM Plex Sans',-apple-system,sans-serif;font-size:13px;line-height:1.7;background:var(--ground);color:var(--ink);-webkit-font-smoothing:antialiased;}
+a{color:var(--ibm);text-decoration:none;}
+a:hover{text-decoration:underline;}
+.topnav{position:sticky;top:0;z-index:400;background:rgba(255,255,255,.98);backdrop-filter:blur(16px);border-top:3px solid var(--ibm-deep);border-bottom:1px solid var(--rule);height:48px;display:flex;align-items:center;justify-content:space-between;padding:0 32px;gap:16px;}
+.tn-left{display:flex;align-items:center;gap:10px;}
+.tn-ibm{font-size:18px;font-weight:700;color:var(--ibm-deep);letter-spacing:-.5px;}
+.tn-div{width:1px;height:16px;background:var(--rule-hi);}
+.tn-title{font-family:var(--mono);font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-low);}
+.tn-badge{font-family:var(--mono);font-size:9px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;background:var(--ibm-deep);color:#fff;padding:2px 9px;border-radius:20px;}
+.tn-links{display:flex;align-items:center;gap:0;overflow-x:auto;scrollbar-width:none;}
+.tn-links a{font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-low);padding:5px 12px;border-bottom:2px solid transparent;white-space:nowrap;}
+.tn-links a:hover{color:var(--ibm);text-decoration:none;}
+.tn-links a.active{color:var(--ibm-deep);border-bottom-color:var(--ibm-deep);}
+.tn-sep{color:var(--rule-hi);padding:0 3px;font-size:10px;}
+.tn-right{font-family:var(--mono);font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-low);white-space:nowrap;}
+.phasebar{position:sticky;top:48px;z-index:350;height:42px;background:rgba(244,246,250,.98);backdrop-filter:blur(12px);border-bottom:1px solid var(--rule);display:flex;align-items:stretch;padding:0 32px;gap:0;}
+.ptab{font-family:var(--mono);font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-low);padding:0 18px;cursor:pointer;border-bottom:2px solid transparent;display:flex;align-items:center;white-space:nowrap;transition:all .12s;}
+.ptab:hover{color:var(--ink);text-decoration:none;}
+.ptab.on{color:var(--ibm-deep);border-bottom-color:var(--ibm-deep);background:rgba(15,98,254,.06);}
+.ptab-sep{color:var(--rule-hi);padding:0 2px;font-size:10px;display:flex;align-items:center;user-select:none;}
+.hero{background:linear-gradient(135deg,#0a1628 0%,#0F1C3A 60%,#112040 100%);padding:28px 32px;display:grid;grid-template-columns:1fr auto;gap:24px;align-items:center;border-bottom:3px solid var(--ibm-deep);}
+.hero-back{display:inline-flex;align-items:center;gap:6px;font-family:var(--mono);font-size:8.5px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:#4a6080;margin-bottom:10px;}
+.hero-back:hover{color:#a8c8ff;text-decoration:none;}
+.hero-eyebrow{font-family:var(--mono);font-size:8.5px;font-weight:700;letter-spacing:.28em;text-transform:uppercase;color:rgba(255,255,255,.45);margin-bottom:4px;}
+.hero-name{font-size:28px;font-weight:900;color:#fff;letter-spacing:-.4px;line-height:1.1;}
+.hero-sub{font-size:12px;color:rgba(255,255,255,.6);margin-top:4px;}
+.hero-stats{display:flex;gap:8px;margin-top:14px;}
+.hstat{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:var(--radius);padding:8px 14px;text-align:center;min-width:68px;}
+.hstat-n{font-family:var(--mono);font-size:20px;font-weight:700;color:#fff;line-height:1;}
+.hstat-n.strike{color:#fca5a5;}
+.hstat-n.engage{color:#fdba74;}
+.hstat-n.standby{color:#93c5fd;}
+.hstat-l{font-family:var(--mono);font-size:8px;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.4);margin-top:3px;}
+.priority-stack{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:var(--radius);padding:12px 16px;min-width:320px;}
+.ps-lbl{font-family:var(--mono);font-size:8px;font-weight:700;letter-spacing:.25em;text-transform:uppercase;color:rgba(255,255,255,.4);margin-bottom:8px;}
+.ps-row{display:flex;align-items:flex-start;gap:8px;padding:6px 0;border-bottom:1px solid rgba(255,255,255,.06);}
+.ps-row:last-child{border-bottom:none;padding-bottom:0;}
+.ps-num{font-family:var(--mono);font-size:11px;font-weight:700;color:rgba(255,255,255,.3);min-width:14px;flex-shrink:0;padding-top:1px;}
+.ps-body{flex:1;}
+.ps-co{font-size:12px;font-weight:700;color:#fff;line-height:1.2;margin-bottom:2px;}
+.ps-action{font-size:11px;color:rgba(255,255,255,.6);line-height:1.4;}
+.ps-tier{font-family:var(--mono);font-size:7.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:2px 7px;border-radius:2px;white-space:nowrap;flex-shrink:0;margin-top:2px;}
+.ps-tier.engage{background:rgba(251,146,60,.15);color:#fdba74;border:1px solid rgba(251,146,60,.3);}
+.ps-tier.standby{background:rgba(147,197,253,.15);color:#93c5fd;border:1px solid rgba(147,197,253,.3);}
+.pulse-bar{background:var(--panel);border-bottom:1px solid var(--rule);padding:12px 32px;}
+.pulse-bar-lbl{font-family:var(--mono);font-size:8px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--ink-low);margin-bottom:8px;display:flex;align-items:center;gap:8px;}
+.pulse-bar-lbl::before{content:'';display:inline-block;width:3px;height:12px;background:var(--t4);border-radius:2px;}
+.pulse-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:10px;}
+.pulse-card{background:var(--panel-2);border:1px solid var(--rule);border-left:3px solid var(--ibm-deep);border-radius:4px;padding:10px 14px;}
+.pulse-card.pc-amber{border-left-color:var(--t4);}
+.pulse-card.pc-blue{border-left-color:var(--ibm-deep);}
+.pc-tag{font-family:var(--mono);font-size:8px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;background:var(--ibm-dim);color:var(--ibm);border:1px solid var(--ibm-line);padding:2px 7px;border-radius:2px;display:inline-block;margin-bottom:6px;}
+.pulse-card.pc-amber .pc-tag{background:var(--engage-bg);color:var(--engage-c);border-color:var(--engage-bd);}
+.pulse-card.pc-blue .pc-tag{background:var(--standby-bg);color:var(--standby-c);border-color:var(--standby-bd);}
+.pc-headline{font-size:12px;font-weight:700;color:var(--ink);line-height:1.4;margin-bottom:3px;}
+.pc-angle{font-size:11.5px;color:var(--ink-low);line-height:1.45;}
+.pc-angle strong{color:var(--ibm-deep);font-weight:600;}
+.acct-jump-bar{background:var(--panel);border-bottom:1px solid var(--rule);padding:10px 32px;display:flex;align-items:center;gap:6px;flex-wrap:wrap;position:sticky;top:90px;z-index:300;box-shadow:0 2px 6px rgba(0,0,0,.03);}
+.ajb-lbl{font-family:var(--mono);font-size:8px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;color:var(--ink-low);margin-right:4px;white-space:nowrap;}
+.ajb-pill{font-family:var(--mono);font-size:9px;font-weight:700;letter-spacing:.3px;padding:3px 10px;border-radius:20px;background:var(--panel-2);border:1px solid var(--rule);color:var(--ink-mid);transition:all .12s;display:inline-flex;align-items:center;gap:4px;white-space:nowrap;}
+.ajb-pill:hover{background:var(--ibm-deep);color:#fff;border-color:var(--ibm-deep);text-decoration:none;}
+.ajb-pill.engage{border-left:3px solid var(--t4);}
+.ajb-pill.standby{border-left:3px solid var(--ibm-deep);}
+.phase-panel{display:none;}
+.phase-panel.active{display:block;}
+.main{max-width:1200px;margin:0 auto;padding:28px 32px 64px;}
+.sec-hdr{display:flex;align-items:center;gap:14px;margin:28px 0 14px;}
+.sec-hdr:first-child{margin-top:0;}
+.sec-label{font-family:var(--mono);font-size:9px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-low);white-space:nowrap;}
+.sec-rule{flex:1;height:1px;background:linear-gradient(90deg,var(--ibm-line),transparent);}
+.card{background:var(--panel);border:1px solid var(--rule);border-radius:var(--radius);margin-bottom:24px;overflow:hidden;scroll-margin-top:140px;}
+.card.engage{border-left:4px solid var(--t4);}
+.card.standby{border-left:4px solid var(--ibm-deep);}
+.c-top{display:flex;justify-content:space-between;align-items:flex-start;padding:14px 20px 12px;border-bottom:1px solid var(--rule);background:var(--panel-2);gap:14px;}
+.c-top-meta{flex:1;}
+.c-acct-name{font-weight:700;font-size:17px;color:var(--ink);line-height:1.2;}
+.c-meta{font-family:var(--mono);font-size:9.5px;color:var(--ink-low);letter-spacing:.05em;margin-top:2px;}
+.c-top-right{display:flex;flex-direction:column;align-items:flex-end;gap:6px;flex-shrink:0;}
+.c-urg{font-family:var(--mono);font-size:9px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;display:flex;align-items:center;gap:5px;}
+.cu-dot{width:5px;height:5px;border-radius:50%;flex-shrink:0;}
+.cu-engage{color:var(--t4);}
+.cu-engage .cu-dot{background:var(--t4);}
+.cu-standby{color:var(--ibm-deep);}
+.cu-standby .cu-dot{background:var(--ibm-deep);}
+.c-brand-row{display:flex;align-items:center;gap:5px;flex-wrap:wrap;justify-content:flex-end;}
+.c-brand-badge{font-family:var(--mono);font-size:8px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:2px 7px;border-radius:2px;color:#fff;}
+.br-data{background:#0043CE;}
+.br-auto{background:#198038;}
+.br-stor{background:#6929C4;}
+.br-sec{background:#A2191F;}
+.br-pc{background:#005D5D;}
+.catalyst-bar{display:flex;align-items:center;gap:6px;padding:6px 20px;background:var(--panel);border-bottom:1px solid var(--rule);flex-wrap:wrap;}
+.cat-lbl{font-family:var(--mono);font-size:7.5px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-low);flex-shrink:0;padding-right:8px;border-right:1px solid var(--rule-hi);margin-right:2px;}
+.cat-next{font-family:var(--mono);font-size:9px;font-weight:600;color:var(--ink-mid);}
+.cat-next.soon{color:var(--t4);}
+.cat-sep{color:var(--rule-hi);padding:0 6px;font-size:11px;}
+.cat-comp{font-family:var(--mono);font-size:8.5px;color:var(--ink-low);}
+.cat-comp strong{color:var(--ink-mid);font-weight:600;}
+.c-body{display:grid;grid-template-columns:1fr 280px;border-bottom:1px solid var(--rule);}
+.c-left-col{padding:16px 20px 14px;border-right:1px solid var(--rule);}
+.c-right-col{padding:14px 16px;background:var(--panel-2);display:flex;flex-direction:column;gap:8px;}
+.c-sec-lbl{font-family:var(--mono);font-size:8px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-low);margin-bottom:8px;}
+.c-bullets{list-style:none;margin-bottom:12px;}
+.c-bullets li{position:relative;padding-left:14px;margin-bottom:7px;color:var(--ink-mid);font-size:12.5px;line-height:1.6;}
+.c-bullets li::before{content:'·';position:absolute;left:3px;top:-1px;font-size:16px;color:var(--ibm-deep);font-weight:700;}
+.c-bullets li strong{color:var(--ink);font-weight:600;}
+.c-angle{background:var(--ibm-dim);border:1px solid var(--ibm-line);border-radius:var(--radius);padding:10px 14px;margin-bottom:10px;}
+.c-angle-lbl{font-family:var(--mono);font-size:8px;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:var(--ibm);margin-bottom:5px;}
+.c-angle-lines{display:flex;flex-direction:column;gap:3px;}
+.c-angle-line{font-size:12px;color:var(--ink-mid);line-height:1.5;}
+.c-angle-line strong{color:var(--ink);font-weight:600;}
+.c-comp{background:var(--panel-2);border:1px solid var(--rule);border-radius:var(--radius);padding:7px 12px;margin-bottom:10px;font-size:11.5px;color:var(--ink-mid);line-height:1.45;}
+.c-comp-lbl{font-family:var(--mono);font-size:7.5px;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:var(--ink-low);margin-bottom:3px;}
+.c-comp strong{color:var(--ink);font-weight:600;}
+.c-opener{background:#fff;border:1px solid var(--rule);border-left:3px solid var(--ibm-deep);border-radius:var(--radius);padding:8px 12px;font-size:11.5px;color:var(--ink);line-height:1.5;font-style:italic;}
+.c-opener-lbl{font-family:var(--mono);font-size:7.5px;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:var(--ibm);margin-bottom:3px;font-style:normal;}
+.c-sell-hdr{font-family:var(--mono);font-size:8px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-low);margin-bottom:1px;}
+.c-sell-block{background:var(--panel);border:1px solid var(--rule);border-radius:var(--radius);padding:8px 11px;}
+.c-sell-block.saas{border-left:3px solid var(--saas);}
+.c-sell-block.trans{border-left:3px solid var(--trans);}
+.c-sell-block.motion{border-left:3px solid var(--ibm-deep);}
+.c-sell-type{font-family:var(--mono);font-size:8px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;margin-bottom:3px;}
+.c-sell-type.saas{color:var(--saas);}
+.c-sell-type.trans{color:var(--trans);}
+.c-sell-type.motion{color:var(--ibm);}
+.c-sell-txt{font-size:11.5px;color:var(--ink-mid);line-height:1.45;}
+.c-sell-txt strong{color:var(--ink);font-weight:600;}
+.c-sell-pill{display:inline-block;font-family:var(--mono);font-size:7.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:2px 6px;border-radius:2px;margin-top:5px;}
+.c-sell-pill.saas{background:var(--saas-dim);color:var(--saas);border:1px solid var(--saas-line);}
+.c-sell-pill.trans{background:var(--trans-dim);color:var(--trans);border:1px solid var(--trans-line);}
+.c-bottom{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid var(--rule);background:var(--panel);}
+.c-spend{padding:12px 20px;border-right:1px solid var(--rule);}
+.c-bets{padding:12px 20px;}
+.cb-hdr{font-family:var(--mono);font-size:8px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-low);margin-bottom:8px;}
+.sp-row{display:flex;align-items:center;gap:8px;margin-bottom:5px;font-size:11.5px;}
+.sp-cat{width:160px;color:var(--ink-mid);flex-shrink:0;}
+.sp-bar-wrap{flex:1;height:5px;background:var(--panel-3);border-radius:3px;overflow:hidden;}
+.sp-bar{height:100%;border-radius:3px;}
+.sp-bar.high{background:var(--ibm-deep);}
+.sp-bar.med{background:var(--t4);}
+.sp-bar.low{background:var(--ink-low);}
+.sp-scale{font-family:var(--mono);font-size:7.5px;color:var(--ink-low);margin-top:5px;letter-spacing:.03em;}
+.sp-insight{font-size:11.5px;color:var(--ink-mid);line-height:1.45;margin-top:8px;padding-top:8px;border-top:1px solid var(--rule);}
+.sp-insight strong{color:var(--ink);font-weight:600;}
+.bet-item{display:flex;align-items:flex-start;gap:7px;margin-bottom:7px;}
+.bet-item:last-child{margin-bottom:0;}
+.bet-tag{font-family:var(--mono);font-size:7.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:2px 6px;border-radius:2px;flex-shrink:0;margin-top:2px;}
+.bet-tag.big{background:rgba(0,67,206,.1);color:var(--ibm);border:1px solid var(--ibm-line);}
+.bet-tag.small{background:var(--panel-2);color:var(--ink-low);border:1px solid var(--rule);}
+.bet-txt{font-size:11.5px;color:var(--ink-mid);line-height:1.45;}
+.bet-txt strong{color:var(--ink);font-weight:600;}
+.c-actions{display:flex;align-items:center;justify-content:flex-end;gap:8px;padding:9px 20px;background:var(--panel-2);border-bottom:1px solid var(--rule);}
+.c-btn{font-family:var(--mono);font-size:9.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:5px 13px;border-radius:var(--radius);border:1px solid var(--rule);background:var(--panel);color:var(--ink-mid);cursor:pointer;transition:all .12s;}
+.c-btn:hover{background:var(--ibm-deep);color:#fff;border-color:var(--ibm-deep);text-decoration:none;}
+.c-btn-snav{border-color:var(--ibm-line);color:var(--ibm);background:var(--ibm-dim);}
+.c-btn-intel{border-color:var(--rule);color:var(--ink);}
+.play-caller{background:var(--navy);border-top:2px solid var(--ibm-deep);padding:14px 20px;}
+.pc-hdr{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;flex-wrap:wrap;gap:6px;}
+.pc-hdr-lbl{font-family:var(--mono);font-size:8px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:#4a6080;}
+.pc-hdr-account{font-family:var(--mono);font-size:9.5px;font-weight:700;color:#a8c8ff;letter-spacing:.05em;}
+.pc-body{display:grid;grid-template-columns:1fr 1.3fr 1fr;gap:14px;}
+.pc-col{display:flex;flex-direction:column;gap:5px;}
+.pc-col-lbl{font-family:var(--mono);font-size:7.5px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;}
+.pcl-who{color:#6a8aaa;}
+.pcl-say{color:#8ab4f8;}
+.pcl-wait{color:#fca5a5;}
+.pc-txt{font-size:12px;color:#c8d8f0;line-height:1.55;}
+.pc-txt strong{color:#fff;font-weight:600;}
+.pc-quote{font-size:12px;color:#e8f0fe;line-height:1.55;font-style:italic;background:rgba(255,255,255,.05);border-left:2px solid #8ab4f8;padding:8px 12px;border-radius:0 3px 3px 0;}
+.pc-second{margin-top:6px;padding-top:6px;border-top:1px solid rgba(255,255,255,.08);font-size:11px;color:#8a9ab8;}
+.pc-second-lbl{font-family:var(--mono);font-size:7px;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:#4a6080;display:block;margin-bottom:2px;}
+.footer{text-align:center;padding:32px 0 24px;border-top:1px solid var(--rule);font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-low);margin-top:40px;}
+.hstat-n.strike{color:#fca5a5;}
+.ps-tier.strike{background:rgba(220,30,38,.2);color:#fca5a5;border:1px solid rgba(220,30,38,.35);}
+.pulse-card.pc-red{border-left-color:var(--strike);}
+.pulse-card.pc-red .pc-tag{background:rgba(220,30,38,.1);color:var(--strike);border-color:rgba(220,30,38,.25);}
+.ajb-pill.strike{border-left:3px solid var(--strike);}
+.card.strike{border-left:4px solid var(--strike);}
+.cu-strike{color:var(--strike);}
+.cu-strike .cu-dot{background:var(--strike);}
+.cat-next.urgent{color:var(--strike);}
+.cb-hdr.spend{color:var(--ibm);}
+.cb-hdr.bets{color:var(--ink-low);}
+.p2-page{background:var(--panel);border:1px solid var(--rule);border-radius:var(--radius);box-shadow:0 1px 4px rgba(0,0,0,.04);margin-bottom:28px;overflow:hidden;scroll-margin-top:140px;}
+.p2-page.engage{border-left:4px solid var(--t4);}
+.p2-page.strike{border-left:4px solid var(--strike);}
+.p2-header-row{display:flex;align-items:center;padding:18px 24px;gap:18px;border-bottom:1px solid var(--rule);background:var(--panel-2);}
+.p2-logo-box{width:68px;height:44px;display:flex;align-items:center;justify-content:center;background:#fff;border:1px solid var(--rule);border-radius:4px;padding:4px;}
+.p2-logo{max-width:100%;max-height:100%;object-fit:contain;}
+.p2-header-text{flex:1;}
+.p2-se-horizon{font-family:var(--mono);font-size:8.5px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-low);margin-bottom:2px;}
+.p2-name-large{font-size:20px;font-weight:800;color:var(--ink);line-height:1.2;}
+.p2-date-line{font-size:11.5px;color:var(--ink-low);margin-top:2px;}
+.p2-header-right{display:flex;flex-direction:column;align-items:flex-end;gap:6px;}
+.p2-tier-badge{font-family:var(--mono);font-size:8.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:3px 9px;border-radius:2px;}
+.p2-tier-engage{background:#431407;color:#fdba74;}
+.p2-tier-strike{background:#7f1d1d;color:#fca5a5;}
+.p2-pulse-row{background:var(--ibm-dim);border-left:4px solid var(--ibm-deep);padding:12px 24px;display:flex;gap:14px;align-items:flex-start;}
+.p2-pulse-badge{font-family:var(--mono);font-size:8px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;background:var(--ibm);color:#fff;padding:3px 8px;border-radius:2px;flex-shrink:0;margin-top:2px;}
+.p2-pulse-text{font-size:12.5px;color:var(--ink-mid);line-height:1.65;}
+.p2-pulse-text strong{color:var(--ink);font-weight:700;}
+.p2-linkedin-row{display:flex;align-items:center;justify-content:space-between;padding:8px 24px;background:var(--panel-3);border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);}
+.p2-li-text{font-size:11.5px;color:var(--ink-mid);}
+.p2-li-text strong{font-weight:700;color:var(--ibm);}
+.p2-li-btn{font-family:var(--mono);font-size:9px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;background:var(--ibm);color:#fff;padding:3px 10px;border-radius:2px;}
+.p2-li-btn:hover{background:#003399;color:#fff;text-decoration:none;}
+.p2-intel-grid{display:grid;grid-template-columns:1fr 1fr 260px;border-top:1px solid var(--rule);}
+.p2-grid-col{padding:18px 20px;}
+.p2-grid-col-l{background:var(--panel);border-right:1px solid var(--rule);}
+.p2-grid-col-m{background:var(--panel-2);border-right:1px solid var(--rule);}
+.p2-grid-col-r{background:var(--panel-3);}
+.p2-grid-lbl{font-family:var(--mono);font-size:8px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-low);margin-bottom:10px;padding-bottom:4px;border-bottom:1px solid var(--rule);display:flex;align-items:center;gap:6px;}
+.p2-grid-chevron{background:var(--ibm-dim);color:var(--ibm);font-size:9px;font-weight:700;padding:1px 4px;border-radius:2px;}
+.p2-grid-col ul{list-style:none;display:flex;flex-direction:column;gap:7px;}
+.p2-grid-col li{font-size:12.5px;color:var(--ink-mid);line-height:1.6;padding-left:14px;position:relative;}
+.p2-grid-col li::before{content:'▸';position:absolute;left:0;color:var(--ibm);font-size:9px;top:2px;}
+.p2-grid-col li strong{color:var(--ink);font-weight:600;}
+.p2-contact-entry{padding:8px 0;border-bottom:1px solid var(--rule);}
+.p2-contact-entry:last-child{border-bottom:none;padding-bottom:0;}
+.p2-contact-name{font-size:12.5px;font-weight:700;color:var(--ink);}
+.p2-contact-role{font-family:var(--mono);font-size:8.5px;color:var(--ink-low);margin-top:1px;}
+.p2-contact-hook{font-size:11px;color:var(--ibm);margin-top:2px;line-height:1.4;}
+.p2-play-bar{background:var(--ibm);padding:18px 24px;color:#fff;}
+.p2-pb-hdr{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;}
+.p2-pb-main-title{font-size:14px;font-weight:800;color:#fff;}
+.p2-pb-sub-title{font-size:11.5px;color:rgba(255,255,255,.8);margin-top:2px;}
+.p2-pb-badge-pill{font-family:var(--mono);font-size:8px;font-weight:800;letter-spacing:1px;text-transform:uppercase;background:rgba(255,255,255,.18);color:#fff;padding:3px 10px;border-radius:20px;}
+.p2-play-detail-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;border-top:1px solid rgba(255,255,255,.2);padding-top:12px;}
+.p2-play-detail-col{border-right:1px solid rgba(255,255,255,.15);padding-right:14px;}
+.p2-play-detail-col:last-child{border-right:none;padding-right:0;}
+.p2-play-rank-badge{font-family:var(--mono);font-size:8px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:rgba(255,255,255,.6);margin-bottom:4px;display:flex;align-items:center;gap:6px;}
+.p2-play-rank-num{width:16px;height:16px;border-radius:50%;background:#fff;color:var(--ibm);display:inline-flex;align-items:center;justify-content:center;font-weight:800;font-size:9px;}
+.p2-play-detail-name{font-size:13px;font-weight:700;color:#fff;margin-bottom:4px;}
+.p2-play-detail-body{font-size:11.5px;color:rgba(255,255,255,.85);line-height:1.55;}
+.p2-lower-section{padding:16px 24px;background:var(--panel-2);border-top:1px solid var(--rule);display:grid;grid-template-columns:1fr 1fr;gap:20px;}
+.p2-ls-box{display:flex;flex-direction:column;gap:6px;}
+.p2-ls-lbl{font-family:var(--mono);font-size:8px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;color:var(--ink-low);}
+.p2-action-text{font-size:12px;color:var(--ink-mid);line-height:1.6;}
+.p2-talk-track-text{font-size:12px;color:var(--ink-mid);line-height:1.6;font-style:italic;background:var(--panel);border-left:3px solid var(--ibm);padding:8px 12px;border-radius:0 4px 4px 0;}
+.p3-shell{display:grid;grid-template-columns:260px 1fr;min-height:680px;border:1px solid var(--rule);border-radius:var(--radius);overflow:hidden;background:var(--panel);margin-bottom:28px;}
+.p3-rail{background:var(--navy);display:flex;flex-direction:column;border-right:1px solid rgba(255,255,255,.08);}
+.p3-rail-hdr{padding:14px 18px 10px;border-bottom:1px solid rgba(255,255,255,.08);background:var(--navy);}
+.p3-rail-title{font-family:var(--mono);font-size:8.5px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:#8a9ab8;}
+.p3-ra{padding:14px 18px;border-bottom:1px solid rgba(255,255,255,.05);cursor:pointer;border-left:3px solid transparent;transition:all .12s;}
+.p3-ra:hover{background:rgba(255,255,255,.04);}
+.p3-ra.on{background:rgba(15,98,254,.15);border-left-color:var(--ibm-deep);}
+.p3-ra-name{font-size:13px;font-weight:700;color:#c8d8ea;margin-bottom:3px;}
+.p3-ra.on .p3-ra-name{color:#fff;}
+.p3-ra-urg{font-family:var(--mono);font-size:7.5px;font-weight:800;letter-spacing:.5px;text-transform:uppercase;padding:2px 6px;border-radius:2px;display:inline-block;}
+.p3-ra-urg.strike{background:#7f1d1d;color:#fca5a5;}
+.p3-ra-urg.engage{background:#431407;color:#fdba74;}
+.p3-ra-hook{font-size:10.5px;color:#6a8ab8;margin-top:4px;line-height:1.4;}
+.p3-detail-pane{background:var(--ground);overflow-y:auto;padding:24px;}
+.p3-dp-card{background:var(--panel);border:1px solid var(--rule);border-radius:var(--radius);overflow:hidden;}
+.p3-dp-hdr{background:var(--panel-2);border-bottom:3px solid var(--ibm-deep);padding:18px 24px;}
+.p3-dp-hdr-top{display:flex;gap:14px;align-items:flex-start;margin-bottom:10px;}
+.p3-dp-logo{width:72px;height:44px;background:#fff;border:1px solid var(--rule);border-radius:4px;display:flex;align-items:center;justify-content:center;padding:4px;flex-shrink:0;}
+.p3-dp-logo img{max-width:100%;max-height:100%;object-fit:contain;}
+.p3-dp-acct-name{font-size:22px;font-weight:900;color:var(--ink);line-height:1.1;}
+.p3-dp-acct-meta{font-size:11.5px;color:var(--ink-low);margin-top:2px;}
+.p3-dp-thesis{font-size:12.5px;color:var(--ink-mid);line-height:1.65;padding-top:12px;border-top:1px solid var(--rule);}
+.p3-dp-vitals{display:flex;gap:0;margin-top:12px;border:1px solid var(--rule);border-radius:4px;overflow:hidden;}
+.p3-vital{flex:1;padding:8px 12px;border-right:1px solid var(--rule);background:#fff;}
+.p3-vital:last-child{border-right:none;}
+.p3-vital-lbl{font-family:var(--mono);font-size:7.5px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--ink-low);margin-bottom:2px;}
+.p3-vital-val{font-size:12px;font-weight:700;color:var(--ink);}
+.p3-dp-body{padding:20px 24px 28px;}
+.p3-sec{margin:20px 0 10px;display:flex;align-items:center;gap:10px;}
+.p3-sec:first-child{margin-top:0;}
+.p3-sec-lbl{font-family:var(--mono);font-size:8.5px;font-weight:800;letter-spacing:2px;text-transform:uppercase;color:var(--ink-low);white-space:nowrap;}
+.p3-sec-line{flex:1;height:1px;background:var(--rule);}
+.p3-heat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;}
+.p3-heat-card{background:var(--panel-2);border:1px solid var(--rule);border-top:3px solid var(--hc,var(--rule));border-radius:4px;padding:12px 14px;}
+.p3-heat-play{font-size:12px;font-weight:700;color:var(--ink);margin-bottom:4px;}
+.p3-heat-score{font-family:var(--mono);font-size:22px;font-weight:700;color:var(--hc,var(--ibm-deep));line-height:1;}
+.p3-heat-bar{height:4px;background:var(--rule);border-radius:2px;margin:6px 0;}
+.p3-heat-fill{height:100%;border-radius:2px;background:var(--hc,var(--ibm-deep));}
+.p3-heat-conviction{font-size:11px;color:var(--ink-mid);line-height:1.45;border-top:1px solid var(--rule);padding-top:6px;margin-top:4px;}
+.p3-threats{display:flex;flex-direction:column;gap:10px;}
+.p3-threat{background:var(--panel-2);border:1px solid var(--rule);border-left:4px solid #7f1d1d;border-radius:4px;padding:12px 16px;}
+.p3-threat-top{display:flex;align-items:center;gap:10px;margin-bottom:4px;}
+.p3-threat-name{font-size:13px;font-weight:800;color:var(--ink);}
+.p3-threat-level{font-family:var(--mono);font-size:7.5px;font-weight:800;letter-spacing:1px;text-transform:uppercase;padding:2px 8px;border-radius:2px;background:#7f1d1d;color:#fca5a5;}
+.p3-threat-doing{font-size:11.5px;color:var(--ink-low);line-height:1.5;margin-bottom:6px;}
+.p3-threat-counter{font-size:11.5px;color:#006644;background:rgba(0,102,68,.06);border-left:3px solid #006644;padding:6px 10px;border-radius:2px;line-height:1.5;}
+.p3-move{background:var(--navy);border-radius:4px;padding:16px 20px;}
+.p3-move-row{display:flex;gap:12px;align-items:flex-start;margin-bottom:10px;}
+.p3-move-row:last-child{margin-bottom:0;}
+.p3-move-lbl{font-family:var(--mono);font-size:8px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;color:#fff;background:var(--ibm-deep);padding:4px 0;min-width:90px;width:90px;border-radius:2px;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;}
+.p3-move-text{font-size:12px;color:#c8d8ea;line-height:1.6;}
+.p3-move-track{font-size:12px;color:#8a9ab8;font-style:italic;line-height:1.6;border-left:3px solid var(--ibm-deep);padding-left:10px;}
+.p4-section{margin-bottom:28px;}
+.p4-sec-hdr{background:var(--panel-2);border:1px solid var(--rule);border-top:3px solid var(--ibm-deep);border-radius:var(--radius);padding:14px 20px;display:flex;justify-content:space-between;align-items:center;}
+.p4-sec-co{font-size:16px;font-weight:800;color:var(--ink);}
+.p4-sec-sub{font-size:11.5px;color:var(--ink-low);margin-top:2px;}
+.p4-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px;padding:14px 0;}
+.p4-ct{border:1px solid var(--rule);border-left:4px solid var(--rule);border-radius:4px;padding:14px 16px;background:var(--panel);display:flex;flex-direction:column;gap:8px;}
+.p4-ct.executive{border-left-color:var(--navy);}
+.p4-ct.practitioner{border-left-color:var(--ibm-deep);}
+.p4-ct-top{display:flex;justify-content:space-between;gap:8px;}
+.p4-ct-name{font-size:14px;font-weight:800;color:var(--ink);}
+.p4-ct-score{font-family:var(--mono);font-size:14px;font-weight:700;color:var(--ink);background:var(--panel-2);border:1px solid var(--rule);border-radius:3px;height:30px;min-width:38px;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.p4-ct-title{font-size:12px;color:var(--ink-low);line-height:1.4;}
+.p4-ct-tags{display:flex;gap:5px;flex-wrap:wrap;}
+.p4-ct-tag{font-family:var(--mono);font-size:8px;font-weight:700;letter-spacing:.3px;text-transform:uppercase;padding:2px 7px;border-radius:2px;background:var(--panel-2);color:var(--ink-low);border:1px solid var(--rule);}
+.p4-ct-tag.b-exec{background:var(--navy);color:#fff;border-color:var(--navy);}
+.p4-ct-tag.b-prac{background:var(--ibm-deep);color:#fff;border-color:var(--ibm-deep);}
+.p4-ct-why{font-size:11.5px;line-height:1.55;color:var(--ink-mid);}
+.p4-ct-snav{font-family:var(--mono);font-size:9px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;color:#fff;background:var(--ibm);padding:5px 12px;border-radius:2px;display:inline-block;align-self:flex-start;margin-top:4px;}
+.p4-ct-snav:hover{background:#003399;color:#fff;text-decoration:none;}
+.card,.p2-page{scroll-margin-top:140px;}
+.card.standby,.p2-page.standby{border-left:4px solid var(--ibm-deep);}
+.p2-tier-standby{background:#1e3a8a;color:#93c5fd;}
+.p3-ra-urg.standby{background:#1e3a8a;color:#93c5fd;}
+.p4-ct-note{grid-column:1/-1;font-size:12px;line-height:1.6;color:var(--ink-mid);background:var(--panel-2);border:1px dashed var(--rule-hi);border-radius:var(--radius);padding:10px 14px;}
+.p4-ct-tag.b-warm{background:#dcfce7;color:#14532d;border-color:#86efac;}
+.p4-ct-tag.b-cold{background:var(--panel-2);color:var(--ink-low);}
+@media(max-width:900px){
+  .hero{grid-template-columns:1fr;}
+  .p3-shell,.p2-intel-grid,.p2-play-detail-grid,.p2-lower-section,.p3-heat-grid,.c-body,.c-bottom,.pc-body{grid-template-columns:1fr;}
+  .topnav{padding:0 16px;}.main,.hero,.phasebar,.acct-jump-bar,.pulse-bar{padding-left:16px;padding-right:16px;}
+}
+
+/* PHASE 3 ENRICH (seller pages) (Edition 17): What Changed / Key Dates / Watch-outs */
+.wc-list{display:flex;flex-direction:column;gap:8px;}
+.wc{display:flex;gap:12px;align-items:flex-start;background:var(--card);border:1px solid var(--border);border-left:3px solid var(--tc,#8d99ad);border-radius:5px;padding:10px 14px;}
+.wc-tag{font-family:'IBM Plex Mono',monospace;font-size:8px;font-weight:800;letter-spacing:1px;text-transform:uppercase;padding:3px 0;border-radius:3px;min-width:64px;text-align:center;flex-shrink:0;margin-top:1px;background:var(--tb,#eef0f4);color:var(--tf,#525252);}
+.wc-txt{font-size:12px;line-height:1.6;color:var(--text);min-width:0;overflow-wrap:anywhere;}
+.wc-new{--tc:#0f62fe;--tb:#0f62fe;--tf:#fff;}
+.wc-carried{--tc:#a8b0bd;--tb:#eef0f4;--tf:#525252;}
+.wc-quiet{--tc:#d2d7e0;--tb:#f4f6f9;--tf:#6f7785;}
+.wc-quiet .wc-txt{color:#525252;}
+.wc-context{--tc:#6b8cb8;--tb:#edf3ff;--tf:#1e3a6a;}
+.kd-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:10px;}
+.kd{display:flex;gap:12px;align-items:flex-start;background:var(--card);border:1px solid var(--border);border-top:3px solid var(--kc,#8d99ad);border-radius:5px;padding:10px 12px;}
+.kd-when{width:50px;flex-shrink:0;text-align:center;background:var(--navy);color:#fff;border-radius:4px;padding:5px 0 6px;display:flex;flex-direction:column;align-items:center;line-height:1.1;}
+.kd-mo{font-family:'IBM Plex Mono',monospace;font-size:8px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;color:#a8c8ff;}
+.kd-dy{font-size:17px;font-weight:900;margin-top:2px;}
+.kd-dy.sm{font-size:10px;margin-top:4px;letter-spacing:.3px;}
+.kd-body{min-width:0;flex:1;}
+.kd-top{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;margin-bottom:3px;}
+.kd-wd{font-size:12px;font-weight:700;color:var(--text);}
+.kd-days{font-family:'IBM Plex Mono',monospace;font-size:10px;font-weight:700;color:var(--accent-dk);}
+.kd-kind{font-family:'IBM Plex Mono',monospace;font-size:7.5px;font-weight:800;letter-spacing:1px;text-transform:uppercase;padding:2px 6px;border-radius:2px;margin-left:auto;background:var(--kb,#eef0f4);color:var(--kf,#525252);}
+.kd-txt{font-size:11.5px;line-height:1.55;color:#2d3f5a;overflow-wrap:anywhere;}
+.kd-conf{--kc:#006e2e;--kb:#e3f4ea;--kf:#006e2e;}
+.kd-est{--kc:#c2560c;--kb:#fdebdc;--kf:#9a3f06;}
+.kd-deadline{--kc:#b91c1c;--kb:#fde4e4;--kf:#8f1414;}
+.kd-past{--kc:#a8b0bd;--kb:#eef0f4;--kf:#525252;}
+.kd-cycle{--kc:#6b8cb8;--kb:#edf3ff;--kf:#1e3a6a;}
+.kd-none{--kc:#d2d7e0;--kb:#f4f6f9;--kf:#6f7785;}
+.wo-list{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+.wo{display:flex;gap:10px;align-items:flex-start;background:#fffaf0;border:1px solid #f0dfb8;border-left:3px solid var(--wc,#d4a017);border-radius:5px;padding:9px 12px;}
+.wo-tag{font-family:'IBM Plex Mono',monospace;font-size:7.5px;font-weight:800;letter-spacing:.8px;text-transform:uppercase;padding:3px 6px;border-radius:3px;white-space:nowrap;flex-shrink:0;margin-top:1px;background:var(--wb);color:var(--wf);}
+.wo-txt{font-size:11.5px;line-height:1.55;color:#3a3226;min-width:0;overflow-wrap:anywhere;}
+.wo-conflict{--wc:#c2560c;--wb:#fdebdc;--wf:#9a3f06;}
+.wo-dont{--wc:#b91c1c;--wb:#fde4e4;--wf:#8f1414;}
+.wo-nv{--wc:#d4a017;--wb:#fff1c9;--wf:#7a5a00;}
+.wo-ask{--wc:#0f62fe;--wb:#e5eeff;--wf:#0043ce;}
+@media(max-width:1100px){.wo-list{grid-template-columns:1fr;}}
+
+.p3-dp-body{--card:#fff;--border:var(--rule);--text:var(--ink);--accent-dk:var(--ibm);}
+.wc-txt,.kd-txt,.wo-txt{font-family:'IBM Plex Sans',-apple-system,sans-serif;}
+</style>
+<style id="nav-unify">
+.topnav{position:sticky;top:0;z-index:400;box-sizing:border-box;background:rgba(255,255,255,.97);backdrop-filter:blur(16px);border-top:3px solid #0F62FE;border-bottom:1px solid #DDE1EC;height:48px;padding:0 24px;gap:16px;display:flex;align-items:center;justify-content:space-between;}
+.topnav .tn-left{display:flex;align-items:center;gap:10px;flex-shrink:0;}
+.topnav .tn-ibm{font-family:'IBM Plex Sans',-apple-system,'Helvetica Neue',Arial,sans-serif;font-size:20px;font-weight:700;color:#0F62FE;letter-spacing:-.5px;}
+.topnav .tn-div{width:1px;height:18px;background:#C8CEDD;}
+.topnav .tn-title{font-family:'IBM Plex Sans',-apple-system,'Helvetica Neue',Arial,sans-serif;font-size:11px;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:#6B779A;}
+.topnav .tn-badge{font-family:'IBM Plex Sans',-apple-system,'Helvetica Neue',Arial,sans-serif;font-size:9px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;background:#0F62FE;color:#fff;padding:2px 10px;border-radius:20px;}
+.topnav .tn-links{display:flex;align-items:center;gap:0;overflow-x:auto;scrollbar-width:none;min-width:0;}
+.topnav .tn-links::-webkit-scrollbar{display:none;}
+.topnav .tn-links a{font-family:'IBM Plex Sans',-apple-system,'Helvetica Neue',Arial,sans-serif;font-size:9.5px;font-weight:400;letter-spacing:.08em;text-transform:uppercase;color:#6B779A;padding:6px 8px;border-bottom:2px solid transparent;white-space:nowrap;text-decoration:none;transition:color .12s;}
+.topnav .tn-links a:hover{color:#0043CE;text-decoration:none;}
+.topnav .tn-links a.active{color:#0F62FE;border-bottom-color:#0F62FE;background:rgba(15,98,254,.08);}
+.topnav .tn-links a.soon{opacity:.4;pointer-events:none;cursor:default;}
+.topnav .tn-sep{color:#C8CEDD;padding:0 1px;user-select:none;}
+.topnav .tn-sep.tn-grp{padding:0 8px;}
+.topnav .tn-right{display:none;}
+@media(max-width:1100px){.topnav{padding:0 14px;}.topnav .tn-title{display:none;}}
+</style>
+</head>
+<body>
+
+<!-- TOPBAR -->
+<nav class="topnav">
+  <div class="tn-left">
+    <span class="tn-ibm">IBM</span>
+    <span class="tn-div"></span>
+    <span class="tn-title">IBM SF Intel Brief</span>
+    <span class="tn-badge">Edition 17</span>
+  </div>
+  <div class="tn-links">
+    <a href="../../index.html">Hub</a>
+    <span class="tn-sep">·</span>
+    <a href="phase1.html">Phase 1 · Radar</a>
+    <span class="tn-sep">·</span>
+    <a href="phase2.html">Phase 2 · Intel</a>
+    <span class="tn-sep">·</span>
+    <a href="phase3.html">Phase 3 · Accounts</a>
+    <span class="tn-sep">·</span>
+    <a href="phase4.html" >Phase 4 · Contacts</a>
+    <span class="tn-sep tn-grp">|</span>
+    <a href="seller-spencer.html">Spencer</a>
+    <span class="tn-sep">·</span>
+    <a href="seller-shari.html">Shari</a>
+    <span class="tn-sep">·</span>
+    <a href="seller-michael.html">Michael</a>
+    <span class="tn-sep">·</span>
+    <a href="seller-hazem.html" class="active">Hazem &amp; Srajan</a>
+    <span class="tn-sep">·</span>
+    <a href="seller-mijee.html">Mijee</a>
+    <span class="tn-sep">·</span>
+    <a href="seller-mark.html">Mark</a>
+    <span class="tn-sep">·</span>
+    <a href="seller-bss.html">BSS Team</a>
+  </div>
+  <div class="tn-right">Dec 1, 2026 · IBM South Florida</div>
+</nav>
+
+<!-- PHASE TAB BAR -->
+<div class="phasebar">
+  <div class="ptab on" id="tab-p1" onclick="showPhase('p1')">Phase 1 · Radar</div>
+  <div class="ptab-sep">/</div>
+  <div class="ptab" id="tab-p2" onclick="showPhase('p2')">Phase 2 · Intel Brief</div>
+  <div class="ptab-sep">/</div>
+  <div class="ptab" id="tab-p3" onclick="showPhase('p3')">Phase 3 · My Accounts</div>
+  <div class="ptab-sep">/</div>
+  <div class="ptab" id="tab-p4" onclick="showPhase('p4')">Phase 4 · Contacts</div>
+</div>
+
+<!-- HERO -->
+<div class="hero">
+  <div>
+    <a class="hero-back" href="../../index.html">← Master Hub</a>
+    <div class="hero-eyebrow">South Florida SE Team · Edition 17 · Dec 1, 2026</div>
+    <div class="hero-name">Hello, Hazem &amp; Srajan</div>
+    <div class="hero-sub">Book 7 Coverage · 3 Accounts · Lennar Corporation, Lennar Mortgage, Pellera Technologies</div>
+    <div class="hero-stats">
+      <div class="hstat"><div class="hstat-n">3</div><div class="hstat-l">Total Accts</div></div>
+      <div class="hstat"><div class="hstat-n strike">0</div><div class="hstat-l">Strike</div></div>
+      <div class="hstat"><div class="hstat-n engage">2</div><div class="hstat-l">Engage</div></div>
+      <div class="hstat"><div class="hstat-n standby">1</div><div class="hstat-l">Standby</div></div>
+    </div>
+  </div>
+  <div class="priority-stack">
+    <div class="ps-lbl">Active Priority Action Stack</div>
+    <div class="ps-row">
+      <div class="ps-num">1</div>
+      <div class="ps-body">
+        <div class="ps-co">Lennar Corporation</div>
+        <div class="ps-action">Next earnings Dec 14 to Dec 16 (13 to 15 days; not confirmed). Pitch Planning Analytics for incentive margins.</div>
+      </div>
+      <span class="ps-tier engage">Engage</span>
+    </div>
+    <div class="ps-row">
+      <div class="ps-num">2</div>
+      <div class="ps-body">
+        <div class="ps-co">Lennar Mortgage</div>
+        <div class="ps-action">Lawsuits open; customer credit-monitoring deadline passed Nov 20 (11 days ago). Open on cost per loan and data control with Data Fabric.</div>
+      </div>
+      <span class="ps-tier engage">Engage</span>
+    </div>
+    <div class="ps-row">
+      <div class="ps-num">3</div>
+      <div class="ps-body">
+        <div class="ps-co">Pellera Technologies</div>
+        <div class="ps-action">No new Pellera company news in Nov 24 – Dec 1 (the CRN AI Innovators release is dated Nov 5, 26 days ago). Bring a Q4 co-sell plan with joint target accounts.</div>
+      </div>
+      <span class="ps-tier standby">Standby</span>
+    </div>
+  </div>
+</div>
+
+<!-- MARKET PULSE -->
+<div class="pulse-bar">
+  <div class="pulse-bar-lbl">Market Pulse · Nov 24 – Dec 1, 2026</div>
+  <div class="pulse-grid">
+    <div class="pulse-card pc-amber">
+      <span class="pc-tag">Lennar Corp · Earnings Not Confirmed</span>
+      <div class="pc-headline">Securities class action (allegations only) still drawing law-firm notices Nov 24–27; lead-plaintiff deadline Jan 11 (41 days); next earnings Dec 14 to Dec 16 (13 to 15 days; not confirmed)</div>
+      <div class="pc-angle">Orders trail deliveries and incentives are near 12% of price. <strong>IBM Planning Analytics</strong> shows margin by community before each discount is approved.</div>
+    </div>
+    <div class="pulse-card pc-amber">
+      <span class="pc-tag">Lennar Mortgage · Open Lawsuits</span>
+      <div class="pc-headline">Data-exposure lawsuits open; customer credit-monitoring deadline passed Nov 20 (11 days ago)</div>
+      <div class="pc-angle">Open on cost per loan and data control, not the incident. <strong>IBM Data Fabric</strong> maps borrower data; <strong>watsonx.governance</strong> keeps AI underwriting explainable.</div>
+    </div>
+    <div class="pulse-card pc-blue">
+      <span class="pc-tag">Pellera Tech · Partner Planning</span>
+      <div class="pc-headline">No new Pellera company news in Nov 24 – Dec 1; Q4 is co-sell planning time</div>
+      <div class="pc-angle">A partner play, not a direct sale. Bring <strong>3–5 joint target accounts</strong> and a watsonx plan sold through Pellera's customers.</div>
+    </div>
+  </div>
+</div>
+
+<!-- JUMP BAR -->
+<div class="acct-jump-bar" id="p1-jump-bar">
+  <span class="ajb-lbl">Jump to Account:</span>
+  <a class="ajb-pill engage" href="#acct-lennar">Lennar Corporation <span style="font-size:8px;opacity:.7;">(Engage)</span></a>
+  <a class="ajb-pill engage" href="#acct-lennarmtg">Lennar Mortgage <span style="font-size:8px;opacity:.7;">(Engage)</span></a>
+  <a class="ajb-pill standby" href="#acct-pellera">Pellera Technologies <span style="font-size:8px;opacity:.7;">(Standby)</span></a>
+</div>
+
+<!-- PHASE 1 — RADAR & PLAY CALLER -->
+<div class="phase-panel active" id="panel-p1">
+<div class="main">
+
+  <div class="sec-hdr" id="acct-lennar"><span class="sec-label">Account 1 of 3 · Lennar Corporation</span><div class="sec-rule"></div></div>
+
+<div class="card engage">
+
+    <div class="c-top">
+      <div class="c-top-meta">
+        <div class="c-acct-name">Lennar Corporation</div>
+        <div class="c-meta">NYSE: LEN · Homebuilder · $8.05B Q3 sales · Miami HQ · Next earnings Dec 14 to Dec 16 (13 to 15 days; not confirmed)</div>
+      </div>
+      <div class="c-top-right">
+        <div class="c-urg cu-engage"><span class="cu-dot"></span>Engage</div>
+        <div class="c-brand-row">
+          <span class="c-brand-badge br-data">Data &amp; AI</span>
+          <span class="c-brand-badge br-auto">Automation</span>
+          <span class="c-brand-badge br-pc">Power</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="catalyst-bar">
+      <span class="cat-lbl">This Week</span>
+      <span class="cat-next soon">Class action (allegations only), notices Nov 24–27 · Lead-plaintiff deadline Jan 11 (41 days) · Next earnings Dec 14 to Dec 16 (13 to 15 days; not confirmed)</span>
+      <span class="cat-sep">|</span>
+      <span class="cat-comp"><strong>Competing:</strong> Anaplan (financial planning) · Oracle Hyperion (legacy reporting) · Salesforce (CRM/builder portal) (carried from Edition 14, not re-verified)</span>
+    </div>
+
+    <div class="c-body">
+      <div class="c-left-col">
+        <div class="c-sec-lbl">Where Things Stand — Dec 1, 2026</div>
+        <ul class="c-bullets"><li>Lennar's last report (Q3, quarter ended Aug 31, reported Sep 16) was weak. Sales were $8.05B, down 8.7%. EPS was $1.19 vs $2.29 a year ago. Net earnings fell 52% to $283.9M. Gross margin (profit on each home sold) fell to 15.8% from 17.5%. The margin problem has not gone away. <strong>Source conflict:</strong> a MarketBeat page lists the Q3 EPS as $1.23 against $1.29 expected, while this card carries $1.19; check the Q3 release before quoting either.</li><li>The Q4 guide shows a gap: 22,000–23,000 homes to deliver but only 19,500–20,500 new orders. Margin is guided at 15.5–16.0% and EPS at $1.30–$1.65. Lennar is offering about 12% of the price in incentives (discounts and help with mortgage costs). The CFO has to explain margin community by community. Analysts expected Q4 EPS of about $1.43–$1.50 (TipRanks $1.43, Chartmill $1.50, Yahoo $1.44); carried, not re-checked.</li><li><strong>The securities class action is still in the news (no Lennar response found).</strong> Law firms issued new notices on Nov 24, 26 and 27 about the suit filed Nov 11 in federal court in the Southern District of Florida (<em>Triggs v. Lennar</em>, No. 1:26-cv-28015). It covers buyers of Lennar stock from Feb 7, 2025 to Oct 2, 2026, and the deadline to ask to be lead plaintiff is <strong>Jan 11, 2027 (41 days)</strong>. The complaint <strong>alleges</strong> that Lennar capitalized option fees paid to land banks instead of expensing them, and that Millrose bought finished Lennar homes at above-market prices to prop up sales. These are allegations only; Lennar has not been found guilty of anything.</li><li><strong>Millrose allegations (carried, now in a complaint):</strong> the Oct 2 Hunterbrook report said Millrose bought over 700 finished Lennar homes, about $200M across 15 states in roughly a month, with at least 356 of them in the final week of Lennar's fiscal Q3, at prices about 13% above retail after incentives (as described in the complaint). Both companies declined to comment on specific claims earlier. A Seeking Alpha headline says Millrose "defends purchase of rental homes from Lennar" (date and content not read).</li><li><strong>The stock recovered.</strong> It closed at $80.74 on Fri Nov 20 (carried) and later quotes show about <strong>$85.62 to $88.50</strong>, with an open of $86.85 (MarketBeat). <strong>The dates on those quotes are not reliable:</strong> they are given as Nov 26 and Nov 29, but markets were closed Thursday Nov 26 (Thanksgiving) and Sunday Nov 29, so quote the range only as "late November". A Quiver note says LEN fell 3.8% on one undated day and attributes it to rates and sentiment, not company news. The 52-week range is $71.78 to $133.76 and the market value is about $20.66B. Analysts lean negative: Barchart counts 21 analysts as "Moderate Sell" (carried). Morgan Stanley's $58 target and Wells Fargo's $80 target are carried, not re-checked.</li><li><strong>Berkshire (sources conflict):</strong> Berkshire Hathaway's Q3 13F, filed Nov 16 (15 days ago), shows it nearly doubled its Lennar stake. MarketBeat puts the purchase at about 1.71M shares while another source says more than 13M shares; the two cannot both be right, so do not quote a figure. Earlier editions carried a stake of about $595M and over 10% ownership (from Edition 13). Also carried: a $0.50 quarterly dividend was paid Oct 22 (40 days ago).</li><li>Carried, not re-checked: on Oct 26 Lennar expanded its revolving credit line to $3.795B (up to $4.545B with the accordion), pushed the main maturity to November 2031, and added $40M to its term loans (now $1.75B; 8-K Oct 29).</li><li><strong>Next earnings: date not confirmed, and sources conflict.</strong> Chartmill shows Dec 14 (13 days), Yahoo Finance estimates Dec 15 (14 days) and TipRanks estimates Dec 16 (15 days). Last year's Q4 report came Dec 16, 2025 (per the complaint). No Lennar release setting the date was found in Nov 24 – Dec 1. Mortgage rates were about 7% on the September call.</li><li><strong>Hiring signals:</strong> Hiring was not re-scanned for the Nov 24 – Dec 1 window. No dated job postings were verified.</li></ul>
+
+        <div class="c-angle">
+          <div class="c-angle-lbl">IBM Angle</div>
+          <div class="c-angle-lines">
+            <div class="c-angle-line"><strong>Planning Analytics for incentives:</strong> Lennar chose to give up some profit to sell more homes, and the numbers show orders running behind deliveries (22,000–23,000 homes to deliver against 19,500–20,500 new orders; incentives about 12% of price). IBM Planning Analytics replaces division-by-division spreadsheet models with one live system. The CFO can see which communities need which discount to close a sale, and test the margin hit before approving it.</div>
+            <div class="c-angle-line"><strong>Traceable data for the suit:</strong> With a securities suit now alleging issues in option-fee accounting and Millrose sales, the audit committee and CFO will also want traceable data on related-party sales and land-option costs. IBM Data Fabric and data lineage show where each number came from. Keep the pitch on data and planning, not on the case.</div>
+            <div class="c-angle-line"><strong>watsonx for mortgage paperwork:</strong> watsonx can automate mortgage pre-qualification to pull overhead costs (SG&amp;A) back toward the 8.7–9.0% target (Q3 SG&amp;A was 9.2%, an Edition 13 figure not re-checked). IBM Data Fabric joins the data from 40+ divisions. Turbonomic finds wasted cloud spending for customer portals and design-center sites; raise it after the finance talks are under way.</div>
+          </div>
+        </div>
+
+        <div class="c-comp">
+          <div class="c-comp-lbl">Competitive · carried from Edition 14</div>
+          <div class="c-comp-txt"><strong>Anaplan and Oracle Hyperion</strong> are embedded in standard corporate FP&amp;A. IBM's differentiator: Planning Analytics handles deep operational multi-cube modeling for land assets, lot option schedules, and regional subdivision build-outs that standard FP&amp;A tools cannot scale to without breaking. (Not re-verified.)</div>
+        </div>
+
+        <div class="c-opener">
+          <div class="c-opener-lbl">Door Opener</div>
+          <div class="c-opener-txt">"With orders trailing deliveries and discounts around 12% of price, finance needs to see margin for every community before approving an incentive. IBM Planning Analytics gives your team that view in one place, and Data Fabric can show where every number came from across 40+ divisions. Could we run a 20-minute workshop on incentive modeling?"</div>
+        </div>
+      </div>
+
+      <div class="c-right-col">
+        <div class="c-sell-hdr">How to Sell</div>
+        <div class="c-sell-block saas">
+          <div class="c-sell-type saas">SaaS Entry</div>
+          <div class="c-sell-txt"><strong>Planning Analytics</strong> — annual subscription. One live system for discounts and margin across 40+ divisions. CFO pitch: "see the margin impact of every incentive before you approve it."</div>
+          <span class="c-sell-pill saas">Planning Analytics</span>
+        </div>
+        <div class="c-sell-block trans">
+          <div class="c-sell-type trans">Transaction</div>
+          <div class="c-sell-txt"><strong>watsonx.ai + Data Fabric</strong> — automate mortgage pre-qualification and join data across divisions. Aims at the 8.7–9.0% overhead target.</div>
+          <span class="c-sell-pill trans">watsonx &amp; Data Fabric</span>
+        </div>
+        <div class="c-sell-block motion">
+          <div class="c-sell-type motion">Do This Now</div>
+          <div class="c-sell-txt">1. Call the CFO and the VP of FP&amp;A. Open on the gap between deliveries and orders. Do not lead with the lawsuit; the claims are unproven and Lennar has not responded in the scan.<br>2. Send a homebuilder margin comparison. Peer numbers build trust fast.<br>3. Ask for a 20-minute incentive-modeling workshop, and bring in the CIO on joining division data and tracing the numbers. Aim to meet before the Dec 14–16 earnings estimates (13 to 15 days).</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="c-bottom">
+      <div class="c-spend">
+        <div class="cb-hdr spend">Tech Spend Lens · carried from Edition 14</div>
+        <div class="sp-row"><span class="sp-cat">Land &amp; Financial Modeling</span><div class="sp-bar-wrap"><div class="sp-bar high" style="width:82%"></div></div></div>
+        <div class="sp-row"><span class="sp-cat">Construction Supply Chain IT</span><div class="sp-bar-wrap"><div class="sp-bar high" style="width:74%"></div></div></div>
+        <div class="sp-row"><span class="sp-cat">Digital Sales &amp; CRM</span><div class="sp-bar-wrap"><div class="sp-bar med" style="width:58%"></div></div></div>
+        <div class="sp-row"><span class="sp-cat">Enterprise AI / Governance</span><div class="sp-bar-wrap"><div class="sp-bar low" style="width:25%"></div></div></div>
+        <div class="sp-scale">Relative to est. total tech spend — illustrative · Low / Mid / High</div>
+        <div class="sp-insight">Lennar's return on equity depends on capital velocity. <strong>Every day shaved off subdivision build cycles and lot option holding periods increases gross margin and returns cash to shareholders faster.</strong></div>
+      </div>
+      <div class="c-bets">
+        <div class="cb-hdr bets">Bets · carried from Edition 14</div>
+        <div class="bet-item">
+          <span class="bet-tag big">Big</span>
+          <span class="bet-txt"><strong>Lennar Enterprise Planning Standard</strong> — Planning Analytics replaces fragmented regional division spreadsheets with one unified land, construction, and financial model.</span>
+        </div>
+        <div class="bet-item">
+          <span class="bet-tag small">Small</span>
+          <span class="bet-txt"><strong>Southeast division land acquisition pilot</strong> — model lot option takedowns and rate sensitivity across 40 Florida communities in 30 days.</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="c-actions">
+      <a class="c-btn c-btn-intel" href="#" onclick="showPhase('p2');setTimeout(()=>document.getElementById('p2-lennar').scrollIntoView({behavior:'smooth'}),100);return false;">Full Intel →</a>
+      <a class="c-btn c-btn-snav" href="https://www.linkedin.com/sales/search/people?query=(filters%3AList((type%3ACURRENT_COMPANY%2Cvalues%3AList((id%3A164711%2CselectionType%3AINCLUDED)))))" target="_blank" rel="noopener">SNav ↗</a>
+    </div>
+
+    <!-- PLAY CALLER -->
+    <div class="play-caller">
+      <div class="pc-hdr">
+        <span class="pc-hdr-lbl">Play Caller</span>
+        <span class="pc-hdr-account">Lennar Corporation · Engage · Orders Behind Deliveries, Incentives near 12%</span>
+      </div>
+      <div class="pc-body">
+        <div class="pc-col">
+          <span class="pc-col-lbl pcl-who">Who to Call</span>
+          <div class="pc-txt">
+            <strong>Chief Financial Officer</strong> — owns margin and incentive decisions. Open on the gap between deliveries and orders and on discounts near 12% of price.<br><br>
+            <strong>VP of Financial Planning &amp; Analysis</strong> — secondary. Builds the forecasts for 40+ divisions; one live model instead of 40 spreadsheets.
+            <div class="pc-second">
+              <span class="pc-second-lbl">Second Move</span>
+              Engage the CIO / VP Technology on joining the data from 40+ divisions (Data Fabric) and on watsonx Orchestrate for mortgage paperwork.
+            </div>
+          </div>
+        </div>
+        <div class="pc-col">
+          <span class="pc-col-lbl pcl-say">What to Say</span>
+          <div class="pc-quote">"With orders trailing deliveries and discounts around 12% of price, finance needs to see margin for every community before approving an incentive. IBM Planning Analytics gives your team that view in one place, and Data Fabric can show where every number came from across 40+ divisions. Could we run a 20-minute workshop on incentive modeling?"</div>
+          <div class="pc-txt" style="margin-top:10px;font-size:11.5px;color:#6a8aaa;">
+            Emphasize simplicity: "We run alongside your core ERP without replacing existing transactional systems."
+          </div>
+        </div>
+        <div class="pc-col">
+          <span class="pc-col-lbl pcl-wait">If You Wait</span>
+          <div class="pc-txt">
+            Lennar's next report is not confirmed (Dec 14 to Dec 16; 13 to 15 days), and no dated event falls in the next 10 days. Division budgets and technology roadmaps were expected to lock after the December report (carried from Edition 14, not re-verified). <strong>If IBM is not in the room while the CFO decides which communities get which discount, finance builds its own controls and the chance to become the planning layer for FY2027 narrows.</strong>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="sec-hdr" id="acct-lennarmtg"><span class="sec-label">Account 2 of 3 · Lennar Mortgage</span><div class="sec-rule"></div></div>
+
+<div class="card engage">
+
+    <div class="c-top">
+      <div class="c-top-meta">
+        <div class="c-acct-name">Lennar Mortgage</div>
+        <div class="c-meta">Part of Lennar · Home loans · About $3B in loans a year · Parent earnings Dec 14 to Dec 16 (13 to 15 days; not confirmed)</div>
+      </div>
+      <div class="c-top-right">
+        <div class="c-urg cu-engage"><span class="cu-dot"></span>Engage</div>
+        <div class="c-brand-row">
+          <span class="c-brand-badge br-data">Data &amp; AI</span>
+          <span class="c-brand-badge br-pc">Hybrid Cloud</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="catalyst-bar">
+      <span class="cat-lbl">This Week</span>
+      <span class="cat-next soon">Data-exposure lawsuits open · Customer credit-monitoring deadline passed Nov 20 (11 days ago) · Parent earnings Dec 14 to Dec 16 (not confirmed)</span>
+      <span class="cat-sep">|</span>
+      <span class="cat-comp"><strong>Competing:</strong> Blend (digital mortgage frontend) · ICE Mortgage / Encompass (loan origination) · AWS (cloud infrastructure) (carried from Edition 14, not re-verified)</span>
+    </div>
+
+    <div class="c-body">
+      <div class="c-left-col">
+        <div class="c-sec-lbl">Where Things Stand — Dec 1, 2026</div>
+        <ul class="c-bullets"><li>Developing story, from news and court-tracking sites (not from Lennar). Lennar Mortgage had a "social engineering" incident (someone tricked into giving access) from May 26 to Jun 1, 2026. Lennar says at least 61,295 people were affected. One lawsuit claims about 348,416. <strong>Source conflict:</strong> a breach-tracking site (Claim, as of Nov 16) lists 348,416 people as notified, so the count is not settled; quote both numbers and label them. Lennar Corp had a separate incident in March (6,643 people). No class has been approved, and Claim found no announced settlement as of Nov 16 (Mortgage page) and Nov 17 (Lennar Corp page, which Claim updated Nov 28 without adding one).</li><li><strong>Court record (new conflict to check):</strong> the main lawsuit is <em>Ramkissoon v. Lennar Corporation</em> (Case 1:26-cv-25518) in federal court in Miami, filed Aug 14. Earlier editions said it now combines both incidents, went to mediation in October, and that docket item 64 on Oct 21 was an "Order Dismissing/Closing Case or Party" of unknown meaning (Settlement Insight, Oct 26). <strong>Claim's Lennar Corp page now says the court dismissed Ramkissoon on Oct 20</strong> (CourtListener docket) and that 3 of the 4 proposed class actions over the March incident were dismissed. The Oct 20 and Oct 21 dates differ by a day, and Claim ties that case to the March Corp incident, not the May–June Mortgage incident. The text of the order is not public, so we cannot tell whether this was a dismissal on the merits, a consolidation or housekeeping. Check the docket before you mention it, and do not tell the customer the case is over.</li><li>The free credit-monitoring sign-up (two years of Kroll identity monitoring) for affected customers ended <strong>Nov 20, 2026</strong> (11 days ago; HousingWire, via Settlement Insight). The deadline is past and no extension was found. It was a customer deadline, not a Lennar event, so this card stays Engage. Claim says each person must activate with the number in their letter before the date printed there, so some people may have different dates.</li><li><strong>At the parent (carried):</strong> law firms keep announcing a securities class action against Lennar Corp (<em>Triggs v. Lennar</em>, filed Nov 11, S.D. Fla.; lead-plaintiff deadline Jan 11, 2027, 41 days), with new notices on Nov 24, 26 and 27. It is about land-bank option-fee accounting and Millrose home purchases, not the Mortgage data incident. These are allegations; see the Lennar Corp card. It adds scrutiny on the same executives, and the Mortgage unit shares the parent's legal and compliance leaders.</li><li>The parent's weak Q3 (EPS $1.19 vs $2.29 a year ago; a MarketBeat page lists $1.23, so check the release) set a cost-cutting push that reaches every unit. Mortgage rates were about 7% on the parent's September call, and Freddie Mac's 30-year rate was 7.41% in an earlier edition (HousingWire, not re-checked). Fewer loans means cost per loan matters more. Parent earnings are not confirmed (Dec 14 to Dec 16; 13 to 15 days).</li><li>Coordinate with the Lennar Corp card. Same executives, separate budgets.</li><li><strong>Hiring signals:</strong> Hiring was not re-scanned for the Nov 24 – Dec 1 window. No dated job postings were verified.</li></ul>
+
+        <div class="c-angle">
+          <div class="c-angle-lbl">IBM Angle</div>
+          <div class="c-angle-lines">
+            <div class="c-angle-line"><strong>Data Fabric for borrower data:</strong> Lead with knowing where customer data lives. IBM Data Fabric and data lineage show which systems hold borrower data and how it moves, so "who was affected?" gets answered faster. Do not open on the incident.</div>
+            <div class="c-angle-line"><strong>watsonx.governance for explainable underwriting:</strong> Keeps AI-assisted underwriting explainable and monitored. Lead with explainability, not a deadline; the Nov 20 date is a customer deadline, not a Lennar event, and no court result is public.</div>
+            <div class="c-angle-line"><strong>watsonx.ai for paperwork:</strong> Reads income and appraisal papers so loans close faster and cost less. Fewer loans at about 7% rates makes cost per loan matter more.</div>
+          </div>
+        </div>
+
+        <div class="c-comp">
+          <div class="c-comp-lbl">Competitive · carried from Edition 14</div>
+          <div class="c-comp-txt"><strong>ICE Mortgage Technology (Encompass) and Blend</strong> provide the operational loan origination and point-of-sale software. IBM watsonx.governance does not compete with Encompass — it sits on top as the independent regulatory oversight and AI risk governance layer required by compliance and risk officers. (Not re-verified.)</div>
+        </div>
+
+        <div class="c-opener">
+          <div class="c-opener-lbl">Door Opener</div>
+          <div class="c-opener-txt">"With loan volume tied to rates and a cost push from the parent, the lever is cost per loan and knowing exactly where borrower data sits. IBM Data Fabric maps that across your origination systems. Could we spend 20 minutes on what a clear data map would save you?"</div>
+        </div>
+      </div>
+
+      <div class="c-right-col">
+        <div class="c-sell-hdr">How to Sell</div>
+        <div class="c-sell-block saas">
+          <div class="c-sell-type saas">SaaS Entry</div>
+          <div class="c-sell-txt"><strong>watsonx.governance</strong> — annual subscription. Keeps AI-assisted underwriting explainable and monitored. Entry point is the Chief Compliance Officer.</div>
+          <span class="c-sell-pill saas">watsonx.gov</span>
+        </div>
+        <div class="c-sell-block trans">
+          <div class="c-sell-type trans">Transaction</div>
+          <div class="c-sell-txt"><strong>Data Fabric + data lineage</strong> — one map of borrower data across application, underwriting, appraisal and closing systems. Also feeds cost-per-loan reporting.</div>
+          <span class="c-sell-pill trans">Data Fabric</span>
+        </div>
+        <div class="c-sell-block motion">
+          <div class="c-sell-type motion">Do This Now</div>
+          <div class="c-sell-txt">1. Coordinate with the Lennar Corp outreach. Same executives.<br>2. Open on cost per loan and data control, not on the incident or the investor suit.<br>3. Check the docket for the Oct 20 / Oct 21 order before any mention, and watch for settlement news and parent earnings (Dec 14 to Dec 16, 13 to 15 days, not confirmed). The Nov 20 monitoring deadline has passed.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="c-bottom">
+      <div class="c-spend">
+        <div class="cb-hdr spend">Tech Spend Lens · carried from Edition 14</div>
+        <div class="sp-row"><span class="sp-cat">Loan Origination &amp; POS</span><div class="sp-bar-wrap"><div class="sp-bar high" style="width:84%"></div></div></div>
+        <div class="sp-row"><span class="sp-cat">Underwriting AI &amp; Risk Tech</span><div class="sp-bar-wrap"><div class="sp-bar high" style="width:70%"></div></div></div>
+        <div class="sp-row"><span class="sp-cat">Compliance &amp; Fair Lending IT</span><div class="sp-bar-wrap"><div class="sp-bar med" style="width:50%"></div></div></div>
+        <div class="sp-row"><span class="sp-cat">NPI Data Security &amp; Masking</span><div class="sp-bar-wrap"><div class="sp-bar med" style="width:42%"></div></div></div>
+        <div class="sp-scale">Relative to est. total tech spend — illustrative · Low / Mid / High</div>
+        <div class="sp-insight">Mortgage margins depend on loan origination speed and regulatory safety. <strong>A single Fair Lending audit finding or model compliance delay can halt automated loan approvals and cost millions in legal remediation.</strong></div>
+      </div>
+      <div class="c-bets">
+        <div class="cb-hdr bets">Bets · carried from Edition 14</div>
+        <div class="bet-item">
+          <span class="bet-tag big">Big</span>
+          <span class="bet-txt"><strong>watsonx.governance as enterprise risk standard</strong> — govern all algorithmic loan pre-approval and credit decisioning models across Lennar Financial Services.</span>
+        </div>
+        <div class="bet-item">
+          <span class="bet-tag small">Small</span>
+          <span class="bet-txt"><strong>Fair Lending model validation audit</strong> — benchmark 2 automated underwriting models for bias and explainability within 30 days.</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="c-actions">
+      <a class="c-btn c-btn-intel" href="#" onclick="showPhase('p2');setTimeout(()=>document.getElementById('p2-lennarmtg').scrollIntoView({behavior:'smooth'}),100);return false;">Full Intel →</a>
+      <a class="c-btn c-btn-snav" href="https://www.linkedin.com/sales/search/people?query=(filters%3AList((type%3ACURRENT_COMPANY%2Cvalues%3AList((id%3A73963099%2CselectionType%3AINCLUDED)))))" target="_blank" rel="noopener">SNav ↗</a>
+    </div>
+
+    <!-- PLAY CALLER -->
+    <div class="play-caller">
+      <div class="pc-hdr">
+        <span class="pc-hdr-lbl">Play Caller</span>
+        <span class="pc-hdr-account">Lennar Mortgage · Engage · Cost per Loan and Borrower Data Control</span>
+      </div>
+      <div class="pc-body">
+        <div class="pc-col">
+          <span class="pc-col-lbl pcl-who">Who to Call</span>
+          <div class="pc-txt">
+            <strong>Chief Compliance Officer</strong> — fair-lending rules and AI records. The entry point for watsonx.governance.<br><br>
+            <strong>President / Head of Mortgage and VP Mortgage Technology</strong> — secondary. Cost per loan, loan systems and borrower data.
+            <div class="pc-second">
+              <span class="pc-second-lbl">Second Move</span>
+              Reach the VP of Information Security about Guardium protection for borrower records (carried from Edition 14, not re-verified). Raise it after the first call; do not lead with the incident.
+            </div>
+          </div>
+        </div>
+        <div class="pc-col">
+          <span class="pc-col-lbl pcl-say">What to Say</span>
+          <div class="pc-quote">"With loan volume tied to rates and a cost push from the parent, the lever is cost per loan and knowing exactly where borrower data sits. IBM Data Fabric maps that across your origination systems. Could we spend 20 minutes on what a clear data map would save you?"</div>
+          <div class="pc-txt" style="margin-top:10px;font-size:11.5px;color:#6a8aaa;">
+            Anchor on non-disruption (carried from Edition 14, not re-verified): "Watsonx.governance works with whatever ML frameworks or loan origination software your team already uses."
+          </div>
+        </div>
+        <div class="pc-col">
+          <span class="pc-col-lbl pcl-wait">If You Wait</span>
+          <div class="pc-txt">
+            Nothing forces this call: no company event falls in the next 10 days. The customer credit-monitoring deadline passed on Nov 20 (11 days ago), and parent earnings are not confirmed (Dec 14 to Dec 16). The parent's cost push reaches every unit now. <strong>If IBM is not in the cost-per-loan and data-control conversation first, the next data or AI tool is bought as a point fix and IBM loses the entry point into the financial services wing.</strong>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="sec-hdr" id="acct-pellera"><span class="sec-label">Account 3 of 3 · Pellera Technologies</span><div class="sec-rule"></div></div>
+
+<div class="card standby">
+
+    <div class="c-top">
+      <div class="c-top-meta">
+        <div class="c-acct-name">Pellera Technologies</div>
+        <div class="c-meta">Private (Converge + Mainline merged) · IBM co-sell partner · IT services · Tallahassee, FL · named to CRN AI Innovators list (Nov 5)</div>
+      </div>
+      <div class="c-top-right">
+        <div class="c-urg cu-standby"><span class="cu-dot"></span>Standby</div>
+        <div class="c-brand-row">
+          <span class="c-brand-badge br-data">Data &amp; AI</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="catalyst-bar">
+      <span class="cat-lbl">This Week</span>
+      <span class="cat-next">No new Pellera company news in Nov 24 – Dec 1 · Q4 co-sell planning is the timing</span>
+      <span class="cat-sep">|</span>
+      <span class="cat-comp"><strong>Competing:</strong> Snowflake / Databricks (data lakehouse) · AWS / Microsoft Azure (cloud hosting) (carried from Edition 14, not re-verified)</span>
+    </div>
+
+    <div class="c-body">
+      <div class="c-left-col">
+        <div class="c-sec-lbl">Where Things Stand — Dec 1, 2026</div>
+        <ul class="c-bullets"><li><strong>No new Pellera company release dated Nov 24 – Dec 1 was found.</strong> The latest company item remains the Nov 5 (26 days ago) release that CRN named Pellera to its inaugural <strong>2026 AI Innovators</strong> list (company release via CNW, Tallahassee, Fla.). The CEO described a "full-stack" AI approach covering data readiness, infrastructure, orchestration, security and operations, and said the work starts with "a clear AI strategy, the right data and infrastructure foundation." The card stays Standby, but it gives you a data-and-governance hook for a co-sell call.</li><li>One dated Pellera-linked item, not a company announcement: the Joomla security team's notices, fixed on Nov 24 (7 days ago), credit a Pellera Technologies researcher (VulnCheck reported for him) for two flaws in the Joomla web platform. It shows Pellera's security practice finding bugs; it is a light conversation opener on the security-services side, not a buying signal for data or AI.</li><li>A Monument Consulting social post (Nov 18, 13 days ago, carried) lists Pellera and IBM among its 2026 services-procurement suppliers; that is a third party's supplier list, not a Pellera announcement.</li><li>Older items, not new: a "strategic reseller partnership" between Pellera and 21CS (a mainframe software firm), confirmed by an ACCESS Newswire headline dated May 4, 2026 (211 days ago), and an IBM Power for Google Cloud listing (Feb 2026). Also carried: Pellera announced on May 14, 2026 that it is a CMMC Registered Provider Organization (a defense-contractor security readiness credential).</li><li>Carried from Edition 10, not re-dated: NetApp named Pellera its state, local and education (SLED) partner award winner for FY26. That shows strong reach in public-sector accounts, where IBM data and governance offers can ride along.</li><li>Pellera sells for many vendors (Cisco, NetApp, ServiceNow, Red Hat). IBM has to compete for attention, so a joint plan with named target accounts works better than a general intro. A 21CS post shows Pellera also runs mainframe (IBM Z) managed services, which is a reason to talk about Z and Power, not only software.</li><li>Q4 is when IBM partners plan next year's co-sell goals and shared target accounts. This is the normal yearly cycle, not a dated Pellera event; with December here, the planning window is closing.</li><li><strong>Source conflict on size (still open):</strong> earlier editions and a job-board profile say about 3,200 employees and $4B revenue (2024). A company database (Tavily) lists a headcount of 1,648 (up 54% over a year; Northern America 968) and gives Tallahassee, FL as headquarters. Neither is verified; confirm in the IBM partner portal before quoting. Also not re-verified: the Converge and Mainline merger and H.I.G. Capital ownership. If H.I.G. owns Pellera, line this up with the H.I.G. Capital card.</li><li><strong>Hiring signals:</strong> Pellera's own careers page lists remote <strong>Application Security Consultant</strong> (red team and risk testing) and <strong>Cybersecurity Project Manager</strong> roles, plus account-executive roles in the US and Canada (JobLeads and Remote Rocketship listings; none shows a posting date). A <strong>Systems Engineer, zManaged Services</strong> posting (Bandana and Jobgether listings, undated) asks for IBM z skills: DB2, CICS and z/OS, which supports a co-sell conversation. The earlier Sr. Enterprise Account Executive (dated Oct 30) and Pune System Engineer postings were not re-verified.</li></ul>
+
+        <div class="c-angle">
+          <div class="c-angle-lbl">IBM Angle</div>
+          <div class="c-angle-lines">
+            <div class="c-angle-line"><strong>A partner play, not a direct sale:</strong> Pellera's CRN AI Innovators release (Nov 5) says its AI work starts with a data and infrastructure foundation, which is where watsonx.data and watsonx.governance fit.</div>
+            <div class="c-angle-line"><strong>watsonx governance, data and AI:</strong> Bring a short joint plan built on Pellera's public-sector and regulated customers, with watsonx.governance, watsonx.data and Power attached where Pellera already does the services work. Show up with named target accounts and a way to enable their team.</div>
+            <div class="c-angle-line"><strong>Power and Z:</strong> A 21CS post and an undated zManaged Services posting show Pellera also runs IBM Z managed services. Check which IBM practices Pellera holds before building an infrastructure plan.</div>
+          </div>
+        </div>
+
+        <div class="c-comp">
+          <div class="c-comp-lbl">Competitive · carried from Edition 14</div>
+          <div class="c-comp-txt"><strong>Snowflake and Databricks</strong> demand proprietary storage and high compute credit consumption. IBM watsonx.data leverages open Apache Iceberg formats, slashing data analytics costs by up to 50% compared to Snowflake while keeping data in place. (Not re-verified.)</div>
+        </div>
+
+        <div class="c-opener">
+          <div class="c-opener-lbl">Door Opener</div>
+          <div class="c-opener-txt">"Congratulations on the CRN AI Innovators recognition. As we plan next year's co-sell, I'd like to bring 3–5 joint target accounts from your public-sector and regulated base where governed AI and data work could sit next to your services. Can we set a planning session this month?"</div>
+        </div>
+      </div>
+
+      <div class="c-right-col">
+        <div class="c-sell-hdr">How to Sell</div>
+        <div class="c-sell-block saas">
+          <div class="c-sell-type saas">SaaS Entry</div>
+          <div class="c-sell-txt"><strong>watsonx co-sell</strong> — governance, data and AI sold through Pellera's customers. A joint pipeline plan is the way in.</div>
+          <span class="c-sell-pill saas">watsonx Co-Sell</span>
+        </div>
+        <div class="c-sell-block trans">
+          <div class="c-sell-type trans">Transaction</div>
+          <div class="c-sell-txt"><strong>Services through Pellera</strong> — Pellera earns services revenue, IBM earns the software subscription. Start with 2–3 joint accounts.</div>
+          <span class="c-sell-pill trans">Co-Sell Services</span>
+        </div>
+        <div class="c-sell-block motion">
+          <div class="c-sell-type motion">Do This Now</div>
+          <div class="c-sell-txt">1. Check Pellera's IBM partner status in the partner portal.<br>2. Ask for a Q4 co-sell planning session before year-end; open with the Nov 5 CRN recognition.<br>3. Bring a short list of joint target accounts.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="c-bottom">
+      <div class="c-spend">
+        <div class="cb-hdr spend">Tech Spend Lens · carried from Edition 14</div>
+        <div class="sp-row"><span class="sp-cat">Cloud Hosting &amp; Compute</span><div class="sp-bar-wrap"><div class="sp-bar high" style="width:78%"></div></div></div>
+        <div class="sp-row"><span class="sp-cat">Data Architecture &amp; DBs</span><div class="sp-bar-wrap"><div class="sp-bar high" style="width:72%"></div></div></div>
+        <div class="sp-row"><span class="sp-cat">DevOps &amp; Infrastructure</span><div class="sp-bar-wrap"><div class="sp-bar med" style="width:48%"></div></div></div>
+        <div class="sp-row"><span class="sp-cat">Analytics &amp; BI Layer</span><div class="sp-bar-wrap"><div class="sp-bar low" style="width:24%"></div></div></div>
+        <div class="sp-scale">Relative to est. total tech spend — illustrative · Low / Mid / High</div>
+        <div class="sp-insight">Tech services platforms focus on margin efficiency. <strong>Reducing redundant cloud data warehousing and optimizing virtualized compute directly expands operating margins.</strong></div>
+      </div>
+      <div class="c-bets">
+        <div class="cb-hdr bets">
+          <div class="cb-hdr bets">Bets · carried from Edition 14</div>
+          <div class="bet-item">
+            <span class="bet-tag big">Big</span>
+            <span class="bet-txt"><strong>watsonx.data enterprise lakehouse migration</strong> — establish IBM as the unified analytical query engine across all enterprise data sources.</span>
+          </div>
+          <div class="bet-item">
+            <span class="bet-tag small">Small</span>
+            <span class="bet-txt"><strong>Turbonomic cloud savings POC</strong> — demonstrate $100K+ in annual compute savings in a 14-day production trial.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="c-actions">
+      <a class="c-btn c-btn-intel" href="#" onclick="showPhase('p2');setTimeout(()=>document.getElementById('p2-pellera').scrollIntoView({behavior:'smooth'}),100);return false;">Full Intel →</a>
+      <a class="c-btn c-btn-snav" href="https://www.linkedin.com/sales/search/people?query=(filters%3AList((type%3ACURRENT_COMPANY%2Cvalues%3AList((id%3A106708400%2CselectionType%3AINCLUDED)))))" target="_blank" rel="noopener">SNav ↗</a>
+    </div>
+
+    <!-- PLAY CALLER -->
+    <div class="play-caller">
+      <div class="pc-hdr">
+        <span class="pc-hdr-lbl">Play Caller</span>
+        <span class="pc-hdr-account">Pellera Technologies · Standby · Q4 Co-Sell Planning</span>
+      </div>
+      <div class="pc-body">
+        <div class="pc-col">
+          <span class="pc-col-lbl pcl-who">Who to Call</span>
+          <div class="pc-txt">
+            <strong>CEO / President</strong> — company plans and vendor partnerships. Open on a joint Q4 co-sell plan with named target accounts.<br><br>
+            <strong>CTO / VP Practice Development and Chief Revenue Officer / VP Strategic Alliances</strong> — secondary. They build the technical teams and own sales plans and pay.
+            <div class="pc-second">
+              <span class="pc-second-lbl">Second Move</span>
+              Check Pellera's current IBM partner level and practices in the partner portal before the call, so the joint plan matches what Pellera can sell.
+            </div>
+          </div>
+        </div>
+        <div class="pc-col">
+          <span class="pc-col-lbl pcl-say">What to Say</span>
+          <div class="pc-quote">"Congratulations on the CRN AI Innovators recognition. As we plan next year's co-sell, I'd like to bring 3–5 joint target accounts from your public-sector and regulated base where governed AI and data work could sit next to your services. Can we set a planning session this month?"</div>
+          <div class="pc-txt" style="margin-top:10px;font-size:11.5px;color:#6a8aaa;">
+            Keep it to a joint plan: bring named target accounts and a simple way to train their team, not a general intro.
+          </div>
+        </div>
+        <div class="pc-col">
+          <span class="pc-col-lbl pcl-wait">If You Wait</span>
+          <div class="pc-txt">
+            Pellera is on Standby, with no new company news in Nov 24 – Dec 1. Q4 is when IBM partners plan next year's co-sell goals and shared target accounts; that is the normal yearly cycle, not a dated Pellera event. <strong>If IBM does not bring a joint plan this quarter, Pellera plans its next year around the other vendors it sells for (Cisco, NetApp, ServiceNow, Red Hat).</strong>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+</div><!-- /main p1 -->
+</div><!-- /panel-p1 -->
+
+<!-- PHASE 2 — DEEP INTEL BRIEF -->
+<div class="phase-panel" id="panel-p2">
+<div class="main">
+
+  <div class="p2-page engage" id="p2-lennar">
+
+    <div class="p2-header-row">
+      <div class="p2-logo-box"><img class="p2-logo" src="LOGOS/lennar.png" alt="Lennar Corporation Logo" onerror="this.parentElement.innerHTML='<b>LENNAR</b>'"></div>
+      <div class="p2-header-text">
+        <div class="p2-se-horizon">IBM SF Intel Brief · Phase 2 Deep Intel · Hazem Marzouk &amp; Srajan Dube</div>
+        <div class="p2-name-large">Lennar Corporation (NYSE: LEN)</div>
+        <div class="p2-date-line">NYSE: LEN · Homebuilder · $8.05B Q3 sales · Miami HQ · Next earnings Dec 14 to Dec 16 (13 to 15 days; not confirmed) · Nov 24 – Dec 1, 2026</div>
+      </div>
+      <div class="p2-header-right">
+        <span class="p2-tier-badge p2-tier-engage">Engage · Earnings Not Confirmed</span>
+        <div class="c-brand-row"><span class="c-brand-badge br-data">Data &amp; AI</span><span class="c-brand-badge br-auto">Automation</span><span class="c-brand-badge br-pc">Power</span></div>
+      </div>
+    </div>
+
+    <div class="p2-pulse-row">
+      <span class="p2-pulse-badge">This Week</span>
+      <div class="p2-pulse-text"><strong>No Lennar announcement in Nov 24 – Dec 1, but law firms issued new notices on Nov 24, 26 and 27 about the securities class action filed Nov 11 (allegations only); lead-plaintiff deadline Jan 11 (41 days); credit line expanded Oct 26 (carried); Millrose questions still open; earnings Dec 14 to Dec 16 (13 to 15 days, not confirmed).</strong></div>
+    </div>
+
+    <div class="p2-linkedin-row">
+      <div class="p2-li-text">LinkedIn Company Profile · <strong>Sales Navigator Company ID 164711</strong> · Browse verified current employees</div>
+      <a class="p2-li-btn" href="https://www.linkedin.com/sales/search/people?query=(filters%3AList((type%3ACURRENT_COMPANY%2Cvalues%3AList((id%3A164711%2CselectionType%3AINCLUDED)))))" target="_blank" rel="noopener">Open Sales Nav ↗</a>
+    </div>
+
+    <div class="p2-intel-grid">
+      <div class="p2-grid-col p2-grid-col-l">
+        <div class="p2-grid-lbl"><span class="p2-grid-chevron">▸</span> Business &amp; Financial Signals</div>
+        <ul><li>Lennar's last report (Q3, quarter ended Aug 31, reported Sep 16) was weak. Sales were $8.05B, down 8.7%. EPS was $1.19 vs $2.29 a year ago. Net earnings fell 52% to $283.9M. Gross margin (profit on each home sold) fell to 15.8% from 17.5%. The margin problem has not gone away. <strong>Source conflict:</strong> a MarketBeat page lists the Q3 EPS as $1.23 against $1.29 expected, while this card carries $1.19; check the Q3 release before quoting either.</li><li>The Q4 guide shows a gap: 22,000–23,000 homes to deliver but only 19,500–20,500 new orders. Margin is guided at 15.5–16.0% and EPS at $1.30–$1.65. Lennar is offering about 12% of the price in incentives (discounts and help with mortgage costs). The CFO has to explain margin community by community. Analysts expected Q4 EPS of about $1.43–$1.50 (TipRanks $1.43, Chartmill $1.50, Yahoo $1.44); carried, not re-checked.</li><li><strong>The securities class action is still in the news (no Lennar response found).</strong> Law firms issued new notices on Nov 24, 26 and 27 about the suit filed Nov 11 in federal court in the Southern District of Florida (<em>Triggs v. Lennar</em>, No. 1:26-cv-28015). It covers buyers of Lennar stock from Feb 7, 2025 to Oct 2, 2026, and the deadline to ask to be lead plaintiff is <strong>Jan 11, 2027 (41 days)</strong>. The complaint <strong>alleges</strong> that Lennar capitalized option fees paid to land banks instead of expensing them, and that Millrose bought finished Lennar homes at above-market prices to prop up sales. These are allegations only; Lennar has not been found guilty of anything.</li><li><strong>Millrose allegations (carried, now in a complaint):</strong> the Oct 2 Hunterbrook report said Millrose bought over 700 finished Lennar homes, about $200M across 15 states in roughly a month, with at least 356 of them in the final week of Lennar's fiscal Q3, at prices about 13% above retail after incentives (as described in the complaint). Both companies declined to comment on specific claims earlier. A Seeking Alpha headline says Millrose "defends purchase of rental homes from Lennar" (date and content not read).</li><li><strong>The stock recovered.</strong> It closed at $80.74 on Fri Nov 20 (carried) and later quotes show about <strong>$85.62 to $88.50</strong>, with an open of $86.85 (MarketBeat). <strong>The dates on those quotes are not reliable:</strong> they are given as Nov 26 and Nov 29, but markets were closed Thursday Nov 26 (Thanksgiving) and Sunday Nov 29, so quote the range only as "late November". A Quiver note says LEN fell 3.8% on one undated day and attributes it to rates and sentiment, not company news. The 52-week range is $71.78 to $133.76 and the market value is about $20.66B. Analysts lean negative: Barchart counts 21 analysts as "Moderate Sell" (carried). Morgan Stanley's $58 target and Wells Fargo's $80 target are carried, not re-checked.</li><li><strong>Berkshire (sources conflict):</strong> Berkshire Hathaway's Q3 13F, filed Nov 16 (15 days ago), shows it nearly doubled its Lennar stake. MarketBeat puts the purchase at about 1.71M shares while another source says more than 13M shares; the two cannot both be right, so do not quote a figure. Earlier editions carried a stake of about $595M and over 10% ownership (from Edition 13). Also carried: a $0.50 quarterly dividend was paid Oct 22 (40 days ago).</li><li>Carried, not re-checked: on Oct 26 Lennar expanded its revolving credit line to $3.795B (up to $4.545B with the accordion), pushed the main maturity to November 2031, and added $40M to its term loans (now $1.75B; 8-K Oct 29).</li><li><strong>Next earnings: date not confirmed, and sources conflict.</strong> Chartmill shows Dec 14 (13 days), Yahoo Finance estimates Dec 15 (14 days) and TipRanks estimates Dec 16 (15 days). Last year's Q4 report came Dec 16, 2025 (per the complaint). No Lennar release setting the date was found in Nov 24 – Dec 1. Mortgage rates were about 7% on the September call.</li></ul>
+      </div>
+      <div class="p2-grid-col p2-grid-col-m">
+        <div class="p2-grid-lbl"><span class="p2-grid-chevron">▸</span> Technology Infrastructure &amp; Gaps</div>
+        <ul>
+        <li>Lennar gave up some profit to sell more homes (incentives are about 12% of the price). The CFO must see margin community by community before approving each discount.</li>
+        <li>Q4 plans to deliver 22,000–23,000 homes but expects only 19,500–20,500 new orders. Orders are running behind deliveries.</li>
+        <li>Overhead (SG&amp;A) is 9.2% of sales; the goal is 8.7–9.0%. Mortgage paperwork is a manual cost.</li>
+        <li>Lennar runs 40+ divisions, and each keeps its own numbers and models.</li>
+      <li><strong>Hiring:</strong> Hiring was not re-scanned for the Nov 24 – Dec 1 window. No dated job postings are carried for this account.</li></ul>
+      </div>
+      <div class="p2-grid-col p2-grid-col-r">
+        <div class="p2-grid-lbl"><span class="p2-grid-chevron">▸</span> Key Target Personas</div>
+        <div class="p2-contact-entry">
+<div class="p2-contact-name">Chief Financial Officer</div>
+<div class="p2-contact-role">Margin and incentive decisions</div>
+<div class="p2-contact-hook">Planning Analytics: test each discount first.</div>
+</div>
+<div class="p2-contact-entry">
+<div class="p2-contact-name">VP of FP&amp;A</div>
+<div class="p2-contact-role">Builds forecasts for every division</div>
+<div class="p2-contact-hook">One live model instead of 40 spreadsheets.</div>
+</div>
+<div class="p2-contact-entry">
+<div class="p2-contact-name">CIO / VP Technology</div>
+<div class="p2-contact-role">Data from 40+ divisions</div>
+<div class="p2-contact-hook">Data Fabric + watsonx Orchestrate.</div>
+</div>
+
+      </div>
+    </div>
+
+    <div class="p2-play-bar">
+      <div class="p2-pb-hdr">
+        <div>
+          <div class="p2-pb-main-title">IBM Strategic Sales Plays · Lennar Corporation</div>
+          <div class="p2-pb-sub-title">IBM Planning Analytics for Incentive Margins</div>
+        </div>
+        <span class="p2-pb-badge-pill">Lead: Data &amp; AI</span>
+      </div>
+      <div class="p2-play-detail-grid">
+<div class="p2-play-detail-col">
+<div class="p2-play-rank-badge"><span class="p2-play-rank-num">1</span> Primary SaaS Entry · Data &amp; AI</div>
+<div class="p2-play-detail-name">IBM Planning Analytics (Incentive Margin Model)</div>
+<div class="p2-play-detail-body">Shows margin by community and lets the CFO test "what if" cases before any incentive is approved.</div>
+</div>
+<div class="p2-play-detail-col">
+<div class="p2-play-rank-badge"><span class="p2-play-rank-num">2</span> Expansion SaaS · Automation</div>
+<div class="p2-play-detail-name">IBM watsonx Orchestrate (Mortgage Paperwork)</div>
+<div class="p2-play-detail-body">AI agents handle repeat paperwork, such as buyer intake and loan documents, to pull overhead back toward the 8.7–9.0% goal without adding staff.</div>
+</div>
+<div class="p2-play-detail-col">
+<div class="p2-play-rank-badge"><span class="p2-play-rank-num">3</span> Transaction Motion · Optimization</div>
+<div class="p2-play-detail-name">IBM Turbonomic (Cloud Cost)</div>
+<div class="p2-play-detail-body">Finds wasted cloud spending for customer portals and design-center websites. Raise it after the finance talks are under way.</div>
+</div>
+      </div>
+    </div>
+
+    <div class="p2-lower-section">
+      <div class="p2-ls-box">
+        <div class="p2-ls-lbl">Do This Now — Action Plan</div>
+        <div class="p2-action-text">1. Call the CFO and the VP of FP&amp;A. Open on the gap between deliveries and orders. Do not lead with the lawsuit; the claims are unproven and Lennar has not responded in the scan.<br>2. Send a homebuilder margin comparison. Peer numbers build trust fast.<br>3. Ask for a 20-minute incentive-modeling workshop, and bring in the CIO on joining division data and tracing the numbers. Aim to meet before the Dec 14–16 earnings estimates (13 to 15 days).</div>
+      </div>
+      <div class="p2-ls-box">
+        <div class="p2-ls-lbl">Verbatim Door Opener</div>
+        <div class="p2-talk-track-text">"With orders trailing deliveries and discounts around 12% of price, finance needs to see margin for every community before approving an incentive. IBM Planning Analytics gives your team that view in one place, and Data Fabric can show where every number came from across 40+ divisions. Could we run a 20-minute workshop on incentive modeling?"</div>
+      </div>
+    </div>
+
+  </div><!-- /p2-lennar -->
+
+  <div class="p2-page engage" id="p2-lennarmtg">
+
+    <div class="p2-header-row">
+      <div class="p2-logo-box"><img class="p2-logo" src="LOGOS/lenmar.png" alt="Lennar Mortgage Logo" onerror="this.parentElement.innerHTML='<b>LENMAR</b>'"></div>
+      <div class="p2-header-text">
+        <div class="p2-se-horizon">IBM SF Intel Brief · Phase 2 Deep Intel · Hazem Marzouk &amp; Srajan Dube</div>
+        <div class="p2-name-large">Lennar Mortgage</div>
+        <div class="p2-date-line">Part of Lennar · Home loans · About $3B in loans a year · Parent earnings Dec 14 to Dec 16 (13 to 15 days; not confirmed) · Nov 24 – Dec 1, 2026</div>
+      </div>
+      <div class="p2-header-right">
+        <span class="p2-tier-badge p2-tier-engage">Engage · Nov 20 Customer Deadline</span>
+        <div class="c-brand-row"><span class="c-brand-badge br-data">Data &amp; AI</span><span class="c-brand-badge br-pc">Hybrid Cloud</span></div>
+      </div>
+    </div>
+
+    <div class="p2-pulse-row">
+      <span class="p2-pulse-badge">This Week</span>
+      <div class="p2-pulse-text"><strong>A data-exposure incident and lawsuits are open (from news and court sites, not from Lennar); customer credit-monitoring deadline passed Nov 20 (11 days ago); no company event in the next 10 days.</strong></div>
+    </div>
+
+    <div class="p2-linkedin-row">
+      <div class="p2-li-text">LinkedIn Company Profile · <strong>Sales Navigator Company ID 73963099</strong> · Browse verified current employees</div>
+      <a class="p2-li-btn" href="https://www.linkedin.com/sales/search/people?query=(filters%3AList((type%3ACURRENT_COMPANY%2Cvalues%3AList((id%3A73963099%2CselectionType%3AINCLUDED)))))" target="_blank" rel="noopener">Open Sales Nav ↗</a>
+    </div>
+
+    <div class="p2-intel-grid">
+      <div class="p2-grid-col p2-grid-col-l">
+        <div class="p2-grid-lbl"><span class="p2-grid-chevron">▸</span> Business &amp; Financial Signals</div>
+        <ul><li>Developing story, from news and court-tracking sites (not from Lennar). Lennar Mortgage had a "social engineering" incident (someone tricked into giving access) from May 26 to Jun 1, 2026. Lennar says at least 61,295 people were affected. One lawsuit claims about 348,416. <strong>Source conflict:</strong> a breach-tracking site (Claim, as of Nov 16) lists 348,416 people as notified, so the count is not settled; quote both numbers and label them. Lennar Corp had a separate incident in March (6,643 people). No class has been approved, and Claim found no announced settlement as of Nov 16 (Mortgage page) and Nov 17 (Lennar Corp page, which Claim updated Nov 28 without adding one).</li><li><strong>Court record (new conflict to check):</strong> the main lawsuit is <em>Ramkissoon v. Lennar Corporation</em> (Case 1:26-cv-25518) in federal court in Miami, filed Aug 14. Earlier editions said it now combines both incidents, went to mediation in October, and that docket item 64 on Oct 21 was an "Order Dismissing/Closing Case or Party" of unknown meaning (Settlement Insight, Oct 26). <strong>Claim's Lennar Corp page now says the court dismissed Ramkissoon on Oct 20</strong> (CourtListener docket) and that 3 of the 4 proposed class actions over the March incident were dismissed. The Oct 20 and Oct 21 dates differ by a day, and Claim ties that case to the March Corp incident, not the May–June Mortgage incident. The text of the order is not public, so we cannot tell whether this was a dismissal on the merits, a consolidation or housekeeping. Check the docket before you mention it, and do not tell the customer the case is over.</li><li>The free credit-monitoring sign-up (two years of Kroll identity monitoring) for affected customers ended <strong>Nov 20, 2026</strong> (11 days ago; HousingWire, via Settlement Insight). The deadline is past and no extension was found. It was a customer deadline, not a Lennar event, so this card stays Engage. Claim says each person must activate with the number in their letter before the date printed there, so some people may have different dates.</li><li><strong>At the parent (carried):</strong> law firms keep announcing a securities class action against Lennar Corp (<em>Triggs v. Lennar</em>, filed Nov 11, S.D. Fla.; lead-plaintiff deadline Jan 11, 2027, 41 days), with new notices on Nov 24, 26 and 27. It is about land-bank option-fee accounting and Millrose home purchases, not the Mortgage data incident. These are allegations; see the Lennar Corp card. It adds scrutiny on the same executives, and the Mortgage unit shares the parent's legal and compliance leaders.</li><li>The parent's weak Q3 (EPS $1.19 vs $2.29 a year ago; a MarketBeat page lists $1.23, so check the release) set a cost-cutting push that reaches every unit. Mortgage rates were about 7% on the parent's September call, and Freddie Mac's 30-year rate was 7.41% in an earlier edition (HousingWire, not re-checked). Fewer loans means cost per loan matters more. Parent earnings are not confirmed (Dec 14 to Dec 16; 13 to 15 days).</li><li>Coordinate with the Lennar Corp card. Same executives, separate budgets.</li></ul>
+      </div>
+      <div class="p2-grid-col p2-grid-col-m">
+        <div class="p2-grid-lbl"><span class="p2-grid-chevron">▸</span> Technology Infrastructure &amp; Gaps</div>
+        <ul>
+        <li>Lennar Mortgage had a data-exposure incident in May–June 2026, and lawsuits are open. These details come from news and court sites, not from Lennar. Do not open on this topic.</li>
+        <li>Mortgage rates are high (Freddie Mac 30-year was 7.41% in the earlier edition; HousingWire, not re-checked), so there are fewer loans. That makes cost per loan matter more.</li>
+        <li>Borrower data sits in many systems (application, underwriting, appraisal, closing). It is hard to say exactly where it lives or who was affected.</li>
+        <li>Reading income and appraisal papers by hand slows down closings.</li>
+      <li><strong>Hiring:</strong> Hiring was not re-scanned for the Nov 24 – Dec 1 window. No dated job postings are carried for this account.</li></ul>
+      </div>
+      <div class="p2-grid-col p2-grid-col-r">
+        <div class="p2-grid-lbl"><span class="p2-grid-chevron">▸</span> Key Target Personas</div>
+        <div class="p2-contact-entry">
+<div class="p2-contact-name">Chief Compliance Officer</div>
+<div class="p2-contact-role">Fair-lending rules and AI records</div>
+<div class="p2-contact-hook">watsonx.governance: clear records for AI decisions.</div>
+</div>
+<div class="p2-contact-entry">
+<div class="p2-contact-name">President / Head of Mortgage</div>
+<div class="p2-contact-role">Cost per loan and speed</div>
+<div class="p2-contact-hook">Lower cost to make each loan.</div>
+</div>
+<div class="p2-contact-entry">
+<div class="p2-contact-name">VP Mortgage Technology</div>
+<div class="p2-contact-role">Loan systems and data</div>
+<div class="p2-contact-hook">Data Fabric: a map of borrower data.</div>
+</div>
+
+      </div>
+    </div>
+
+    <div class="p2-play-bar">
+      <div class="p2-pb-hdr">
+        <div>
+          <div class="p2-pb-main-title">IBM Strategic Sales Plays · Lennar Mortgage</div>
+          <div class="p2-pb-sub-title">IBM Data Fabric + watsonx.governance for Borrower Data and Underwriting</div>
+        </div>
+        <span class="p2-pb-badge-pill">Lead: Data &amp; AI</span>
+      </div>
+      <div class="p2-play-detail-grid">
+<div class="p2-play-detail-col">
+<div class="p2-play-rank-badge"><span class="p2-play-rank-num">1</span> Primary SaaS Entry · Data &amp; AI</div>
+<div class="p2-play-detail-name">IBM Data Fabric (Map the Borrower Data)</div>
+<div class="p2-play-detail-body">Open on cost per loan and data control, not the incident. Data Fabric and data lineage show which systems hold borrower data and how it moves.</div>
+</div>
+<div class="p2-play-detail-col">
+<div class="p2-play-rank-badge"><span class="p2-play-rank-num">2</span> Expansion SaaS · Data &amp; AI</div>
+<div class="p2-play-detail-name">IBM watsonx.governance (Explainable Underwriting)</div>
+<div class="p2-play-detail-body">Records how AI-assisted underwriting decides. Lead with explainability, not a legal deadline.</div>
+</div>
+<div class="p2-play-detail-col">
+<div class="p2-play-rank-badge"><span class="p2-play-rank-num">3</span> Transaction Motion · Automation</div>
+<div class="p2-play-detail-name">IBM watsonx.ai (Paperwork Reading)</div>
+<div class="p2-play-detail-body">Reads income and appraisal documents so loans close faster and cost less to process.</div>
+</div>
+      </div>
+    </div>
+
+    <div class="p2-lower-section">
+      <div class="p2-ls-box">
+        <div class="p2-ls-lbl">Do This Now — Action Plan</div>
+        <div class="p2-action-text">1. Coordinate with the Lennar Corp outreach. Same executives.<br>2. Open on cost per loan and data control, not on the incident or the investor suit.<br>3. Check the docket for the Oct 20 / Oct 21 order before any mention, and watch for settlement news and parent earnings (Dec 14 to Dec 16, 13 to 15 days, not confirmed). The Nov 20 monitoring deadline has passed.</div>
+      </div>
+      <div class="p2-ls-box">
+        <div class="p2-ls-lbl">Verbatim Door Opener</div>
+        <div class="p2-talk-track-text">"With loan volume tied to rates and a cost push from the parent, the lever is cost per loan and knowing exactly where borrower data sits. IBM Data Fabric maps that across your origination systems. Could we spend 20 minutes on what a clear data map would save you?"</div>
+      </div>
+    </div>
+
+  </div><!-- /p2-lennarmtg -->
+
+  <div class="p2-page standby" id="p2-pellera">
+
+    <div class="p2-header-row">
+      <div class="p2-logo-box"><img class="p2-logo" src="LOGOS/pellera.png" alt="Pellera Technologies Logo" onerror="this.parentElement.innerHTML='<b>PELLER</b>'"></div>
+      <div class="p2-header-text">
+        <div class="p2-se-horizon">IBM SF Intel Brief · Phase 2 Deep Intel · Hazem Marzouk &amp; Srajan Dube</div>
+        <div class="p2-name-large">Pellera Technologies</div>
+        <div class="p2-date-line">Private (Converge + Mainline merged) · IBM co-sell partner · IT services · Nov 24 – Dec 1, 2026</div>
+      </div>
+      <div class="p2-header-right">
+        <span class="p2-tier-badge p2-tier-standby">Standby</span>
+        <div class="c-brand-row"><span class="c-brand-badge br-data">Data &amp; AI</span></div>
+      </div>
+    </div>
+
+    <div class="p2-pulse-row">
+      <span class="p2-pulse-badge">This Week</span>
+      <div class="p2-pulse-text"><strong>No new Pellera company news in Nov 24 – Dec 1; Q4 partner planning is the timing.</strong></div>
+    </div>
+
+    <div class="p2-linkedin-row">
+      <div class="p2-li-text">LinkedIn Company Profile · <strong>Sales Navigator Company ID 106708400</strong> · Browse verified current employees</div>
+      <a class="p2-li-btn" href="https://www.linkedin.com/sales/search/people?query=(filters%3AList((type%3ACURRENT_COMPANY%2Cvalues%3AList((id%3A106708400%2CselectionType%3AINCLUDED)))))" target="_blank" rel="noopener">Open Sales Nav ↗</a>
+    </div>
+
+    <div class="p2-intel-grid">
+      <div class="p2-grid-col p2-grid-col-l">
+        <div class="p2-grid-lbl"><span class="p2-grid-chevron">▸</span> Business &amp; Financial Signals</div>
+        <ul><li><strong>No new Pellera company release dated Nov 24 – Dec 1 was found.</strong> The latest company item remains the Nov 5 (26 days ago) release that CRN named Pellera to its inaugural <strong>2026 AI Innovators</strong> list (company release via CNW, Tallahassee, Fla.). The CEO described a "full-stack" AI approach covering data readiness, infrastructure, orchestration, security and operations, and said the work starts with "a clear AI strategy, the right data and infrastructure foundation." The card stays Standby, but it gives you a data-and-governance hook for a co-sell call.</li><li>One dated Pellera-linked item, not a company announcement: the Joomla security team's notices, fixed on Nov 24 (7 days ago), credit a Pellera Technologies researcher (VulnCheck reported for him) for two flaws in the Joomla web platform. It shows Pellera's security practice finding bugs; it is a light conversation opener on the security-services side, not a buying signal for data or AI.</li><li>A Monument Consulting social post (Nov 18, 13 days ago, carried) lists Pellera and IBM among its 2026 services-procurement suppliers; that is a third party's supplier list, not a Pellera announcement.</li><li>Older items, not new: a "strategic reseller partnership" between Pellera and 21CS (a mainframe software firm), confirmed by an ACCESS Newswire headline dated May 4, 2026 (211 days ago), and an IBM Power for Google Cloud listing (Feb 2026). Also carried: Pellera announced on May 14, 2026 that it is a CMMC Registered Provider Organization (a defense-contractor security readiness credential).</li><li>Carried from Edition 10, not re-dated: NetApp named Pellera its state, local and education (SLED) partner award winner for FY26. That shows strong reach in public-sector accounts, where IBM data and governance offers can ride along.</li><li>Pellera sells for many vendors (Cisco, NetApp, ServiceNow, Red Hat). IBM has to compete for attention, so a joint plan with named target accounts works better than a general intro. A 21CS post shows Pellera also runs mainframe (IBM Z) managed services, which is a reason to talk about Z and Power, not only software.</li><li>Q4 is when IBM partners plan next year's co-sell goals and shared target accounts. This is the normal yearly cycle, not a dated Pellera event; with December here, the planning window is closing.</li><li><strong>Source conflict on size (still open):</strong> earlier editions and a job-board profile say about 3,200 employees and $4B revenue (2024). A company database (Tavily) lists a headcount of 1,648 (up 54% over a year; Northern America 968) and gives Tallahassee, FL as headquarters. Neither is verified; confirm in the IBM partner portal before quoting. Also not re-verified: the Converge and Mainline merger and H.I.G. Capital ownership. If H.I.G. owns Pellera, line this up with the H.I.G. Capital card.</li></ul>
+      </div>
+      <div class="p2-grid-col p2-grid-col-m">
+        <div class="p2-grid-lbl"><span class="p2-grid-chevron">▸</span> Technology Infrastructure &amp; Gaps</div>
+        <ul>
+        <li>Pellera is a partner, not a direct customer. It sells for many vendors (Cisco, NetApp, ServiceNow, Red Hat), so IBM has to compete for its attention.</li>
+        <li>A general "let's work together" intro rarely works. Partners respond to named target accounts and a clear plan.</li>
+        <li>No new Pellera news turned up this week, so this stays Standby. The timing is Q4, when IBM partners plan next year's co-sell goals.</li>
+        <li>Not re-verified: the Converge and Mainline merger, about $4B revenue, about 3,200 people and H.I.G. Capital ownership. Check the IBM partner portal first.</li>
+      <li><strong>Hiring:</strong> Pellera's own careers page lists remote <strong>Application Security Consultant</strong> (red team and risk testing) and <strong>Cybersecurity Project Manager</strong> roles, plus account-executive roles in the US and Canada (JobLeads and Remote Rocketship listings; none shows a posting date). A <strong>Systems Engineer, zManaged Services</strong> posting (Bandana and Jobgether listings, undated) asks for IBM z skills: DB2, CICS and z/OS, which supports a co-sell conversation. The earlier Sr. Enterprise Account Executive (dated Oct 30) and Pune System Engineer postings were not re-verified.</li></ul>
+      </div>
+      <div class="p2-grid-col p2-grid-col-r">
+        <div class="p2-grid-lbl"><span class="p2-grid-chevron">▸</span> Key Target Personas</div>
+        <div class="p2-contact-entry">
+<div class="p2-contact-name">CEO / President</div>
+<div class="p2-contact-role">Company plans and vendor partnerships</div>
+<div class="p2-contact-hook">IBM Partner Plus: a joint growth plan.</div>
+</div>
+<div class="p2-contact-entry">
+<div class="p2-contact-name">CTO / VP Practice Development</div>
+<div class="p2-contact-role">Builds the technical teams and offers</div>
+<div class="p2-contact-hook">Train a watsonx and Hybrid Cloud practice.</div>
+</div>
+<div class="p2-contact-entry">
+<div class="p2-contact-name">Chief Revenue Officer / VP Strategic Alliances</div>
+<div class="p2-contact-role">Sales plans and pay</div>
+<div class="p2-contact-hook">Co-sell rewards and deal registration.</div>
+</div>
+
+      </div>
+    </div>
+
+    <div class="p2-play-bar">
+      <div class="p2-pb-hdr">
+        <div>
+          <div class="p2-pb-main-title">IBM Strategic Sales Plays · Pellera Technologies</div>
+          <div class="p2-pb-sub-title">IBM Partner Plus Co-Sell Plan + watsonx Practice Enablement</div>
+        </div>
+        <span class="p2-pb-badge-pill">Lead: Data &amp; AI</span>
+      </div>
+      <div class="p2-play-detail-grid">
+<div class="p2-play-detail-col">
+<div class="p2-play-rank-badge"><span class="p2-play-rank-num">1</span> Primary Co-Sell Entry · Data &amp; AI</div>
+<div class="p2-play-detail-name">IBM Partner Plus (Joint Pipeline Plan)</div>
+<div class="p2-play-detail-body">Show up with 3–5 joint target accounts from Pellera's public-sector and regulated customers, and a simple way to train their team.</div>
+</div>
+<div class="p2-play-detail-col">
+<div class="p2-play-rank-badge"><span class="p2-play-rank-num">2</span> Expansion Co-Sell · Data &amp; AI</div>
+<div class="p2-play-detail-name">IBM watsonx (Governed AI and Data)</div>
+<div class="p2-play-detail-body">Pellera earns the services fee and IBM earns the software subscription. Governance and data offers fit public-sector and regulated clients best.</div>
+</div>
+<div class="p2-play-detail-col">
+<div class="p2-play-rank-badge"><span class="p2-play-rank-num">3</span> Transaction Motion · Infrastructure</div>
+<div class="p2-play-detail-name">IBM Power + Cloud (Infrastructure Co-Sell)</div>
+<div class="p2-play-detail-body">Check which IBM practices Pellera holds today before building an infrastructure plan.</div>
+</div>
+      </div>
+    </div>
+
+    <div class="p2-lower-section">
+      <div class="p2-ls-box">
+        <div class="p2-ls-lbl">Do This Now — Action Plan</div>
+        <div class="p2-action-text">1. Check Pellera's IBM partner status in the partner portal.<br>2. Ask for a Q4 co-sell planning session before year-end; open with the Nov 5 CRN recognition.<br>3. Bring a short list of joint target accounts.</div>
+      </div>
+      <div class="p2-ls-box">
+        <div class="p2-ls-lbl">Verbatim Door Opener</div>
+        <div class="p2-talk-track-text">"Congratulations on the CRN AI Innovators recognition. As we plan next year's co-sell, I'd like to bring 3–5 joint target accounts from your public-sector and regulated base where governed AI and data work could sit next to your services. Can we set a planning session this month?"</div>
+      </div>
+    </div>
+
+  </div><!-- /p2-pellera -->
+
+</div><!-- /main p2 -->
+</div><!-- /panel-p2 -->
+
+<!-- PHASE 3 — MY ACCOUNTS -->
+<div class="phase-panel" id="panel-p3">
+<div class="main">
+
+  <div class="p3-shell">
+    <div class="p3-rail">
+      <div class="p3-rail-hdr"><div class="p3-rail-title">Book 7 Accounts (3)</div></div>
+      <div class="p3-ra on" id="p3-ra-lennar" onclick="loadP3('lennar')">
+        <div class="p3-ra-name">Lennar Corporation</div>
+        <span class="p3-ra-urg engage">Engage · Earnings Not Confirmed</span>
+        <div class="p3-ra-hook">Class action notices Nov 24–27 (allegations only) · lead-plaintiff deadline Jan 11 (41 days) · incentives near 12% of price</div>
+      </div>
+      <div class="p3-ra" id="p3-ra-lennarmtg" onclick="loadP3('lennarmtg')">
+        <div class="p3-ra-name">Lennar Mortgage</div>
+        <span class="p3-ra-urg engage">Engage · Nov 20 Customer Deadline</span>
+        <div class="p3-ra-hook">Data-exposure lawsuits open · parent class action (notices Nov 24–27) · credit-monitoring deadline passed Nov 20 (11 days ago)</div>
+      </div>
+      <div class="p3-ra" id="p3-ra-pellera" onclick="loadP3('pellera')">
+        <div class="p3-ra-name">Pellera Technologies</div>
+        <span class="p3-ra-urg standby">Standby · Q4 Partner Planning</span>
+        <div class="p3-ra-hook">No new news Nov 24 – Dec 1 · CRN AI Innovators Nov 5 (26 days ago) · Q4 co-sell planning</div>
+      </div>
+    </div>
+    <div class="p3-detail-pane">
+      <div class="p3-dp-card" id="p3-detail-lennar">
+        <div class="p3-dp-hdr">
+          <div class="p3-dp-hdr-top">
+            <div class="p3-dp-logo"><img src="LOGOS/lennar.png" alt="Lennar Corporation Logo" onerror="this.parentElement.innerHTML='<b>LENNAR</b>'"></div>
+            <div>
+              <div style="font-family:var(--mono);font-size:8.5px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-low);margin-bottom:2px;">Hazem Marzouk &amp; Srajan Dube · Edition 17 · Dec 1, 2026</div>
+              <div class="p3-dp-acct-name">Lennar Corporation (NYSE: LEN)</div>
+              <div class="p3-dp-acct-meta">NYSE: LEN · Homebuilder · $8.05B Q3 sales · Miami HQ · Next earnings Dec 14 to Dec 16 (13 to 15 days; not confirmed)</div>
+            </div>
+          </div>
+          <div class="p3-dp-thesis"><strong>Account Thesis:</strong> Lennar chose to give up some profit to sell more homes, and the numbers show orders running behind deliveries. IBM Planning Analytics replaces division-by-division spreadsheet models with one live system. The CFO can see which communities need which discount to close a sale, and test the margin hit before approving it. With a securities suit now alleging issues in option-fee accounting and Millrose sales, the audit committee and CFO will also want traceable data on related-party sales and land-option costs. IBM Data Fabric and data lineage show where each number came from, and watsonx can automate mortgage pre-qualification to pull overhead costs (SG&amp;A) back toward the 8.7–9.0% target. Keep the pitch on data and planning, not on the case.</div>
+          <div class="p3-dp-vitals">
+            <div class="p3-vital"><div class="p3-vital-lbl">Tier</div><div class="p3-vital-val" style="color:var(--t4);">Engage · Earnings Not Confirmed</div></div>
+            <div class="p3-vital"><div class="p3-vital-lbl">IBM Lead</div><div class="p3-vital-val">Data &amp; AI</div></div>
+            <div class="p3-vital"><div class="p3-vital-lbl">Top Play</div><div class="p3-vital-val">Incentive Margin Fit</div></div>
+            <div class="p3-vital"><div class="p3-vital-lbl">Primary Entry</div><div class="p3-vital-val">Chief Financial Officer</div></div>
+          </div>
+        </div>
+        <div class="p3-dp-body">
+          <div class="p3-sec"><span class="p3-sec-lbl">What Changed This Week</span><div class="p3-sec-line"></div></div>
+  <div class="wc-list">
+    <div class="wc wc-new"><span class="wc-tag">NEW</span><div class="wc-txt">Law firms issued new notices on Nov 24, 26 and 27 about the securities class action filed Nov 11 in the Southern District of Florida (Triggs v. Lennar). The complaint alleges land-bank accounting and Millrose home-purchase problems. These are allegations only.</div></div>
+    <div class="wc wc-new"><span class="wc-tag">NEW</span><div class="wc-txt">The stock recovered to about $85.62–$88.50 in late November (MarketBeat), from $80.74 on Nov 20. The quote dates are not reliable, so the range is given only as “late November”.</div></div>
+    <div class="wc wc-context"><span class="wc-tag">CONTEXT</span><div class="wc-txt">Berkshire Hathaway’s Q3 13F (filed Nov 16, 15 days ago) shows it nearly doubled its Lennar stake. The share count is a source conflict, so no figure is quoted.</div></div>
+    <div class="wc wc-context"><span class="wc-tag">CONTEXT</span><div class="wc-txt">Last results (Q3, reported Sep 16): sales $8.05B, down 8.7%, and gross margin 15.8% from 17.5%.</div></div>
+    <div class="wc wc-quiet"><span class="wc-tag">QUIET</span><div class="wc-txt">No Lennar announcement was found for Nov 24 – Dec 1.</div></div>
+  </div>
+  <div class="p3-sec"><span class="p3-sec-lbl">Key Dates</span><div class="p3-sec-line"></div></div>
+  <div class="kd-grid">
+    <div class="kd kd-est"><div class="kd-when"><span class="kd-mo">Dec</span><span class="kd-dy">14</span></div><div class="kd-body"><div class="kd-top"><span class="kd-wd">Dec 14 – Dec 16</span><span class="kd-days">(13 to 15 days)</span><span class="kd-kind">Estimate</span></div><div class="kd-txt">Next earnings. Sources conflict: Chartmill Dec 14, Yahoo Finance Dec 15, TipRanks Dec 16. Not confirmed.</div></div></div>
+    <div class="kd kd-deadline"><div class="kd-when"><span class="kd-mo">Jan</span><span class="kd-dy">11</span></div><div class="kd-body"><div class="kd-top"><span class="kd-wd">Mon Jan 11, 2027</span><span class="kd-days">(41 days)</span><span class="kd-kind">Deadline</span></div><div class="kd-txt">Deadline to ask to be lead plaintiff in the class action.</div></div></div>
+  </div>
+          <div class="p3-sec"><span class="p3-sec-lbl">IBM Play Heat Scores</span><div class="p3-sec-line"></div></div>
+          <div class="p3-heat-grid">
+<div class="p3-heat-card" style="--hc:#0043CE;">
+<div class="p3-heat-play">Incentive Margin Fit</div>
+<div class="p3-heat-score">91</div>
+<div class="p3-heat-bar"><div class="p3-heat-fill" style="width:91%;"></div></div>
+<div class="p3-heat-conviction">The Q4 guide shows 22,000–23,000 homes to deliver against 19,500–20,500 new orders, with incentives near 12% of price. The next earnings date is not confirmed (Dec 14 to Dec 16; 13 to 15 days), so the CFO needs exact margin controls before then.</div>
+</div>
+<div class="p3-heat-card" style="--hc:#006644;">
+<div class="p3-heat-play">Mortgage Paperwork Automation</div>
+<div class="p3-heat-score">84</div>
+<div class="p3-heat-bar"><div class="p3-heat-fill" style="width:84%;"></div></div>
+<div class="p3-heat-conviction">Overhead was 9.2% of sales in Q3 (Edition 13 figure, not re-checked) against an 8.7–9.0% target. Automating loan documents and buyer intake is a cost lever that adds no headcount.</div>
+</div>
+<div class="p3-heat-card" style="--hc:#5A189A;">
+<div class="p3-heat-play">Turbonomic Cloud Savings</div>
+<div class="p3-heat-score">70</div>
+<div class="p3-heat-bar"><div class="p3-heat-fill" style="width:70%;"></div></div>
+<div class="p3-heat-conviction">Cloud hosting for customer portals and design centers. A follow-on once the finance work is under way.</div>
+</div>
+          </div>
+          <div class="p3-sec"><span class="p3-sec-lbl">Competitive Threats · carried from Edition 14, not re-verified</span><div class="p3-sec-line"></div></div>
+          <div class="p3-threats">
+            <div class="p3-threat">
+              <div class="p3-threat-top"><div class="p3-threat-name">Anaplan and Oracle Hyperion</div><span class="p3-threat-level">Active</span></div>
+              <div class="p3-threat-doing">are said to be pitching corporate financial planning extensions (not re-verified).</div>
+              <div class="p3-threat-counter"><strong>IBM Counter:</strong> Position IBM Planning Analytics directly on operational lot option cash flows, subdivision absorption modeling, and dynamic interest-rate buydown sensitivity that standard FP&amp;A packages cannot calculate.</div>
+            </div>
+          </div>
+          <div class="p3-sec"><span class="p3-sec-lbl">Watch-outs</span><div class="p3-sec-line"></div></div>
+  <div class="wo-list">
+    <div class="wo wo-dont"><span class="wo-tag">DON'T SAY</span><div class="wo-txt">The class action is allegations only. Do not state them as fact.</div></div>
+    <div class="wo wo-conflict"><span class="wo-tag">CONFLICT</span><div class="wo-txt">No Lennar release sets the earnings date. Say it is expected Dec 14–16, not confirmed.</div></div>
+    <div class="wo wo-conflict"><span class="wo-tag">CONFLICT</span><div class="wo-txt">Berkshire’s Q3 purchase is about 1.71M shares on MarketBeat and more than 13M shares on another source. Earlier editions carried about $595M and over 10% ownership. Do not quote a figure.</div></div>
+    <div class="wo wo-conflict"><span class="wo-tag">CONFLICT</span><div class="wo-txt">Q3 EPS is $1.19 on this card and $1.23 against $1.29 expected on MarketBeat. Check the Q3 release before quoting either.</div></div>
+    <div class="wo wo-nv"><span class="wo-tag">NOT VERIFIED</span><div class="wo-txt">Analyst Q4 EPS expectations ($1.43–$1.50) and the Oct 26 credit-line change are carried, not re-checked.</div></div>
+  </div>
+          <div class="p3-sec"><span class="p3-sec-lbl">This Week's Move</span><div class="p3-sec-line"></div></div>
+          <div class="p3-move">
+            <div class="p3-move-row"><span class="p3-move-lbl">Do Today</span><div class="p3-move-text">Call the CFO and the VP of FP&amp;A. Open on the gap between deliveries and orders.</div></div>
+            <div class="p3-move-row"><span class="p3-move-lbl">This Week</span><div class="p3-move-text">Send a homebuilder margin comparison and ask for a 20-minute incentive-modeling workshop; bring in the CIO on joining division data. Next earnings are not confirmed (Dec 14 to Dec 16), so there is no hard deadline.</div></div>
+            <div class="p3-move-row"><span class="p3-move-lbl">Talk Track</span><div class="p3-move-track">"With orders trailing deliveries and discounts around 12% of price, finance needs to see margin for every community before approving an incentive. IBM Planning Analytics gives your team that view in one place, and Data Fabric can show where every number came from across 40+ divisions. Could we run a 20-minute workshop on incentive modeling?"</div></div>
+          </div>
+        </div>
+      </div><!-- /p3-detail-lennar -->
+      <div class="p3-dp-card" id="p3-detail-lennarmtg" style="display:none;">
+        <div class="p3-dp-hdr">
+          <div class="p3-dp-hdr-top">
+            <div class="p3-dp-logo"><img src="LOGOS/lenmar.png" alt="Lennar Mortgage Logo" onerror="this.parentElement.innerHTML='<b>LENMAR</b>'"></div>
+            <div>
+              <div style="font-family:var(--mono);font-size:8.5px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-low);margin-bottom:2px;">Hazem Marzouk &amp; Srajan Dube · Edition 17 · Dec 1, 2026</div>
+              <div class="p3-dp-acct-name">Lennar Mortgage</div>
+              <div class="p3-dp-acct-meta">Part of Lennar · Home loans · About $3B in loans a year · Parent earnings Dec 14 to Dec 16 (13 to 15 days; not confirmed)</div>
+            </div>
+          </div>
+          <div class="p3-dp-thesis"><strong>Account Thesis:</strong> Lead with knowing where customer data lives. IBM Data Fabric and data lineage show which systems hold borrower data and how it moves, so a future incident touches fewer people and the answer to "who was affected?" comes faster. watsonx.governance then keeps AI-assisted underwriting explainable. Keep the tone careful. Do not open on the incident. Open on cost per loan and data control, and let them bring up the incident.</div>
+          <div class="p3-dp-vitals">
+            <div class="p3-vital"><div class="p3-vital-lbl">Tier</div><div class="p3-vital-val" style="color:var(--t4);">Engage · Nov 20 Customer Deadline</div></div>
+            <div class="p3-vital"><div class="p3-vital-lbl">IBM Lead</div><div class="p3-vital-val">Data &amp; AI</div></div>
+            <div class="p3-vital"><div class="p3-vital-lbl">Top Play</div><div class="p3-vital-val">Loan Document Intake Fit</div></div>
+            <div class="p3-vital"><div class="p3-vital-lbl">Primary Entry</div><div class="p3-vital-val">Chief Compliance Officer</div></div>
+          </div>
+        </div>
+        <div class="p3-dp-body">
+          <div class="p3-sec"><span class="p3-sec-lbl">What Changed This Week</span><div class="p3-sec-line"></div></div>
+  <div class="wc-list">
+    <div class="wc wc-quiet"><span class="wc-tag">QUIET</span><div class="wc-txt">No new Lennar Mortgage or court news was found for Nov 24 – Dec 1. The data incident (someone tricked into giving access, May 26 to Jun 1, 2026) is still a developing story from news and court-tracking sites, not from Lennar.</div></div>
+    <div class="wc wc-new"><span class="wc-tag">NEW</span><div class="wc-txt">At the parent, law firms issued new notices on Nov 24, 26 and 27 about the securities class action against Lennar Corp (Triggs v. Lennar, filed Nov 11). It is about land-bank option-fee accounting, not the Mortgage data incident. These are allegations.</div></div>
+    <div class="wc wc-context"><span class="wc-tag">CONTEXT</span><div class="wc-txt">The customer credit-monitoring sign-up deadline passed Nov 20 (11 days ago). No extension was found.</div></div>
+    <div class="wc wc-carried"><span class="wc-tag">CARRIED</span><div class="wc-txt">Claim’s breach count of 348,416 notified is “as of Nov 16”. The Ramkissoon case was reported dismissed on Oct 20; the text of the order is not public.</div></div>
+  </div>
+  <div class="p3-sec"><span class="p3-sec-lbl">Key Dates</span><div class="p3-sec-line"></div></div>
+  <div class="kd-grid">
+    <div class="kd kd-past"><div class="kd-when"><span class="kd-mo">Nov</span><span class="kd-dy">20</span></div><div class="kd-body"><div class="kd-top"><span class="kd-wd">Fri Nov 20</span><span class="kd-days">(11 days ago)</span><span class="kd-kind">Past</span></div><div class="kd-txt">Customer credit-monitoring sign-up deadline passed.</div></div></div>
+    <div class="kd kd-est"><div class="kd-when"><span class="kd-mo">Dec</span><span class="kd-dy">14</span></div><div class="kd-body"><div class="kd-top"><span class="kd-wd">Dec 14 – Dec 16</span><span class="kd-days">(13 to 15 days)</span><span class="kd-kind">Estimate</span></div><div class="kd-txt">Parent earnings. Not confirmed.</div></div></div>
+    <div class="kd kd-deadline"><div class="kd-when"><span class="kd-mo">Jan</span><span class="kd-dy">11</span></div><div class="kd-body"><div class="kd-top"><span class="kd-wd">Mon Jan 11, 2027</span><span class="kd-days">(41 days)</span><span class="kd-kind">Deadline</span></div><div class="kd-txt">Parent lead-plaintiff deadline in the securities class action.</div></div></div>
+  </div>
+          <div class="p3-sec"><span class="p3-sec-lbl">IBM Play Heat Scores</span><div class="p3-sec-line"></div></div>
+          <div class="p3-heat-grid">
+<div class="p3-heat-card" style="--hc:#0043CE;">
+<div class="p3-heat-play">Loan Document Intake Fit</div>
+<div class="p3-heat-score">87</div>
+<div class="p3-heat-bar"><div class="p3-heat-fill" style="width:87%;"></div></div>
+<div class="p3-heat-conviction">Handling borrower papers by hand slows loans. watsonx document AI is a cost-per-loan story that fits the parent company's cost push (parent EPS $1.19 vs $2.29 a year ago).</div>
+</div>
+<div class="p3-heat-card" style="--hc:#006644;">
+<div class="p3-heat-play">watsonx.governance Fit</div>
+<div class="p3-heat-score">80</div>
+<div class="p3-heat-bar"><div class="p3-heat-fill" style="width:80%;"></div></div>
+<div class="p3-heat-conviction">AI-assisted underwriting is still a rules and lawsuit-risk topic. Lead with explainability, not a deadline. The Nov 20 credit-monitoring date (11 days ago) was a customer deadline, not a Lennar event, and no court result is public.</div>
+</div>
+<div class="p3-heat-card" style="--hc:#5A189A;">
+<div class="p3-heat-play">Loan Sale Pricing</div>
+<div class="p3-heat-score">66</div>
+<div class="p3-heat-bar"><div class="p3-heat-fill" style="width:66%;"></div></div>
+<div class="p3-heat-conviction">Forecast the sale of loans and servicing margin as rates move up and down. The 7.41% Freddie Mac rate is from an earlier edition (HousingWire, not re-checked).</div>
+</div>
+          </div>
+          <div class="p3-sec"><span class="p3-sec-lbl">Competitive Threats · carried from Edition 14, not re-verified</span><div class="p3-sec-line"></div></div>
+          <div class="p3-threats">
+            <div class="p3-threat">
+              <div class="p3-threat-top"><div class="p3-threat-name">Point compliance consultants and generic cloud monitoring</div><span class="p3-threat-level">Active</span></div>
+              <div class="p3-threat-doing">lack automated model lifecycle tracking.</div>
+              <div class="p3-threat-counter"><strong>IBM Counter:</strong> watsonx.governance integrates directly with Encompass and ML frameworks to provide automated fairness audits and regulatory proof.</div>
+            </div>
+          </div>
+          <div class="p3-sec"><span class="p3-sec-lbl">Watch-outs</span><div class="p3-sec-line"></div></div>
+  <div class="wo-list">
+    <div class="wo wo-conflict"><span class="wo-tag">CONFLICT</span><div class="wo-txt">Count: Lennar says at least 61,295 people were affected. A breach-tracking site (Claim, as of Nov 16) lists 348,416 as notified. Quote both and label them.</div></div>
+    <div class="wo wo-conflict"><span class="wo-tag">CONFLICT</span><div class="wo-txt">Court record: docket item 64 is dated Oct 21 and Claim says Ramkissoon was dismissed Oct 20. The meaning of the order is unknown (dismissal, consolidation or housekeeping). Check the docket before you mention it, and do not tell the customer the case is over.</div></div>
+    <div class="wo wo-dont"><span class="wo-tag">DON'T SAY</span><div class="wo-txt">The lawsuits are allegations. Do not state them as fact. Do not open on the incident or the investor suit.</div></div>
+    <div class="wo wo-nv"><span class="wo-tag">NOT VERIFIED</span><div class="wo-txt">The 7.41% mortgage-rate figure from an earlier edition was not re-checked. The Q3 EPS is $1.19 here and $1.23 on MarketBeat; check the release.</div></div>
+  </div>
+          <div class="p3-sec"><span class="p3-sec-lbl">This Week's Move</span><div class="p3-sec-line"></div></div>
+          <div class="p3-move">
+            <div class="p3-move-row"><span class="p3-move-lbl">Do Today</span><div class="p3-move-text">Coordinate with the Lennar Corp outreach; same executives, separate budgets.</div></div>
+            <div class="p3-move-row"><span class="p3-move-lbl">This Week</span><div class="p3-move-text">Open on cost per loan and data control, not the incident. The Nov 20 customer monitoring deadline has passed (11 days ago); watch for settlement news.</div></div>
+            <div class="p3-move-row"><span class="p3-move-lbl">Talk Track</span><div class="p3-move-track">"With loan volume tied to rates and a cost push from the parent, the lever is cost per loan and knowing exactly where borrower data sits. IBM Data Fabric maps that across your origination systems. Could we spend 20 minutes on what a clear data map would save you?"</div></div>
+          </div>
+        </div>
+      </div><!-- /p3-detail-lennarmtg -->
+      <div class="p3-dp-card" id="p3-detail-pellera" style="display:none;">
+        <div class="p3-dp-hdr">
+          <div class="p3-dp-hdr-top">
+            <div class="p3-dp-logo"><img src="LOGOS/pellera.png" alt="Pellera Technologies Logo" onerror="this.parentElement.innerHTML='<b>PELLER</b>'"></div>
+            <div>
+              <div style="font-family:var(--mono);font-size:8.5px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-low);margin-bottom:2px;">Hazem Marzouk &amp; Srajan Dube · Edition 17 · Dec 1, 2026</div>
+              <div class="p3-dp-acct-name">Pellera Technologies</div>
+              <div class="p3-dp-acct-meta">Private (Converge + Mainline merged) · IBM co-sell partner · IT services · Tallahassee, FL · named to CRN AI Innovators list (Nov 5)</div>
+            </div>
+          </div>
+          <div class="p3-dp-thesis"><strong>Account Thesis:</strong> This is a partner play, not a direct sale. Pellera's CRN AI Innovators release (Nov 5) says its AI work starts with a data and infrastructure foundation, which is where watsonx.data and watsonx.governance fit. Bring a short joint plan built on Pellera's public-sector and regulated customers, with watsonx.governance, watsonx.data and Power attached where Pellera already does the services work. Show up with named target accounts and a way to enable their team.</div>
+          <div class="p3-dp-vitals">
+            <div class="p3-vital"><div class="p3-vital-lbl">Tier</div><div class="p3-vital-val" style="color:var(--ibm-deep);">Standby · Q4 Partner Planning</div></div>
+            <div class="p3-vital"><div class="p3-vital-lbl">IBM Lead</div><div class="p3-vital-val">Data &amp; AI</div></div>
+            <div class="p3-vital"><div class="p3-vital-lbl">Top Play</div><div class="p3-vital-val">Partner Plus Co-Sell Plan</div></div>
+            <div class="p3-vital"><div class="p3-vital-lbl">Primary Entry</div><div class="p3-vital-val">CEO / President</div></div>
+          </div>
+        </div>
+        <div class="p3-dp-body">
+          <div class="p3-sec"><span class="p3-sec-lbl">What Changed This Week</span><div class="p3-sec-line"></div></div>
+  <div class="wc-list">
+    <div class="wc wc-quiet"><span class="wc-tag">QUIET</span><div class="wc-txt">No new Pellera company release was found for Nov 24 – Dec 1.</div></div>
+    <div class="wc wc-context"><span class="wc-tag">CONTEXT</span><div class="wc-txt">Latest company item: on Nov 5 (26 days ago) CRN named Pellera to its inaugural 2026 AI Innovators list (company release via CNW).</div></div>
+    <div class="wc wc-new"><span class="wc-tag">NEW</span><div class="wc-txt">The Joomla security team’s notices, fixed on Nov 24 (7 days ago), credit a Pellera researcher for two flaws. It is a light conversation opener on the security-services side, not a buying signal for data or AI.</div></div>
+    <div class="wc wc-carried"><span class="wc-tag">CARRIED</span><div class="wc-txt">A Nov 18 Monument Consulting post (13 days ago) lists Pellera and IBM among its suppliers. That is a third party’s list, not a Pellera announcement.</div></div>
+  </div>
+  <div class="p3-sec"><span class="p3-sec-lbl">Key Dates</span><div class="p3-sec-line"></div></div>
+  <div class="kd-grid">
+    <div class="kd kd-cycle"><div class="kd-when"><span class="kd-mo">Q4</span><span class="kd-dy sm">cycle</span></div><div class="kd-body"><div class="kd-top"><span class="kd-kind">Timing</span></div><div class="kd-txt">Q4 is when IBM partners plan next year’s co-sell goals and shared target accounts. This is the normal yearly cycle, not a dated Pellera event; with December here, the planning window is closing.</div></div></div>
+  </div>
+          <div class="p3-sec"><span class="p3-sec-lbl">IBM Play Heat Scores</span><div class="p3-sec-line"></div></div>
+          <div class="p3-heat-grid">
+<div class="p3-heat-card" style="--hc:#0043CE;">
+<div class="p3-heat-play">Partner Plus Co-Sell Plan</div>
+<div class="p3-heat-score">91</div>
+<div class="p3-heat-bar"><div class="p3-heat-fill" style="width:91%;"></div></div>
+<div class="p3-heat-conviction">A partner-led plan. Confirm Pellera's current IBM partner level and practices before designing a joint plan. An undated systems-engineer posting asks for IBM Z skills (DB2, CICS, z/OS).</div>
+</div>
+<div class="p3-heat-card" style="--hc:#006644;">
+<div class="p3-heat-play">watsonx + Data Joint Targets</div>
+<div class="p3-heat-score">83</div>
+<div class="p3-heat-bar"><div class="p3-heat-fill" style="width:83%;"></div></div>
+<div class="p3-heat-conviction">Public-sector and regulated customers are the pool where governed AI and data work can ride along with services.</div>
+</div>
+<div class="p3-heat-card" style="--hc:#5A189A;">
+<div class="p3-heat-play">Power + Cloud Co-Sell</div>
+<div class="p3-heat-score">76</div>
+<div class="p3-heat-bar"><div class="p3-heat-fill" style="width:76%;"></div></div>
+<div class="p3-heat-conviction">This depends on which IBM practices Pellera holds today.</div>
+</div>
+          </div>
+          <div class="p3-sec"><span class="p3-sec-lbl">Competitive Threats · carried from Edition 14, not re-verified</span><div class="p3-sec-line"></div></div>
+          <div class="p3-threats">
+            <div class="p3-threat">
+              <div class="p3-threat-top"><div class="p3-threat-name">Snowflake and Databricks</div><span class="p3-threat-level">Active</span></div>
+              <div class="p3-threat-doing">drive high monthly compute bills.</div>
+              <div class="p3-threat-counter"><strong>IBM Counter:</strong> watsonx.data open Iceberg architecture queries across existing databases with zero migration cost and 50% lower compute fees.</div>
+            </div>
+          </div>
+          <div class="p3-sec"><span class="p3-sec-lbl">Watch-outs</span><div class="p3-sec-line"></div></div>
+  <div class="wo-list">
+    <div class="wo wo-conflict"><span class="wo-tag">CONFLICT</span><div class="wo-txt">Size: earlier editions said about 3,200 employees; a company database lists 1,648. Neither is verified. Confirm in the IBM partner portal.</div></div>
+    <div class="wo wo-nv"><span class="wo-tag">NOT VERIFIED</span><div class="wo-txt">The Converge and Mainline merger, about $4B revenue and H.I.G. ownership are not re-verified.</div></div>
+    <div class="wo wo-nv"><span class="wo-tag">NOT VERIFIED</span><div class="wo-txt">The 21CS reseller partnership (May 4, 2026) date is inferred from a headline, and the NetApp SLED award is carried from Edition 10, not re-dated.</div></div>
+    <div class="wo wo-nv"><span class="wo-tag">NOT VERIFIED</span><div class="wo-txt">The job postings are undated. The Oct 30 account-executive posting was not re-verified.</div></div>
+  </div>
+          <div class="p3-sec"><span class="p3-sec-lbl">This Week's Move</span><div class="p3-sec-line"></div></div>
+          <div class="p3-move">
+            <div class="p3-move-row"><span class="p3-move-lbl">Do Today</span><div class="p3-move-text">Check Pellera's IBM partner status in the partner portal.</div></div>
+            <div class="p3-move-row"><span class="p3-move-lbl">This Week</span><div class="p3-move-text">Ask for a Q4 co-sell planning session and bring 3–5 joint target accounts.</div></div>
+            <div class="p3-move-row"><span class="p3-move-lbl">Talk Track</span><div class="p3-move-track">"Congratulations on the CRN AI Innovators recognition. As we plan next year's co-sell, I'd like to bring 3–5 joint target accounts from your public-sector and regulated base where governed AI and data work could sit next to your services. Can we set a planning session this month?"</div></div>
+          </div>
+        </div>
+      </div><!-- /p3-detail-pellera -->
+    </div>
+  </div>
+
+</div><!-- /main p3 -->
+</div><!-- /panel-p3 -->
+
+<!-- PHASE 4 — TARGET BUYER CONTACTS -->
+<div class="phase-panel" id="panel-p4">
+<div class="main">
+
+    <div class="p4-section" id="p4-lennar">
+    <div class="p4-sec-hdr">
+      <div>
+        <div class="p4-sec-co">Lennar Corporation — Target Buyer Roster</div>
+        <div class="p4-sec-sub">Re-checked in Sales Navigator Dec 1, 2026 (9 of 12 listed contacts re-found on page 1; the rest carried from Nov 23, not re-verified) · Director / VP / CXO · first page of results · Company SNav ID 164711 · Data, AI and corporate technology</div>
+      </div>
+      <span class="p2-tier-badge p2-tier-engage">Engage</span>
+    </div>
+    <div class="p4-grid">
+      <div class="p4-ct executive">
+        <div class="p4-ct-top"><div class="p4-ct-name">Sourav Sarkar</div><div class="p4-ct-score">96</div></div>
+        <div class="p4-ct-title">Head of Identity and Access Management - Security Engineering &amp; Architecture</div>
+        <div class="p4-ct-tags"><span class="p4-ct-tag b-exec">Executive</span><span class="p4-ct-tag b-warm">Update CRM</span><span class="p4-ct-tag">3rd connection</span><span class="p4-ct-tag">1 TeamLink</span><span class="p4-ct-tag">Best Entry</span></div>
+        <div class="p4-ct-why">Technology, data or security scope that maps to the Data, AI and corporate technology conversation. CRM record is stale, so reconnect before a cold touch. 1 TeamLink. <em>Irving, Texas, United States.</em></div>
+        <a class="p4-ct-snav" href="https://www.linkedin.com/sales/lead/ACwAAAFRyMIBMYD3yb0DfhBSCeP-bSH3_dL_cBs,NAME_SEARCH,3wc1" target="_blank" rel="noopener">Sales Nav Lead ↗</a>
+      </div>
+      <div class="p4-ct executive">
+        <div class="p4-ct-top"><div class="p4-ct-name">Jason Astacio</div><div class="p4-ct-score">92</div></div>
+        <div class="p4-ct-title">VP of Cloud &amp; Cybersecurity</div>
+        <div class="p4-ct-tags"><span class="p4-ct-tag b-exec">Executive</span><span class="p4-ct-tag b-warm">Update CRM</span><span class="p4-ct-tag">3rd connection</span></div>
+        <div class="p4-ct-why">Technology, data or security scope that maps to the Data, AI and corporate technology conversation. CRM record is stale, so reconnect before a cold touch. <em>Miami-Fort Lauderdale Area.</em></div>
+        <a class="p4-ct-snav" href="https://www.linkedin.com/sales/lead/ACwAAAhvOxoBlt7mC0oxqYBjPOWE6mlzk_DCVBU,NAME_SEARCH,bPPB" target="_blank" rel="noopener">Sales Nav Lead ↗</a>
+      </div>
+      <div class="p4-ct executive">
+        <div class="p4-ct-top"><div class="p4-ct-name">Lee Slezak</div><div class="p4-ct-score">88</div></div>
+        <div class="p4-ct-title">SVP, Technology: Data &amp; AI</div>
+        <div class="p4-ct-tags"><span class="p4-ct-tag b-exec">Executive</span><span class="p4-ct-tag">In CRM</span><span class="p4-ct-tag">3rd connection</span><span class="p4-ct-tag">7 TeamLink</span></div>
+        <div class="p4-ct-why">Technology, data or security scope that maps to the Data, AI and corporate technology conversation. Already in CRM. Check owner and last touch. 7 TeamLink. <em>Miami, Florida, United States.</em></div>
+        <a class="p4-ct-snav" href="https://www.linkedin.com/sales/lead/ACwAAAE7X0oBoBcD5d19ipFEOvfbJyng6NjHhR8,NAME_SEARCH,bpNr" target="_blank" rel="noopener">Sales Nav Lead ↗</a>
+      </div>
+      <div class="p4-ct practitioner">
+        <div class="p4-ct-top"><div class="p4-ct-name">Avi Boru</div><div class="p4-ct-score">84</div></div>
+        <div class="p4-ct-title">Senior Director, AI Engineering</div>
+        <div class="p4-ct-tags"><span class="p4-ct-tag b-prac">Practitioner</span><span class="p4-ct-tag">In CRM</span><span class="p4-ct-tag">3rd connection</span><span class="p4-ct-tag">1 TeamLink</span></div>
+        <div class="p4-ct-why">Technology, data or security scope that maps to the Data, AI and corporate technology conversation. Already in CRM. Check owner and last touch. 1 TeamLink. <em>Miami, Florida, United States.</em></div>
+        <a class="p4-ct-snav" href="https://www.linkedin.com/sales/lead/ACwAACSJjI8BE1Tk1kiNlrSIRCLm-9La7l0GLP8,NAME_SEARCH,v5hX" target="_blank" rel="noopener">Sales Nav Lead ↗</a>
+      </div>
+      <div class="p4-ct executive">
+        <div class="p4-ct-top"><div class="p4-ct-name">Ben Locke</div><div class="p4-ct-score">80</div></div>
+        <div class="p4-ct-title">VP, Marketing &amp; Inside Sales</div>
+        <div class="p4-ct-tags"><span class="p4-ct-tag b-exec">Executive</span><span class="p4-ct-tag">In CRM</span><span class="p4-ct-tag">3rd connection</span></div>
+        <div class="p4-ct-why">Technology, data or security scope that maps to the Data, AI and corporate technology conversation. Already in CRM. Check owner and last touch. Title changed since the carried pull (now marketing and inside sales), so the role-fit score was not re-computed. <em>Boston, Massachusetts, United States.</em></div>
+        <a class="p4-ct-snav" href="https://www.linkedin.com/sales/lead/ACwAAABrmo8Ba7EpRwFMVBdBiebADfFB3a-_v8I,NAME_SEARCH,8utx" target="_blank" rel="noopener">Sales Nav Lead ↗</a>
+      </div>
+      <div class="p4-ct practitioner">
+        <div class="p4-ct-top"><div class="p4-ct-name">Joel Sporleder</div><div class="p4-ct-score">76</div></div>
+        <div class="p4-ct-title">Senior Director, Data Products and Advanced Analytics</div>
+        <div class="p4-ct-tags"><span class="p4-ct-tag b-prac">Practitioner</span><span class="p4-ct-tag">In CRM</span><span class="p4-ct-tag">3rd connection</span><span class="p4-ct-tag">8 TeamLink</span></div>
+        <div class="p4-ct-why">Technology, data or security scope that maps to the Data, AI and corporate technology conversation. Already in CRM. Check owner and last touch. 8 TeamLink. <em>Bentonville, Arkansas, United States.</em></div>
+        <a class="p4-ct-snav" href="https://www.linkedin.com/sales/lead/ACwAAAC4zzABQejFIYVTctTMi7kmYrX7V0e06o8,NAME_SEARCH,CjjI" target="_blank" rel="noopener">Sales Nav Lead ↗</a>
+      </div>
+      <div class="p4-ct practitioner">
+        <div class="p4-ct-top"><div class="p4-ct-name">Javier Gonzalez</div><div class="p4-ct-score">72</div></div>
+        <div class="p4-ct-title">Sr. Director of Digital Experience</div>
+        <div class="p4-ct-tags"><span class="p4-ct-tag b-prac">Practitioner</span><span class="p4-ct-tag">In CRM</span><span class="p4-ct-tag">3rd connection</span><span class="p4-ct-tag">4 TeamLink</span></div>
+        <div class="p4-ct-why">Technology, data or security scope that maps to the Data, AI and corporate technology conversation. Already in CRM. Check owner and last touch. 4 TeamLink. <em>Miami-Fort Lauderdale Area.</em></div>
+        <a class="p4-ct-snav" href="https://www.linkedin.com/sales/lead/ACwAAAZ2bDUBjnxBRzJ43vQKc4Jl_WNcfhj7akM,NAME_SEARCH,ozXP" target="_blank" rel="noopener">Sales Nav Lead ↗</a>
+      </div>
+      <div class="p4-ct practitioner">
+        <div class="p4-ct-top"><div class="p4-ct-name">Julker Nain</div><div class="p4-ct-score">68</div></div>
+        <div class="p4-ct-title">Director of Engineering</div>
+        <div class="p4-ct-tags"><span class="p4-ct-tag b-prac">Practitioner</span><span class="p4-ct-tag">In CRM</span><span class="p4-ct-tag">3rd connection</span></div>
+        <div class="p4-ct-why">Technology, data or security scope that maps to the Data, AI and corporate technology conversation. Already in CRM. Check owner and last touch. <em>Irving, Texas, United States.</em></div>
+        <a class="p4-ct-snav" href="https://www.linkedin.com/sales/lead/ACwAAAmdLEIBMpDWf-1PRdipSsSUcIUfXrJloHU,NAME_SEARCH,XAIn" target="_blank" rel="noopener">Sales Nav Lead ↗</a>
+      </div>
+      <div class="p4-ct practitioner">
+        <div class="p4-ct-top"><div class="p4-ct-name">Jared Sholk</div><div class="p4-ct-score">64</div></div>
+        <div class="p4-ct-title">Senior Director AI for HR, Insights, and Governance</div>
+        <div class="p4-ct-tags"><span class="p4-ct-tag b-prac">Practitioner</span><span class="p4-ct-tag">In CRM</span><span class="p4-ct-tag">3rd connection</span></div>
+        <div class="p4-ct-why">Technology, data or security scope that maps to the Data, AI and corporate technology conversation. Already in CRM. Check owner and last touch. <em>Rogers, Arkansas, United States.</em></div>
+        <a class="p4-ct-snav" href="https://www.linkedin.com/sales/lead/ACwAAA2vZr4BjvbGFavV4JKxoxy7G6uL2C1js2w,NAME_SEARCH,3Cjd" target="_blank" rel="noopener">Sales Nav Lead ↗</a>
+      </div>
+      <div class="p4-ct practitioner">
+        <div class="p4-ct-top"><div class="p4-ct-name">John Raspa</div><div class="p4-ct-score">60</div></div>
+        <div class="p4-ct-title">Director Software Engineering - ERP and Corporate Systems</div>
+        <div class="p4-ct-tags"><span class="p4-ct-tag b-prac">Practitioner</span><span class="p4-ct-tag b-cold">Not in CRM</span><span class="p4-ct-tag">3rd connection</span></div>
+        <div class="p4-ct-why">Technology, data or security scope that maps to the Data, AI and corporate technology conversation. <em>Miami, Florida, United States.</em></div>
+        <a class="p4-ct-snav" href="https://www.linkedin.com/sales/lead/ACwAAAFK72sBrsMJw18zOFwKergsLoDh39DuARg,NAME_SEARCH,G1lK" target="_blank" rel="noopener">Sales Nav Lead ↗</a>
+      </div>
+      <div class="p4-ct practitioner">
+        <div class="p4-ct-top"><div class="p4-ct-name">Brendan F.</div><div class="p4-ct-score">60</div></div>
+        <div class="p4-ct-title">Senior Director of Corporate IT</div>
+        <div class="p4-ct-tags"><span class="p4-ct-tag b-prac">Practitioner</span><span class="p4-ct-tag b-cold">Not in CRM</span><span class="p4-ct-tag">3rd connection</span><span class="p4-ct-tag">1 TeamLink</span></div>
+        <div class="p4-ct-why">Technology, data or security scope that maps to the Data, AI and corporate technology conversation. 1 TeamLink. <em>San Francisco, California, United States.</em></div>
+        <a class="p4-ct-snav" href="https://www.linkedin.com/sales/lead/ACwAAAEIY1EBY6n8pnoR2xZ74Ao0HOGvawqEz4o,NAME_SEARCH,Pujj" target="_blank" rel="noopener">Sales Nav Lead ↗</a>
+      </div>
+      <div class="p4-ct executive">
+        <div class="p4-ct-top"><div class="p4-ct-name">Tracy Young</div><div class="p4-ct-score">60</div></div>
+        <div class="p4-ct-title">VP of Strategic Initiatives</div>
+        <div class="p4-ct-tags"><span class="p4-ct-tag b-exec">Executive</span><span class="p4-ct-tag b-cold">Not in CRM</span><span class="p4-ct-tag">3rd connection</span><span class="p4-ct-tag">11 TeamLink</span></div>
+        <div class="p4-ct-why">Finance or strategy leader who can sponsor the Data, AI and corporate technology conversation. 11 TeamLink. <em>San Francisco, California, United States.</em></div>
+        <a class="p4-ct-snav" href="https://www.linkedin.com/sales/lead/ACwAAABJg3kBB0BM_11OrVdTZUwbt3fZHdojJzg,NAME_SEARCH,LPKl" target="_blank" rel="noopener">Sales Nav Lead ↗</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="p4-section" id="p4-lennarmtg">
+    <div class="p4-sec-hdr">
+      <div>
+        <div class="p4-sec-co">Lennar Mortgage — Target Buyer Roster</div>
+        <div class="p4-sec-sub">Re-checked in Sales Navigator Dec 1, 2026 (all 10 listed contacts re-found on page 1) · Director / VP / CXO · first page of results · Company SNav ID 73963099 · Mortgage operations, data and risk governance</div>
+      </div>
+      <span class="p2-tier-badge p2-tier-engage">Engage</span>
+    </div>
+    <div class="p4-grid">
+      <div class="p4-ct practitioner">
+        <div class="p4-ct-top"><div class="p4-ct-name">Kate Bymark-Coss</div><div class="p4-ct-score">96</div></div>
+        <div class="p4-ct-title">Senior Director of Operations</div>
+        <div class="p4-ct-tags"><span class="p4-ct-tag b-prac">Practitioner</span><span class="p4-ct-tag b-warm">Update CRM</span><span class="p4-ct-tag">3rd connection</span><span class="p4-ct-tag">Best Entry</span></div>
+        <div class="p4-ct-why">Operations owner. A business-side entry point for the Mortgage operations, data and risk governance conversation. CRM record is stale, so reconnect before a cold touch. <em>United States.</em></div>
+        <a class="p4-ct-snav" href="https://www.linkedin.com/sales/lead/ACwAADC2Za8BFft9JA42vMOiqvmzEtmLRJcjIQ0,NAME_SEARCH,5gU5" target="_blank" rel="noopener">Sales Nav Lead ↗</a>
+      </div>
+      <div class="p4-ct practitioner">
+        <div class="p4-ct-top"><div class="p4-ct-name">Stacey Reid</div><div class="p4-ct-score">92</div></div>
+        <div class="p4-ct-title">Senior Director Of FP&amp;A</div>
+        <div class="p4-ct-tags"><span class="p4-ct-tag b-prac">Practitioner</span><span class="p4-ct-tag b-warm">Update CRM</span><span class="p4-ct-tag">3rd connection</span></div>
+        <div class="p4-ct-why">Finance or strategy leader who can sponsor the Mortgage operations, data and risk governance conversation. CRM record is stale, so reconnect before a cold touch. <em>Largo, Florida, United States.</em></div>
+        <a class="p4-ct-snav" href="https://www.linkedin.com/sales/lead/ACwAAAEP3t4BXt3LU-_XqD_2mbrl3US-bFyUGlk,NAME_SEARCH,QJzJ" target="_blank" rel="noopener">Sales Nav Lead ↗</a>
+      </div>
+      <div class="p4-ct practitioner">
+        <div class="p4-ct-top"><div class="p4-ct-name">Hilda Melendez</div><div class="p4-ct-score">88</div></div>
+        <div class="p4-ct-title">Quality Control Systems Director</div>
+        <div class="p4-ct-tags"><span class="p4-ct-tag b-prac">Practitioner</span><span class="p4-ct-tag b-warm">Update CRM</span><span class="p4-ct-tag">3rd connection</span></div>
+        <div class="p4-ct-why">Technology, data or security scope that maps to the Mortgage operations, data and risk governance conversation. CRM record is stale, so reconnect before a cold touch. <em>Miami, Florida, United States.</em></div>
+        <a class="p4-ct-snav" href="https://www.linkedin.com/sales/lead/ACwAAADxVisBkdAQcjooWoShMCIk-Hm1Z6gbH2g,NAME_SEARCH,p1ZM" target="_blank" rel="noopener">Sales Nav Lead ↗</a>
+      </div>
+      <div class="p4-ct practitioner">
+        <div class="p4-ct-top"><div class="p4-ct-name">Bill Sarnese</div><div class="p4-ct-score">84</div></div>
+        <div class="p4-ct-title">Director Of Network Operations at Lennar Mortgage</div>
+        <div class="p4-ct-tags"><span class="p4-ct-tag b-prac">Practitioner</span><span class="p4-ct-tag b-warm">Update CRM</span><span class="p4-ct-tag">3rd connection</span></div>
+        <div class="p4-ct-why">Operations owner. A business-side entry point for the Mortgage operations, data and risk governance conversation. CRM record is stale, so reconnect before a cold touch. <em>Tampa, Florida, United States.</em></div>
+        <a class="p4-ct-snav" href="https://www.linkedin.com/sales/lead/ACwAAABKWEEBHBA5D0botoprkA7YvB7lQdodBdc,NAME_SEARCH,Uoyc" target="_blank" rel="noopener">Sales Nav Lead ↗</a>
+      </div>
+      <div class="p4-ct practitioner">
+        <div class="p4-ct-top"><div class="p4-ct-name">Jessica Germain</div><div class="p4-ct-score">80</div></div>
+        <div class="p4-ct-title">Regional Director of Operations</div>
+        <div class="p4-ct-tags"><span class="p4-ct-tag b-prac">Practitioner</span><span class="p4-ct-tag b-warm">Update CRM</span><span class="p4-ct-tag">3rd connection</span></div>
+        <div class="p4-ct-why">Operations owner. A business-side entry point for the Mortgage operations, data and risk governance conversation. CRM record is stale, so reconnect before a cold touch. <em>St. Petersburg, Florida, United States.</em></div>
+        <a class="p4-ct-snav" href="https://www.linkedin.com/sales/lead/ACwAAAXzM8cBZndOKp56LTnK-rkbNWT6q04VO88,NAME_SEARCH,oII8" target="_blank" rel="noopener">Sales Nav Lead ↗</a>
+      </div>
+      <div class="p4-ct practitioner">
+        <div class="p4-ct-top"><div class="p4-ct-name">Cheryl Curtis</div><div class="p4-ct-score">76</div></div>
+        <div class="p4-ct-title">Regional Director of Operations</div>
+        <div class="p4-ct-tags"><span class="p4-ct-tag b-prac">Practitioner</span><span class="p4-ct-tag b-warm">Update CRM</span><span class="p4-ct-tag">3rd connection</span></div>
+        <div class="p4-ct-why">Operations owner. A business-side entry point for the Mortgage operations, data and risk governance conversation. CRM record is stale, so reconnect before a cold touch. <em>United States.</em></div>
+        <a class="p4-ct-snav" href="https://www.linkedin.com/sales/lead/ACwAAAVe0YQBRs41OBWo4mJRijodA4l1P6LwRXU,NAME_SEARCH,FwzB" target="_blank" rel="noopener">Sales Nav Lead ↗</a>
+      </div>
+      <div class="p4-ct practitioner">
+        <div class="p4-ct-top"><div class="p4-ct-name">Roxanne Phillips</div><div class="p4-ct-score">72</div></div>
+        <div class="p4-ct-title">Director of Support Operations</div>
+        <div class="p4-ct-tags"><span class="p4-ct-tag b-prac">Practitioner</span><span class="p4-ct-tag b-warm">Update CRM</span><span class="p4-ct-tag">3rd connection</span></div>
+        <div class="p4-ct-why">Operations owner. A business-side entry point for the Mortgage operations, data and risk governance conversation. CRM record is stale, so reconnect before a cold touch. <em>Miami-Fort Lauderdale Area.</em></div>
+        <a class="p4-ct-snav" href="https://www.linkedin.com/sales/lead/ACwAAA0NX_gBBTqQK6YmgzpujYfFGCbU_UXrhXM,NAME_SEARCH,_ZV4" target="_blank" rel="noopener">Sales Nav Lead ↗</a>
+      </div>
+      <div class="p4-ct practitioner">
+        <div class="p4-ct-top"><div class="p4-ct-name">Mark Mudrey</div><div class="p4-ct-score">68</div></div>
+        <div class="p4-ct-title">Director, Data &amp; Analytics</div>
+        <div class="p4-ct-tags"><span class="p4-ct-tag b-prac">Practitioner</span><span class="p4-ct-tag">In CRM</span><span class="p4-ct-tag">3rd connection</span></div>
+        <div class="p4-ct-why">Technology, data or security scope that maps to the Mortgage operations, data and risk governance conversation. Already in CRM. Check owner and last touch. <em>Clearwater, Florida, United States.</em></div>
+        <a class="p4-ct-snav" href="https://www.linkedin.com/sales/lead/ACwAAAEcl-kB49MeiC-xpHxBOgS-8XJa6IktHD0,NAME_SEARCH,kq2O" target="_blank" rel="noopener">Sales Nav Lead ↗</a>
+      </div>
+      <div class="p4-ct practitioner">
+        <div class="p4-ct-top"><div class="p4-ct-name">Jennifer Marconi</div><div class="p4-ct-score">64</div></div>
+        <div class="p4-ct-title">Senior Director of Operations</div>
+        <div class="p4-ct-tags"><span class="p4-ct-tag b-prac">Practitioner</span><span class="p4-ct-tag">In CRM</span><span class="p4-ct-tag">3rd connection</span></div>
+        <div class="p4-ct-why">Operations owner. A business-side entry point for the Mortgage operations, data and risk governance conversation. Already in CRM. Check owner and last touch. <em>Fort Mill, South Carolina, United States.</em></div>
+        <a class="p4-ct-snav" href="https://www.linkedin.com/sales/lead/ACwAABojqHUBwAzC5elqoWpNImtYYhj6jGeOwNw,NAME_SEARCH,oqF4" target="_blank" rel="noopener">Sales Nav Lead ↗</a>
+      </div>
+      <div class="p4-ct practitioner">
+        <div class="p4-ct-top"><div class="p4-ct-name">Hannah Fragapane, CMCP</div><div class="p4-ct-score">60</div></div>
+        <div class="p4-ct-title">Director of Compliance &amp; Risk Management</div>
+        <div class="p4-ct-tags"><span class="p4-ct-tag b-prac">Practitioner</span><span class="p4-ct-tag b-cold">Not in CRM</span><span class="p4-ct-tag">3rd connection</span></div>
+        <div class="p4-ct-why">Technology, data or security scope that maps to the Mortgage operations, data and risk governance conversation. <em>Greater Cleveland.</em></div>
+        <a class="p4-ct-snav" href="https://www.linkedin.com/sales/lead/ACwAAB4_GaABZ5K7o3uf-mRvNbUw1qAf5XAGVxY,NAME_SEARCH,v2YJ" target="_blank" rel="noopener">Sales Nav Lead ↗</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="p4-section" id="p4-pellera">
+    <div class="p4-sec-hdr">
+      <div>
+        <div class="p4-sec-co">Pellera Technologies — Target Buyer Roster</div>
+        <div class="p4-sec-sub">Re-checked in Sales Navigator Dec 1, 2026 (7 of 9 listed contacts re-found on page 1; the rest carried from Nov 23, not re-verified; 1 new, not scored) · Director / VP / CXO · first page of results · Company SNav ID 106708400 · Infrastructure, cloud and AI services leadership</div>
+      </div>
+      <span class="p2-tier-badge p2-tier-standby">Standby</span>
+    </div>
+    <div class="p4-grid">
+      <div class="p4-ct executive">
+        <div class="p4-ct-top"><div class="p4-ct-name">Farhan Hussain</div><div class="p4-ct-score">92</div></div>
+        <div class="p4-ct-title">Vice President - Hybrid Cloud, Application Modernization and Data</div>
+        <div class="p4-ct-tags"><span class="p4-ct-tag b-exec">Executive</span><span class="p4-ct-tag b-warm">Update CRM</span><span class="p4-ct-tag">2nd connection</span><span class="p4-ct-tag">57 TeamLink</span><span class="p4-ct-tag">Best Entry</span></div>
+        <div class="p4-ct-why">Technology, data or security scope that maps to the Infrastructure, cloud and AI services leadership conversation. CRM record is stale, so reconnect before a cold touch. 2nd-degree connection. 57 TeamLink. <em>Dallas-Fort Worth Metroplex.</em></div>
+        <a class="p4-ct-snav" href="https://www.linkedin.com/sales/lead/ACwAAAB18WMBhfZDWmIAE5sGJWfcLU4gwsaUSrk,NAME_SEARCH,vSBN" target="_blank" rel="noopener">Sales Nav Lead ↗</a>
+      </div>
+      <div class="p4-ct executive">
+        <div class="p4-ct-top"><div class="p4-ct-name">Beth Briner</div><div class="p4-ct-score">88</div></div>
+        <div class="p4-ct-title">VP, Client Strategic Innovation</div>
+        <div class="p4-ct-tags"><span class="p4-ct-tag b-exec">Executive</span><span class="p4-ct-tag b-warm">Update CRM</span><span class="p4-ct-tag">2nd connection</span><span class="p4-ct-tag">28 TeamLink</span></div>
+        <div class="p4-ct-why">Finance or strategy leader who can sponsor the Infrastructure, cloud and AI services leadership conversation. CRM record is stale, so reconnect before a cold touch. 2nd-degree connection. 28 TeamLink. <em>Atlanta Metropolitan Area.</em></div>
+        <a class="p4-ct-snav" href="https://www.linkedin.com/sales/lead/ACwAAABnJIkBNqVo3229-NKBPngUe-THX5rCRe0,NAME_SEARCH,RXtv" target="_blank" rel="noopener">Sales Nav Lead ↗</a>
+      </div>
+      <div class="p4-ct executive">
+        <div class="p4-ct-top"><div class="p4-ct-name">Tony Petcou</div><div class="p4-ct-score">84</div></div>
+        <div class="p4-ct-title">Vice President - Cybersecurity</div>
+        <div class="p4-ct-tags"><span class="p4-ct-tag b-exec">Executive</span><span class="p4-ct-tag b-warm">Update CRM</span><span class="p4-ct-tag">2nd connection</span><span class="p4-ct-tag">96 TeamLink</span></div>
+        <div class="p4-ct-why">Technology, data or security scope that maps to the Infrastructure, cloud and AI services leadership conversation. CRM record is stale, so reconnect before a cold touch. 2nd-degree connection. 96 TeamLink. <em>Rochester, Michigan, United States.</em></div>
+        <a class="p4-ct-snav" href="https://www.linkedin.com/sales/lead/ACwAAABPP_ABP8o5kvGVj3iChM9FviABV4imYE4,NAME_SEARCH,LCp8" target="_blank" rel="noopener">Sales Nav Lead ↗</a>
+      </div>
+      <div class="p4-ct executive">
+        <div class="p4-ct-top"><div class="p4-ct-name">Darrin Nelson</div><div class="p4-ct-score">80</div></div>
+        <div class="p4-ct-title">Executive Vice President of Strategic Growth and GTM Enablement</div>
+        <div class="p4-ct-tags"><span class="p4-ct-tag b-exec">Executive</span><span class="p4-ct-tag b-warm">Update CRM</span><span class="p4-ct-tag">2nd connection</span><span class="p4-ct-tag">328 TeamLink</span></div>
+        <div class="p4-ct-why">Finance or strategy leader who can sponsor the Infrastructure, cloud and AI services leadership conversation. CRM record is stale, so reconnect before a cold touch. 2nd-degree connection. 328 TeamLink. <em>Boca Raton, Florida, United States.</em></div>
+        <a class="p4-ct-snav" href="https://www.linkedin.com/sales/lead/ACwAAAAZLOsBRAewUehfm4MZ9nL-F0OMXzm4L0o,NAME_SEARCH,Dknv" target="_blank" rel="noopener">Sales Nav Lead ↗</a>
+      </div>
+      <div class="p4-ct practitioner">
+        <div class="p4-ct-top"><div class="p4-ct-name">Josh Yaus</div><div class="p4-ct-score">76</div></div>
+        <div class="p4-ct-title">Senior Director, Artificial Intelligence</div>
+        <div class="p4-ct-tags"><span class="p4-ct-tag b-prac">Practitioner</span><span class="p4-ct-tag b-warm">Update CRM</span><span class="p4-ct-tag">3rd connection</span><span class="p4-ct-tag">2 TeamLink</span></div>
+        <div class="p4-ct-why">Technology, data or security scope that maps to the Infrastructure, cloud and AI services leadership conversation. CRM record is stale, so reconnect before a cold touch. 2 TeamLink. <em>Ranchos De Taos, New Mexico, United States.</em></div>
+        <a class="p4-ct-snav" href="https://www.linkedin.com/sales/lead/ACwAAAA8fRYBi-URqJ4u9t95opAnolxBHd0cglY,NAME_SEARCH,HsvN" target="_blank" rel="noopener">Sales Nav Lead ↗</a>
+      </div>
+      <div class="p4-ct executive">
+        <div class="p4-ct-top"><div class="p4-ct-name">Preetam Shetty</div><div class="p4-ct-score">72</div></div>
+        <div class="p4-ct-title">Vice President - Infrastructure &amp; Operations</div>
+        <div class="p4-ct-tags"><span class="p4-ct-tag b-exec">Executive</span><span class="p4-ct-tag b-warm">Update CRM</span><span class="p4-ct-tag">3rd connection</span></div>
+        <div class="p4-ct-why">Technology, data or security scope that maps to the Infrastructure, cloud and AI services leadership conversation. CRM record is stale, so reconnect before a cold touch. <em>Mumbai, Maharashtra, India.</em></div>
+        <a class="p4-ct-snav" href="https://www.linkedin.com/sales/lead/ACwAAAHJMDUB3M7DBYwRyMWSgl_DAO0qpYOagzI,NAME_SEARCH,Jsy1" target="_blank" rel="noopener">Sales Nav Lead ↗</a>
+      </div>
+      <div class="p4-ct executive">
+        <div class="p4-ct-top"><div class="p4-ct-name">Manoj Khabe</div><div class="p4-ct-score">68</div></div>
+        <div class="p4-ct-title">VP Of Observability &amp; Intelligent Operations | Office Of The CTO | AI Governance</div>
+        <div class="p4-ct-tags"><span class="p4-ct-tag b-exec">Executive</span><span class="p4-ct-tag">In CRM</span><span class="p4-ct-tag">2nd connection</span><span class="p4-ct-tag">130 TeamLink</span></div>
+        <div class="p4-ct-why">Technology, data or security scope that maps to the Infrastructure, cloud and AI services leadership conversation. Already in CRM. Check owner and last touch. 2nd-degree connection. 130 TeamLink. <em>New York, New York, United States.</em></div>
+        <a class="p4-ct-snav" href="https://www.linkedin.com/sales/lead/ACwAAAIITmAB2ZFGHWidPQ_WRvo85JBe0x4oqZ8,NAME_SEARCH,PUl_" target="_blank" rel="noopener">Sales Nav Lead ↗</a>
+      </div>
+      <div class="p4-ct practitioner">
+        <div class="p4-ct-top"><div class="p4-ct-name">Rama Devagiri</div><div class="p4-ct-score">64</div></div>
+        <div class="p4-ct-title">Director Platform Engineering</div>
+        <div class="p4-ct-tags"><span class="p4-ct-tag b-prac">Practitioner</span><span class="p4-ct-tag">In CRM</span><span class="p4-ct-tag">2nd connection</span><span class="p4-ct-tag">11 TeamLink</span></div>
+        <div class="p4-ct-why">Technology, data or security scope that maps to the Infrastructure, cloud and AI services leadership conversation. Already in CRM. Check owner and last touch. 2nd-degree connection. 11 TeamLink. <em>Greater Boston.</em></div>
+        <a class="p4-ct-snav" href="https://www.linkedin.com/sales/lead/ACwAAACUKyoBl-enLDJyAKsAJdZWGPfmBcNI-5Q,NAME_SEARCH,MZRA" target="_blank" rel="noopener">Sales Nav Lead ↗</a>
+      </div>
+      <div class="p4-ct executive">
+        <div class="p4-ct-top"><div class="p4-ct-name">Carlos A. Villalba F.</div><div class="p4-ct-score">60</div></div>
+        <div class="p4-ct-title">Vice President, Cybersecurity Services</div>
+        <div class="p4-ct-tags"><span class="p4-ct-tag b-exec">Executive</span><span class="p4-ct-tag b-cold">Not in CRM</span><span class="p4-ct-tag">3rd connection</span><span class="p4-ct-tag">2 TeamLink</span></div>
+        <div class="p4-ct-why">Technology, data or security scope that maps to the Infrastructure, cloud and AI services leadership conversation. 2 TeamLink. <em>Melbourne, Florida, United States.</em></div>
+        <a class="p4-ct-snav" href="https://www.linkedin.com/sales/lead/ACwAAABRBgoBPyUOzHlb5MdNBcFyvKMTAUrWxcQ,NAME_SEARCH,nX5U" target="_blank" rel="noopener">Sales Nav Lead ↗</a>
+      </div>
+      <div class="p4-ct practitioner">
+        <div class="p4-ct-top"><div class="p4-ct-name">Jonathan Gough</div><div class="p4-ct-score" title="Not scored">New</div></div>
+        <div class="p4-ct-title">Chief Scientist, Senior Director AI/ML</div>
+        <div class="p4-ct-tags"><span class="p4-ct-tag b-prac">Practitioner</span><span class="p4-ct-tag b-warm">Update CRM</span><span class="p4-ct-tag">2nd connection</span><span class="p4-ct-tag">35 TeamLink</span><span class="p4-ct-tag">New Dec 1</span></div>
+        <div class="p4-ct-why">New on page 1 of the Dec 1 search, not in Edition 16, so not scored. Owns AI and ML direction. Maps to the AI services leadership conversation. CRM record is stale, so reconnect before a cold touch. 2nd-degree connection. 35 TeamLink. <em>New York, New York, United States.</em></div>
+        <a class="p4-ct-snav" href="https://www.linkedin.com/sales/lead/ACwAAACP7oUBiPHl4EMPb8cNLq8dDwa0iAPb4A8,NAME_SEARCH,uWg5" target="_blank" rel="noopener">Sales Nav Lead ↗</a>
+      </div>
+    </div>
+  </div>
+
+</div><!-- /main p4 -->
+</div><!-- /panel-p4 -->
+
+<div class="footer">
+  IBM SF Intel Brief · Edition 17 · Hazem Marzouk &amp; Srajan Dube · IBM South Florida · Dec 1, 2026<br>
+  Made with IBM Bob
+</div>
+
+<script>
+function showPhase(id) {
+  document.querySelectorAll('.phase-panel').forEach(function(p){ p.classList.remove('active'); });
+  document.querySelectorAll('.ptab').forEach(function(t){ t.classList.remove('on'); });
+  var panel = document.getElementById('panel-' + id);
+  var tab = document.getElementById('tab-' + id);
+  if (panel) panel.classList.add('active');
+  if (tab) tab.classList.add('on');
+  var jb = document.getElementById('p1-jump-bar');
+  if (jb) jb.style.display = (id === 'p1') ? 'flex' : 'none';
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+function loadP3(acctId) {
+  document.querySelectorAll('.p3-ra').forEach(function(r){ r.classList.remove('on'); });
+  var ra = document.getElementById('p3-ra-' + acctId);
+  if (ra) ra.classList.add('on');
+  document.querySelectorAll('.p3-dp-card').forEach(function(c){ c.style.display = 'none'; });
+  var d = document.getElementById('p3-detail-' + acctId);
+  if (d) d.style.display = 'block';
+}
+</script>
+
+</body>
+</html>
